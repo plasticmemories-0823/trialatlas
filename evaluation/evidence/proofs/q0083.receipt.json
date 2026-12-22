@@ -1,0 +1,208 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_e73eb3f0393a47aab8a9e4f7",
+    "createdAt": "2026-12-22T03:20:52.370Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Our bot suddenly answers the same prompts differently even though the model alias hasn't changed. How can we tell if the provider switched versions?",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 39,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "bot",
+              "phrase": false
+            },
+            {
+              "text": "suddenly",
+              "phrase": false
+            },
+            {
+              "text": "answers",
+              "phrase": false
+            },
+            {
+              "text": "same",
+              "phrase": false
+            },
+            {
+              "text": "prompts",
+              "phrase": false
+            },
+            {
+              "text": "differently",
+              "phrase": false
+            },
+            {
+              "text": "even",
+              "phrase": false
+            },
+            {
+              "text": "though",
+              "phrase": false
+            },
+            {
+              "text": "model",
+              "phrase": false
+            },
+            {
+              "text": "alias",
+              "phrase": false
+            },
+            {
+              "text": "hasn't",
+              "phrase": false
+            },
+            {
+              "text": "changed.",
+              "phrase": false
+            },
+            {
+              "text": "tell",
+              "phrase": false
+            },
+            {
+              "text": "provider",
+              "phrase": false
+            },
+            {
+              "text": "switched",
+              "phrase": false
+            },
+            {
+              "text": "versions?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-777ee0d6e241d9b0bf687cf9e850c84503da3dc732062eeae9ca1d4494c97656",
+      "hits": [
+        {
+          "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-44845a95e727720ad0c2fe7b8cf80fb075bd512a39337e1c09218f4574efe7f2"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-777ee0d6e241d9b0bf687cf9e850c84503da3dc732062eeae9ca1d4494c97656",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-214c84aaeac5a1293b8d379b9127596a44065edaf7622443950101ca4123fc97"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+        "start": 0,
+        "end": 756
+      },
+      {
+        "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+        "start": 0,
+        "end": 775
+      },
+      {
+        "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+        "start": 0,
+        "end": 754
+      },
+      {
+        "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+        "start": 0,
+        "end": 837
+      },
+      {
+        "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+        "start": 0,
+        "end": 804
+      }
+    ]
+  }
+}

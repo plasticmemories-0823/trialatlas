@@ -1,0 +1,196 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_0328162765e44717ab494e80",
+    "createdAt": "2026-12-22T03:20:53.823Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Both assistants handled the same 80 refund requests. How can we measure the score change for each request before summarizing the improvement?",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 35,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "both",
+              "phrase": false
+            },
+            {
+              "text": "assistants",
+              "phrase": false
+            },
+            {
+              "text": "handled",
+              "phrase": false
+            },
+            {
+              "text": "same",
+              "phrase": false
+            },
+            {
+              "text": "refund",
+              "phrase": false
+            },
+            {
+              "text": "requests.",
+              "phrase": false
+            },
+            {
+              "text": "measure",
+              "phrase": false
+            },
+            {
+              "text": "score",
+              "phrase": false
+            },
+            {
+              "text": "change",
+              "phrase": false
+            },
+            {
+              "text": "each",
+              "phrase": false
+            },
+            {
+              "text": "request",
+              "phrase": false
+            },
+            {
+              "text": "summarizing",
+              "phrase": false
+            },
+            {
+              "text": "improvement?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-ef5439edd0a79acc7c33890d9fc000b66b3c8adb116e042643ca46c4fd3f1143",
+      "hits": [
+        {
+          "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3c0f79b4b7576124ec74fce2bc6faf390de9527a2861035bcbdda7088249e31c",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-bc4adda7fd1f3ac87e52aa8e5a6c02f45cd2ade2e96e9fdc72d997fffdc41afd"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-ef5439edd0a79acc7c33890d9fc000b66b3c8adb116e042643ca46c4fd3f1143",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3c0f79b4b7576124ec74fce2bc6faf390de9527a2861035bcbdda7088249e31c",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-02543d545b1a6ff73800d6793525355d9ad6168f5b3875f146c6f859a12aa846"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+        "start": 0,
+        "end": 807
+      },
+      {
+        "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+        "start": 0,
+        "end": 879
+      },
+      {
+        "objectId": "sha256-3c0f79b4b7576124ec74fce2bc6faf390de9527a2861035bcbdda7088249e31c",
+        "start": 0,
+        "end": 993
+      },
+      {
+        "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+        "start": 0,
+        "end": 837
+      },
+      {
+        "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+        "start": 0,
+        "end": 775
+      }
+    ]
+  }
+}

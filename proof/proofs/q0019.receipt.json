@@ -1,0 +1,121 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_590a85ab56b44de8bc5446ee",
+    "createdAt": "2026-12-22T03:02:36.278Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Can the keyboard reach the receipt without clicks?",
+    "match": "partial",
+    "hitCount": 2,
+    "durationMs": 21,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "keyboard",
+              "phrase": false
+            },
+            {
+              "text": "reach",
+              "phrase": false
+            },
+            {
+              "text": "receipt",
+              "phrase": false
+            },
+            {
+              "text": "clicks?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-9c2af15bcafe21b036c3c77d5476afe8cbbc86769fadec2f41ef8791da848062",
+      "hits": [
+        {
+          "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-3be3b15e7b048c602a9db0e0457faa6c5a0956ee413554e41e7f94d205396c8d"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-9c2af15bcafe21b036c3c77d5476afe8cbbc86769fadec2f41ef8791da848062",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-e51f4c0c22d37e30b35c4ef2e8dfb8cfc4b96c931387c94c8d8e198f9cca7f18"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+        "start": 0,
+        "end": 819
+      },
+      {
+        "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+        "start": 0,
+        "end": 868
+      }
+    ]
+  }
+}

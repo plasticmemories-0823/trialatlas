@@ -1,0 +1,196 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_0c4dbf5f8cf94e07aa6f58ba",
+    "createdAt": "2026-12-22T03:20:41.560Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Most curtain reminders go out in seconds, but a few arrive after the show starts. Which latency measure would reveal those late deliveries?",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 33,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "most",
+              "phrase": false
+            },
+            {
+              "text": "curtain",
+              "phrase": false
+            },
+            {
+              "text": "reminders",
+              "phrase": false
+            },
+            {
+              "text": "seconds,",
+              "phrase": false
+            },
+            {
+              "text": "few",
+              "phrase": false
+            },
+            {
+              "text": "arrive",
+              "phrase": false
+            },
+            {
+              "text": "show",
+              "phrase": false
+            },
+            {
+              "text": "starts.",
+              "phrase": false
+            },
+            {
+              "text": "latency",
+              "phrase": false
+            },
+            {
+              "text": "measure",
+              "phrase": false
+            },
+            {
+              "text": "reveal",
+              "phrase": false
+            },
+            {
+              "text": "late",
+              "phrase": false
+            },
+            {
+              "text": "deliveries?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-d28435f8403291bf076b494c1ea8fc74d8244854805fdc19dc17f5f9690d6cc7",
+      "hits": [
+        {
+          "objectId": "sha256-9cdf9c82760ec3aa7fea708806926dabcf4ee6bd368cadfc7ec85d97db3b8417",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-7b3360f4c24134f33257eb8b0b7b6d583c0fdd7bd3e9753c2f9c78effb67f8bd"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-d28435f8403291bf076b494c1ea8fc74d8244854805fdc19dc17f5f9690d6cc7",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-9cdf9c82760ec3aa7fea708806926dabcf4ee6bd368cadfc7ec85d97db3b8417",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-616bfaf3f5e25105d60bd15a8a97be65eea53639a3088df24380d58a06f5f5d2"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-9cdf9c82760ec3aa7fea708806926dabcf4ee6bd368cadfc7ec85d97db3b8417",
+        "start": 0,
+        "end": 817
+      },
+      {
+        "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+        "start": 0,
+        "end": 754
+      },
+      {
+        "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+        "start": 0,
+        "end": 879
+      },
+      {
+        "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+        "start": 0,
+        "end": 748
+      },
+      {
+        "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+        "start": 0,
+        "end": 786
+      }
+    ]
+  }
+}

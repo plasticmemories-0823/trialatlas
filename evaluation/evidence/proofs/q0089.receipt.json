@@ -1,0 +1,166 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_7d6746dce1cf4dbcb7e72288",
+    "createdAt": "2026-12-22T03:20:57.103Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "The bot saved a price for today's matinee. Can it safely reuse that amount when the patron switches to the evening performance?",
+    "match": "partial",
+    "hitCount": 3,
+    "durationMs": 31,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "bot",
+              "phrase": false
+            },
+            {
+              "text": "saved",
+              "phrase": false
+            },
+            {
+              "text": "price",
+              "phrase": false
+            },
+            {
+              "text": "today's",
+              "phrase": false
+            },
+            {
+              "text": "matinee.",
+              "phrase": false
+            },
+            {
+              "text": "safely",
+              "phrase": false
+            },
+            {
+              "text": "reuse",
+              "phrase": false
+            },
+            {
+              "text": "amount",
+              "phrase": false
+            },
+            {
+              "text": "patron",
+              "phrase": false
+            },
+            {
+              "text": "switches",
+              "phrase": false
+            },
+            {
+              "text": "evening",
+              "phrase": false
+            },
+            {
+              "text": "performance?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-d0d44bc697a872d21654e80472def81adf42f96557ab9a6160c6d78ddf38d961",
+      "hits": [
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-c31efcd7481305b099b60e999c152ed42d97673adf24493b6bef6aed3568e9fa",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-d84265a05b2330865cafcff0bbeab0d0c50bed4cd301d5bb52255bd3da7712e7"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-d0d44bc697a872d21654e80472def81adf42f96557ab9a6160c6d78ddf38d961",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-c31efcd7481305b099b60e999c152ed42d97673adf24493b6bef6aed3568e9fa",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-fb3e77aef24543479d5a0c36f64814c9ebad5ba663aa16c8e365e9c4d585e9c4"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+        "start": 0,
+        "end": 763
+      },
+      {
+        "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+        "start": 0,
+        "end": 748
+      },
+      {
+        "objectId": "sha256-c31efcd7481305b099b60e999c152ed42d97673adf24493b6bef6aed3568e9fa",
+        "start": 0,
+        "end": 808
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_9ff46b23ea534ca7b1e80799",
+    "createdAt": "2026-12-22T03:02:20.921Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Which callback should win after a cancellation?",
+    "match": "partial",
+    "hitCount": 1,
+    "durationMs": 26,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "callback",
+              "phrase": false
+            },
+            {
+              "text": "win",
+              "phrase": false
+            },
+            {
+              "text": "cancellation?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-276b448383a9acea879a0d294c5e8c801325fba47ec74c111b11ac45bc11a82b",
+      "hits": [
+        {
+          "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-ce68a6b5a9ae98ab7773b3b07229ee1256475136d85ff6afdbbde36867199fe3"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-276b448383a9acea879a0d294c5e8c801325fba47ec74c111b11ac45bc11a82b",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-9351599f1053a8a65da1e1c00d4113282a83c365077a2b4970846bc29ca92853"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+        "start": 0,
+        "end": 811
+      }
+    ]
+  }
+}

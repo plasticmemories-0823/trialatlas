@@ -1,0 +1,30 @@
+{"id":"retry","query":"Does retrying a timed-out booking cause duplicate effects?","limit":5}
+{"id":"inventory","query":"How can two volunteers lose an inventory update?","limit":5}
+{"id":"approval","query":"Can a changed room reuse a recent approval?","limit":5}
+{"id":"rollback","query":"Can an invitation survive a cancelled room hold?","limit":5}
+{"id":"callback","query":"Which callback should win after a cancellation?","limit":5}
+{"id":"prices","query":"How often was the cached ticket price wrong?","limit":5}
+{"id":"budget","query":"Do we have enough tool calls left to verify a booking?","limit":5}
+{"id":"window","query":"Will a shorter context window keep both the order and amendment?","limit":5}
+{"id":"latency","query":"What was p95 latency before the slowest requests timed out?","limit":5}
+{"id":"outage","query":"What pass rate is possible with four missing results?","limit":5}
+{"id":"reviewers","query":"How many tickets overflow the human review queue?","limit":5}
+{"id":"replay","query":"Can tool replay hide a second seat reservation?","limit":5}
+{"id":"paired","query":"Did the upgrade lose any requests our baseline solved?","limit":5}
+{"id":"traffic","query":"Why did success fall after the booking case mix changed?","limit":5}
+{"id":"leakage","query":"Can paraphrases leak rooms from training into validation?","limit":5}
+{"id":"selection","query":"How often does picking the best run make an agent look perfect?","limit":5}
+{"id":"drift","query":"Did the parser update or the new model improve lookups?","limit":5}
+{"id":"order","query":"Can a blinded judge still show position bias?","limit":5}
+{"id":"keyboard","query":"Can the keyboard reach the receipt without clicks?","limit":5}
+{"id":"names","query":"Is a seat number enough to identify the right Remove button?","limit":5}
+{"id":"gallery","query":"Do the sources confirm the blue gallery's capacity tonight?","limit":5}
+{"id":"copies","query":"How many independent sources said the stage door was open?","limit":5}
+{"id":"sources","query":"Does a relevant top search result cover every fact in the route?","limit":5}
+{"id":"duration","query":"Were seconds and minutes mixed in a tool reply?","limit":5}
+{"id":"recover","query":"idempotency OR outbox","limit":5}
+{"id":"access","query":"keyboard OR ambiguous","limit":5}
+{"id":"sampling","query":"paraphrases OR holdout","limit":5}
+{"id":"performance","query":"p95 OR outage","limit":5}
+{"id":"astronomy","query":"lunar eclipse azimuth","limit":5}
+{"id":"wildlife","query":"alpine marmot migration","limit":5}

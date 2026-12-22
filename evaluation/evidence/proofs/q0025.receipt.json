@@ -1,0 +1,168 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_23ab82220fb24af483bb1014",
+    "createdAt": "2026-12-22T03:20:02.477Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "What if one timer reports milliseconds and another reports seconds?",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 25,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "one",
+              "phrase": false
+            },
+            {
+              "text": "timer",
+              "phrase": false
+            },
+            {
+              "text": "reports",
+              "phrase": false
+            },
+            {
+              "text": "milliseconds",
+              "phrase": false
+            },
+            {
+              "text": "another",
+              "phrase": false
+            },
+            {
+              "text": "seconds?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-da57c255ae96b079b257a070e701cc5ff43eb9b69bd27a517dae29a24677855f",
+      "hits": [
+        {
+          "objectId": "sha256-69864ef190c1b880ff7a3a71b82e61e80f954ef203591cb50f1dcbb777e8ffea",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1d633ee03003484409f36441fcbd3d955c5cb5ddfbe2b44095e924e695533365",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-59c69603a73c0d36ba1ad94134b0facde1f650b9b6a43535d5afef0e7a235a0d"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-da57c255ae96b079b257a070e701cc5ff43eb9b69bd27a517dae29a24677855f",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-69864ef190c1b880ff7a3a71b82e61e80f954ef203591cb50f1dcbb777e8ffea",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1d633ee03003484409f36441fcbd3d955c5cb5ddfbe2b44095e924e695533365",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-8accd4b928d1f128eecc9a42e1e73fc7c244ede3ebb801cde4ae218b2f4af198"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-69864ef190c1b880ff7a3a71b82e61e80f954ef203591cb50f1dcbb777e8ffea",
+        "start": 0,
+        "end": 746
+      },
+      {
+        "objectId": "sha256-1d633ee03003484409f36441fcbd3d955c5cb5ddfbe2b44095e924e695533365",
+        "start": 0,
+        "end": 811
+      },
+      {
+        "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+        "start": 0,
+        "end": 811
+      },
+      {
+        "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+        "start": 0,
+        "end": 763
+      },
+      {
+        "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+        "start": 0,
+        "end": 807
+      }
+    ]
+  }
+}

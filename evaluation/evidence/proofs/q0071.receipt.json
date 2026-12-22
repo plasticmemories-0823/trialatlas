@@ -1,0 +1,208 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_30e1710c4a1c4a5a968ba7e0",
+    "createdAt": "2026-12-22T03:20:43.105Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "A seat hold lasts thirty seconds, but the bot reads the service's value of 30000 as more than eight hours. What conversion did it miss?",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 40,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "seat",
+              "phrase": false
+            },
+            {
+              "text": "hold",
+              "phrase": false
+            },
+            {
+              "text": "lasts",
+              "phrase": false
+            },
+            {
+              "text": "thirty",
+              "phrase": false
+            },
+            {
+              "text": "seconds,",
+              "phrase": false
+            },
+            {
+              "text": "bot",
+              "phrase": false
+            },
+            {
+              "text": "reads",
+              "phrase": false
+            },
+            {
+              "text": "service's",
+              "phrase": false
+            },
+            {
+              "text": "value",
+              "phrase": false
+            },
+            {
+              "text": "30000",
+              "phrase": false
+            },
+            {
+              "text": "more",
+              "phrase": false
+            },
+            {
+              "text": "eight",
+              "phrase": false
+            },
+            {
+              "text": "hours.",
+              "phrase": false
+            },
+            {
+              "text": "conversion",
+              "phrase": false
+            },
+            {
+              "text": "did",
+              "phrase": false
+            },
+            {
+              "text": "miss?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-797d8279c6c64650c99be6693d0a30c0aa65586900eb0766ba7fc7cf979f520d",
+      "hits": [
+        {
+          "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-9cdf9c82760ec3aa7fea708806926dabcf4ee6bd368cadfc7ec85d97db3b8417",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-f537a87ed7b2df3fa8a6605b0cae756cc415125b6a0b8f902330178431753105",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-97eb33d6e1456a52ce89a5e532582708732c7b957bdf247e53ca230d4acd5446"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-797d8279c6c64650c99be6693d0a30c0aa65586900eb0766ba7fc7cf979f520d",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-9cdf9c82760ec3aa7fea708806926dabcf4ee6bd368cadfc7ec85d97db3b8417",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-f537a87ed7b2df3fa8a6605b0cae756cc415125b6a0b8f902330178431753105",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-21d71c81745e3e6999a0cf03a03459fbf23f1317384c65997851ff4e150215f1"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+        "start": 0,
+        "end": 775
+      },
+      {
+        "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+        "start": 0,
+        "end": 786
+      },
+      {
+        "objectId": "sha256-9cdf9c82760ec3aa7fea708806926dabcf4ee6bd368cadfc7ec85d97db3b8417",
+        "start": 0,
+        "end": 817
+      },
+      {
+        "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+        "start": 0,
+        "end": 748
+      },
+      {
+        "objectId": "sha256-f537a87ed7b2df3fa8a6605b0cae756cc415125b6a0b8f902330178431753105",
+        "start": 0,
+        "end": 722
+      }
+    ]
+  }
+}

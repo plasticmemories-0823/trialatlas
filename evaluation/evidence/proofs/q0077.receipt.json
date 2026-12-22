@@ -1,0 +1,192 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_6b7ce31d37ee45b5a03e69ea",
+    "createdAt": "2026-12-22T03:20:47.858Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "I can pick a performance with Tab and Enter, but focus gets stuck in the seat picker. Can I finish checkout without a mouse?",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 32,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "pick",
+              "phrase": false
+            },
+            {
+              "text": "performance",
+              "phrase": false
+            },
+            {
+              "text": "tab",
+              "phrase": false
+            },
+            {
+              "text": "enter,",
+              "phrase": false
+            },
+            {
+              "text": "focus",
+              "phrase": false
+            },
+            {
+              "text": "gets",
+              "phrase": false
+            },
+            {
+              "text": "stuck",
+              "phrase": false
+            },
+            {
+              "text": "seat",
+              "phrase": false
+            },
+            {
+              "text": "picker.",
+              "phrase": false
+            },
+            {
+              "text": "finish",
+              "phrase": false
+            },
+            {
+              "text": "checkout",
+              "phrase": false
+            },
+            {
+              "text": "mouse?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-50db27bcf53df496cd6b5c6776de2ad1d88b381b6cb7bc60c269cb60014c0b37",
+      "hits": [
+        {
+          "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-df339b4c458c74e39bef234fc8d5a9cded43eaccc3251c02b54e0780a1a8f987",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-c1b6cee409390593ce6f0fd2dc1e83c9448472ea1b54c85a13c046449c7fc59e",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-c31efcd7481305b099b60e999c152ed42d97673adf24493b6bef6aed3568e9fa",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-7c61d4b3ad0ece37475ed0c11ede218c47f2ca31cf92a8badd91e1bcab20f5a2"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-50db27bcf53df496cd6b5c6776de2ad1d88b381b6cb7bc60c269cb60014c0b37",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-df339b4c458c74e39bef234fc8d5a9cded43eaccc3251c02b54e0780a1a8f987",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-c1b6cee409390593ce6f0fd2dc1e83c9448472ea1b54c85a13c046449c7fc59e",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-c31efcd7481305b099b60e999c152ed42d97673adf24493b6bef6aed3568e9fa",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-c4c262f15141d21e27d53ef0003fcaa8f9a49b2410b32abf4c7ae99f7b4e79ed"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+        "start": 0,
+        "end": 819
+      },
+      {
+        "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+        "start": 0,
+        "end": 748
+      },
+      {
+        "objectId": "sha256-df339b4c458c74e39bef234fc8d5a9cded43eaccc3251c02b54e0780a1a8f987",
+        "start": 0,
+        "end": 819
+      },
+      {
+        "objectId": "sha256-c1b6cee409390593ce6f0fd2dc1e83c9448472ea1b54c85a13c046449c7fc59e",
+        "start": 0,
+        "end": 734
+      },
+      {
+        "objectId": "sha256-c31efcd7481305b099b60e999c152ed42d97673adf24493b6bef6aed3568e9fa",
+        "start": 0,
+        "end": 808
+      }
+    ]
+  }
+}

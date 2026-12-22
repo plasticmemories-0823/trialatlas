@@ -1,0 +1,192 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_1ab0e39489d44ca49d3e2713",
+    "createdAt": "2026-12-22T03:20:29.602Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Our judges tend to favor the house bot when they recognize its badge. How can we keep the bot's identity from influencing their ratings?",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 27,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "judges",
+              "phrase": false
+            },
+            {
+              "text": "tend",
+              "phrase": false
+            },
+            {
+              "text": "favor",
+              "phrase": false
+            },
+            {
+              "text": "house",
+              "phrase": false
+            },
+            {
+              "text": "bot",
+              "phrase": false
+            },
+            {
+              "text": "recognize",
+              "phrase": false
+            },
+            {
+              "text": "badge.",
+              "phrase": false
+            },
+            {
+              "text": "keep",
+              "phrase": false
+            },
+            {
+              "text": "bot's",
+              "phrase": false
+            },
+            {
+              "text": "identity",
+              "phrase": false
+            },
+            {
+              "text": "influencing",
+              "phrase": false
+            },
+            {
+              "text": "ratings?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-67a18f94114a5f1e2f26e52ef9e2035236fc2558caa130dcdd24cc248dd9e000",
+      "hits": [
+        {
+          "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1d633ee03003484409f36441fcbd3d955c5cb5ddfbe2b44095e924e695533365",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-68a3ad33079cfe15e71c95a574468ece6b6be0ffe7f903230ed4f6790b3a161e"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-67a18f94114a5f1e2f26e52ef9e2035236fc2558caa130dcdd24cc248dd9e000",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1d633ee03003484409f36441fcbd3d955c5cb5ddfbe2b44095e924e695533365",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-357f37194b0dd6976ae2d764cb0ba56d6a325d3664215c5963e7670a335a9b69"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+        "start": 0,
+        "end": 756
+      },
+      {
+        "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+        "start": 0,
+        "end": 775
+      },
+      {
+        "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+        "start": 0,
+        "end": 763
+      },
+      {
+        "objectId": "sha256-1d633ee03003484409f36441fcbd3d955c5cb5ddfbe2b44095e924e695533365",
+        "start": 0,
+        "end": 811
+      },
+      {
+        "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+        "start": 0,
+        "end": 807
+      }
+    ]
+  }
+}

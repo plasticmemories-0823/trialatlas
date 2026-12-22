@@ -1,0 +1,13 @@
+node_modules/
+.trialatlas/
+knolo-mcp.json
+audit/
+*.log
+.env
+.env.*
+.npmrc
+.DS_Store
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.venv/

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.v5 binary
+*.json text eol=lf
+*.jsonl text eol=lf
+*.zip binary

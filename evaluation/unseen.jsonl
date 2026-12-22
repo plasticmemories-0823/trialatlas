@@ -1,0 +1,26 @@
+{"id":"unseen-01","query":"A screen reader announces both seat controls as 'button'. How can a patron tell which one adds a seat and which one removes it?","limit":5,"expected":"accessible-names"}
+{"id":"unseen-02","query":"Our usher bot keeps checking the seating chart without making a decision. How many calls should we let it make before forcing it to stop?","limit":5,"expected":"action-budget"}
+{"id":"unseen-03","query":"A manager authorized a refund yesterday, but the agent only got around to issuing it today. How can it tell whether that permission is still valid?","limit":5,"expected":"approval-expiry"}
+{"id":"unseen-04","query":"We tried the same ticketing task ten times and published only the highest score. How much could that overstate the agent's usual performance?","limit":5,"expected":"best-run"}
+{"id":"unseen-05","query":"Our judges tend to favor the house bot when they recognize its badge. How can we keep the bot's identity from influencing their ratings?","limit":5,"expected":"blind-review"}
+{"id":"unseen-06","query":"The reservation request timed out just as the box office issued a ticket. How can the bot try again without reserving a second seat?","limit":5,"expected":"booking-retry"}
+{"id":"unseen-07","query":"The ticketing service sends a cancellation first and an older confirmation seconds later. How can we keep the seat from switching back to sold?","limit":5,"expected":"callback-order"}
+{"id":"unseen-08","query":"Our success rate rose after we replaced tricky exchanges with easy showtime questions. How can we tell whether the agent actually improved?","limit":5,"expected":"case-mix"}
+{"id":"unseen-09","query":"The refund policy linked in the bot's answer mentions cancelled shows. Does that support its claim that late arrivals get their money back too?","limit":5,"expected":"citation-scope"}
+{"id":"unseen-10","query":"Two clerks open the same seating chart and save different changes seconds apart. How do we prevent the second save from erasing the first?","limit":5,"expected":"concurrent-edits"}
+{"id":"unseen-11","query":"After a long chat, the ticket bot forgets a wheelchair request from the first message. How can we tell whether that message still fits in the model's input?","limit":5,"expected":"context-window"}
+{"id":"unseen-12","query":"Most curtain reminders go out in seconds, but a few arrive after the show starts. Which latency measure would reveal those late deliveries?","limit":5,"expected":"deadline-tail"}
+{"id":"unseen-13","query":"A seat hold lasts thirty seconds, but the bot reads the service's value of 30000 as more than eight hours. What conversion did it miss?","limit":5,"expected":"duration-units"}
+{"id":"unseen-14","query":"We put paraphrases of the same patron complaint in training and testing. How should we split the examples to avoid giving the model an unfair advantage?","limit":5,"expected":"group-leakage"}
+{"id":"unseen-15","query":"The lobby bot escalates fifty refund requests at once to two human clerks. How can we tell when their queue is overloaded?","limit":5,"expected":"handoff-capacity"}
+{"id":"unseen-16","query":"I can pick a performance with Tab and Enter, but focus gets stuck in the seat picker. Can I finish checkout without a mouse?","limit":5,"expected":"keyboard-paths"}
+{"id":"unseen-17","query":"Three theatre blogs have republished a single press release. How many independent accounts should the research bot count?","limit":5,"expected":"mirrored-reports"}
+{"id":"unseen-18","query":"The test runner started 200 tasks, but only 187 have recorded outcomes. Which number should we use to calculate the pass rate?","limit":5,"expected":"missing-results"}
+{"id":"unseen-19","query":"Our bot suddenly answers the same prompts differently even though the model alias hasn't changed. How can we tell if the provider switched versions?","limit":5,"expected":"model-drift"}
+{"id":"unseen-20","query":"Both assistants handled the same 80 refund requests. How can we measure the score change for each request before summarizing the improvement?","limit":5,"expected":"paired-deltas"}
+{"id":"unseen-21","query":"After an exchange failed, the agent released the new seat but never restored the original ticket. How do we spot which changes still need undoing?","limit":5,"expected":"partial-rollback"}
+{"id":"unseen-22","query":"The bot saved a price for today's matinee. Can it safely reuse that amount when the patron switches to the evening performance?","limit":5,"expected":"quote-cache"}
+{"id":"unseen-23","query":"The agent checked just two of the six required venue policies. How can we measure how much of the required evidence it actually consulted?","limit":5,"expected":"source-coverage"}
+{"id":"unseen-24","query":"I saved the ticketing API responses during a failed run. How can I reproduce that run offline without contacting the live service?","limit":5,"expected":"tool-replay"}
+{"id":"unseen-25","query":"What causes lunar eclipses?","limit":5,"expected":null}
+{"id":"unseen-26","query":"Why does copper turn green outdoors?","limit":5,"expected":null}

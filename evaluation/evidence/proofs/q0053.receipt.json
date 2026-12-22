@@ -1,0 +1,200 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_be4635d1aec84d5fa19c95ac",
+    "createdAt": "2026-12-22T03:20:26.995Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "A manager authorized a refund yesterday, but the agent only got around to issuing it today. How can it tell whether that permission is still valid?",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 29,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "manager",
+              "phrase": false
+            },
+            {
+              "text": "authorized",
+              "phrase": false
+            },
+            {
+              "text": "refund",
+              "phrase": false
+            },
+            {
+              "text": "yesterday,",
+              "phrase": false
+            },
+            {
+              "text": "agent",
+              "phrase": false
+            },
+            {
+              "text": "got",
+              "phrase": false
+            },
+            {
+              "text": "around",
+              "phrase": false
+            },
+            {
+              "text": "issuing",
+              "phrase": false
+            },
+            {
+              "text": "today.",
+              "phrase": false
+            },
+            {
+              "text": "tell",
+              "phrase": false
+            },
+            {
+              "text": "whether",
+              "phrase": false
+            },
+            {
+              "text": "permission",
+              "phrase": false
+            },
+            {
+              "text": "still",
+              "phrase": false
+            },
+            {
+              "text": "valid?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-ee65933613c6f1964eb47379ed8ae019e842491fc4314c3e1fbc4de8624848d6",
+      "hits": [
+        {
+          "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-e0e7d7317e9111aa0db3ede2f165a98c9c3e1a0efebf123e32748da4094007a9",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-602870fe93985cac1a29b8ba5def977ddcc9c9cccd17158603556e3d03f4d767"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-ee65933613c6f1964eb47379ed8ae019e842491fc4314c3e1fbc4de8624848d6",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-e0e7d7317e9111aa0db3ede2f165a98c9c3e1a0efebf123e32748da4094007a9",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-d3b8772cdd7eb243f826295196c8249f37f296c6a10838fb05dda2f360e4a9d0"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+        "start": 0,
+        "end": 804
+      },
+      {
+        "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+        "start": 0,
+        "end": 868
+      },
+      {
+        "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+        "start": 0,
+        "end": 879
+      },
+      {
+        "objectId": "sha256-e0e7d7317e9111aa0db3ede2f165a98c9c3e1a0efebf123e32748da4094007a9",
+        "start": 0,
+        "end": 819
+      },
+      {
+        "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+        "start": 0,
+        "end": 763
+      }
+    ]
+  }
+}

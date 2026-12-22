@@ -1,0 +1,26 @@
+{"id":"audit-01","query":"Can a screen reader tell two identical icon buttons apart?","limit":5,"expected":"accessible-names"}
+{"id":"audit-02","query":"Why did the agent stop after exhausting its tool calls?","limit":5,"expected":"action-budget"}
+{"id":"audit-03","query":"Is an old approval still valid after the plan changes?","limit":5,"expected":"approval-expiry"}
+{"id":"audit-04","query":"What do we hide by publishing only our highest score?","limit":5,"expected":"best-run"}
+{"id":"audit-05","query":"Will the judge prefer an answer when it can see who wrote it?","limit":5,"expected":"blind-review"}
+{"id":"audit-06","query":"How many duplicate reservations could a retry create after a timeout?","limit":5,"expected":"booking-retry"}
+{"id":"audit-07","query":"Can an older notification overwrite a newer status?","limit":5,"expected":"callback-order"}
+{"id":"audit-08","query":"Does a different mix of easy and hard examples distort a comparison?","limit":5,"expected":"case-mix"}
+{"id":"audit-09","query":"Can the right citation still back the wrong conclusion?","limit":5,"expected":"citation-scope"}
+{"id":"audit-10","query":"What happens when two editors save changes to the same record?","limit":5,"expected":"concurrent-edits"}
+{"id":"audit-11","query":"Which earlier instructions disappear when the conversation is trimmed?","limit":5,"expected":"context-window"}
+{"id":"audit-12","query":"Could a good average response time conceal late completions?","limit":5,"expected":"deadline-tail"}
+{"id":"audit-13","query":"What if one timer reports milliseconds and another reports seconds?","limit":5,"expected":"duration-units"}
+{"id":"audit-14","query":"Can the same underlying case appear on both sides of a data split?","limit":5,"expected":"group-leakage"}
+{"id":"audit-15","query":"Will a busy worker accept every task passed along by the planner?","limit":5,"expected":"handoff-capacity"}
+{"id":"audit-16","query":"Can someone finish this flow using only the Tab key?","limit":5,"expected":"keyboard-paths"}
+{"id":"audit-17","query":"Are three copies of a report three independent confirmations?","limit":5,"expected":"mirrored-reports"}
+{"id":"audit-18","query":"What if all of the unreported outcomes are failures?","limit":5,"expected":"missing-results"}
+{"id":"audit-19","query":"Could a model update explain the score change across runs?","limit":5,"expected":"model-drift"}
+{"id":"audit-20","query":"How do I compare two agents on the very same examples?","limit":5,"expected":"paired-deltas"}
+{"id":"audit-21","query":"After a failed write, did we undo every previous change?","limit":5,"expected":"partial-rollback"}
+{"id":"audit-22","query":"Can the assistant give a stale price from its cache?","limit":5,"expected":"quote-cache"}
+{"id":"audit-23","query":"How much of the answer is actually covered by the retrieved evidence?","limit":5,"expected":"source-coverage"}
+{"id":"audit-24","query":"Can we reproduce this run without calling the external service again?","limit":5,"expected":"tool-replay"}
+{"id":"audit-25","query":"photosynthesis chlorophyll thylakoids","limit":5,"expected":null}
+{"id":"audit-26","query":"nebulae supernovae pulsars","limit":5,"expected":null}

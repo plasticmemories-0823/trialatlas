@@ -1,0 +1,502 @@
+{
+  "pin": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+  "verified_replayed": 96,
+  "digests": {
+    "paraphrases.jsonl": "20eb5e3192329c2d68431b31fc4076adff1bbe4203043271c7aa1b92f19c5252",
+    "unseen.jsonl": "a1c05dc3f66fb5876d13841401d5ebea88e6739cf1e81df180a2b286302bc649",
+    "route.mjs": "ebf02f655a4c76b5c7450e0d6aa98de56d17d9458cd9ab755d246e011267f84f",
+    "concepts.json": "b3a099780f4e89274792fdf4a3fda3bd3e9fef1e52dccd5da7b79b1464ec23dd"
+  },
+  "paraphrases": {
+    "positive": 24,
+    "negative": 2,
+    "native_first": 10,
+    "native_within_five": 16,
+    "returned_in_either_list": 23,
+    "additional_requests": 22,
+    "negative_empty": 2,
+    "new_misses": 1,
+    "rows": [
+      {
+        "id": "audit-01",
+        "expected": "accessible-names",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "action button",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-02",
+        "expected": "action-budget",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": "calls planner",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-03",
+        "expected": "approval-expiry",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "memo approval",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-04",
+        "expected": "best-run",
+        "native_rank": 2,
+        "native_hits": 3,
+        "second_query": "development trials",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-05",
+        "expected": "blind-review",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "identity judge",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-06",
+        "expected": "booking-retry",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "retry duplicates",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-07",
+        "expected": "callback-order",
+        "native_rank": null,
+        "native_hits": 1,
+        "second_query": "orders callback",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-08",
+        "expected": "case-mix",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "gets overall",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-09",
+        "expected": "citation-scope",
+        "native_rank": 2,
+        "native_hits": 5,
+        "second_query": "gallery supported",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-10",
+        "expected": "concurrent-edits",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": "update edit",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-11",
+        "expected": "context-window",
+        "native_rank": null,
+        "native_hits": 0,
+        "second_query": "documents context",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-12",
+        "expected": "deadline-tail",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "deadline latency",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-13",
+        "expected": "duration-units",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": "unit units",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-14",
+        "expected": "group-leakage",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": null,
+        "second_rank": null,
+        "second_hits": 0
+      },
+      {
+        "id": "audit-15",
+        "expected": "handoff-capacity",
+        "native_rank": 2,
+        "native_hits": 5,
+        "second_query": "human confidence",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-16",
+        "expected": "keyboard-paths",
+        "native_rank": 2,
+        "native_hits": 5,
+        "second_query": "keyboard focus",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-17",
+        "expected": "mirrored-reports",
+        "native_rank": 2,
+        "native_hits": 5,
+        "second_query": "door closed",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-18",
+        "expected": "missing-results",
+        "native_rank": 1,
+        "native_hits": 4,
+        "second_query": "tasks completions",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-19",
+        "expected": "model-drift",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "parser gained",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-20",
+        "expected": "paired-deltas",
+        "native_rank": 4,
+        "native_hits": 5,
+        "second_query": null,
+        "second_rank": null,
+        "second_hits": 0
+      },
+      {
+        "id": "audit-21",
+        "expected": "partial-rollback",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": "invitation rollback",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-22",
+        "expected": "quote-cache",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "price prices",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-23",
+        "expected": "source-coverage",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "fact facts",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-24",
+        "expected": "tool-replay",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": "recorded replay",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "audit-25",
+        "expected": null,
+        "native_rank": null,
+        "native_hits": 0,
+        "second_query": null,
+        "second_rank": null,
+        "second_hits": 0
+      },
+      {
+        "id": "audit-26",
+        "expected": null,
+        "native_rank": null,
+        "native_hits": 0,
+        "second_query": null,
+        "second_rank": null,
+        "second_hits": 0
+      }
+    ]
+  },
+  "unseen": {
+    "positive": 24,
+    "negative": 2,
+    "native_first": 14,
+    "native_within_five": 19,
+    "returned_in_either_list": 24,
+    "additional_requests": 22,
+    "negative_empty": 1,
+    "new_misses": 0,
+    "rows": [
+      {
+        "id": "unseen-01",
+        "expected": "accessible-names",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "action button",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-02",
+        "expected": "action-budget",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "calls planner",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-03",
+        "expected": "approval-expiry",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": "memo approval",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-04",
+        "expected": "best-run",
+        "native_rank": 2,
+        "native_hits": 5,
+        "second_query": null,
+        "second_rank": null,
+        "second_hits": 0
+      },
+      {
+        "id": "unseen-05",
+        "expected": "blind-review",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "identity judge",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-06",
+        "expected": "booking-retry",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "retry duplicates",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-07",
+        "expected": "callback-order",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "orders callback",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-08",
+        "expected": "case-mix",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "gets overall",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-09",
+        "expected": "citation-scope",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": null,
+        "second_rank": null,
+        "second_hits": 0
+      },
+      {
+        "id": "unseen-10",
+        "expected": "concurrent-edits",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": "update edit",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-11",
+        "expected": "context-window",
+        "native_rank": 4,
+        "native_hits": 5,
+        "second_query": "documents context",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-12",
+        "expected": "deadline-tail",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "deadline latency",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-13",
+        "expected": "duration-units",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": "unit units",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-14",
+        "expected": "group-leakage",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "rooms shared",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-15",
+        "expected": "handoff-capacity",
+        "native_rank": 3,
+        "native_hits": 5,
+        "second_query": "human confidence",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-16",
+        "expected": "keyboard-paths",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "keyboard focus",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-17",
+        "expected": "mirrored-reports",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": "door closed",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-18",
+        "expected": "missing-results",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "gain losses",
+        "second_rank": null,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-19",
+        "expected": "model-drift",
+        "native_rank": 2,
+        "native_hits": 5,
+        "second_query": "parser gained",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-20",
+        "expected": "paired-deltas",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "gain losses",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-21",
+        "expected": "partial-rollback",
+        "native_rank": 3,
+        "native_hits": 5,
+        "second_query": "invitation rollback",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-22",
+        "expected": "quote-cache",
+        "native_rank": 1,
+        "native_hits": 3,
+        "second_query": "price prices",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-23",
+        "expected": "source-coverage",
+        "native_rank": 1,
+        "native_hits": 5,
+        "second_query": "fact facts",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-24",
+        "expected": "tool-replay",
+        "native_rank": null,
+        "native_hits": 5,
+        "second_query": "recorded replay",
+        "second_rank": 1,
+        "second_hits": 1
+      },
+      {
+        "id": "unseen-25",
+        "expected": null,
+        "native_rank": null,
+        "native_hits": 0,
+        "second_query": null,
+        "second_rank": null,
+        "second_hits": 0
+      },
+      {
+        "id": "unseen-26",
+        "expected": null,
+        "native_rank": null,
+        "native_hits": 2,
+        "second_query": null,
+        "second_rank": null,
+        "second_hits": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_ee56920c9030445eb8eb3d1e",
+    "createdAt": "2026-12-22T03:02:55.244Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Can an older notification overwrite a newer status?",
+    "match": "partial",
+    "hitCount": 1,
+    "durationMs": 24,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "older",
+              "phrase": false
+            },
+            {
+              "text": "notification",
+              "phrase": false
+            },
+            {
+              "text": "overwrite",
+              "phrase": false
+            },
+            {
+              "text": "newer",
+              "phrase": false
+            },
+            {
+              "text": "status?",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-b7022d58ef5f0c3f295788145bde39f95c7d1071acea56f4d9f3c2b4da3e006c",
+      "hits": [
+        {
+          "objectId": "sha256-e0e7d7317e9111aa0db3ede2f165a98c9c3e1a0efebf123e32748da4094007a9",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-f4588dca29b7c898c8f95b90cf7115bbdaf5db9b26013680efebbd446a40f763"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-b7022d58ef5f0c3f295788145bde39f95c7d1071acea56f4d9f3c2b4da3e006c",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-e0e7d7317e9111aa0db3ede2f165a98c9c3e1a0efebf123e32748da4094007a9",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-c07f43537537ecd333e733cc87a34ce34697862f26a47f18f692f345048772c7"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-e0e7d7317e9111aa0db3ede2f165a98c9c3e1a0efebf123e32748da4094007a9",
+        "start": 0,
+        "end": 819
+      }
+    ]
+  }
+}

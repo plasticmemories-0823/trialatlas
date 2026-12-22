@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A simulated box office, six possible request schedules and three answers from one verified query. An offline TrialAtlas experiment.">
+<title>One retry. Two seats? · TrialAtlas</title>
+<style>
+:root{
+  --paper:#f7f6f0;--card:#fffefa;--ink:#142f2d;--muted:#4c6561;--line:#d4dcd4;
+  --green:#146952;--mint:#d8ede3;--rust:#a43620;--rose:#ffe3d7;--amber:#f5bd72;
+  --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit}
+button,a,summary,input,select{touch-action:manipulation}
+button,select{color:inherit}
+button{padding:0;cursor:pointer;border:0;background:none}
+button:disabled{cursor:default;opacity:.38}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,
+input:focus-visible+span{outline:3px solid #ad480d;outline-offset:4px;z-index:2}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+svg{display:block;flex:none}
+h1,h2,h3,p,figure,blockquote,fieldset,legend{margin:0}
+fieldset,legend{padding:0;border:0;min-width:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(32px,3.5vw,50px);letter-spacing:-.039em}
+strong{font-weight:650}
+code,.mono,pre{font-family:var(--mono)}
+code{font-size:.9em;overflow-wrap:anywhere}
+.wrap{width:min(1176px,90vw);margin-inline:auto}
+.kicker{display:flex;gap:.7rem;align-items:center;font:600 11px/1.4 var(--mono);letter-spacing:.095em;text-transform:uppercase}
+.kicker::before{content:"";width:24px;height:2px;background:currentColor}
+.eyebrow{font:600 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.small{font-size:14px;line-height:1.5;color:var(--muted)}
+.icon{width:19px;height:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:6px;min-height:40px;padding:8px 15px;font-size:14px;font-weight:600}
+.primary{color:white;background:var(--ink)}
+.primary:hover{background:#205e51}
+.sr,.choices input{position:absolute;clip-path:inset(50%);height:1px;width:1px;padding:0;border:0;overflow:hidden;white-space:nowrap}
+header{border-bottom:1px solid var(--line)}
+.mast{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:600 26px/1 var(--serif);letter-spacing:-1.65px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+nav{display:flex;align-items:center;gap:30px}
+nav a{font-size:14px;font-weight:550;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav .index-link{display:inline-flex;align-items:center;gap:8px}
+nav .index-link svg{height:16px;width:16px}
+.intro{display:grid;grid-template-columns:1.55fr 1fr;align-items:end;gap:3vw;padding:44px 0 32px}
+.intro .kicker{color:var(--rust);margin-bottom:12px}
+h1{font-size:clamp(45px,5.32vw,78px);letter-spacing:-.046em;word-spacing:.015em;white-space:nowrap}
+em{font-weight:400;color:var(--rust)}
+.lead{font-size:clamp(16px,1.28vw,18px);line-height:1.56;color:var(--muted);padding-bottom:4px}
+.lab{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;background:var(--card);border:1px solid #bfcfc4;border-radius:17px;overflow:hidden;box-shadow:0 12px 20px -21px #163e3655}
+.stage{
+  background:radial-gradient(ellipse 84% 74% at 47% 44%,#21554a 0,#143d37 43%,#102f2b 88%);
+  display:flex;flex-direction:column;color:#f8f7e9;justify-content:space-between;min-width:0;position:relative;
+}
+.stage-top{display:flex;align-items:center;justify-content:space-between;padding:30px 34px 0;gap:10px;position:relative;z-index:1}
+.stage-top .eyebrow{color:#bcdbcd}
+.state{font:600 11px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:30px;border:1px solid #98cfc1;color:#cbe8dc}
+.state[data-kind="duplicate"]{background:#ffd3ba;color:#722612;border-color:#ffd3ba}
+#quantity{font:400 clamp(30px,3.08vw,44px)/1.1 var(--serif);letter-spacing:-.045em;padding-top:6px}
+.scene{width:100%;position:relative;flex:1;display:flex;align-items:center;justify-content:center}
+.auditorium{width:100%;height:100%;position:absolute;inset:0;margin:auto}
+.chair{color:#275249;transition:color .22s ease}
+.chair[data-held="yes"]{color:#57bf94}
+#second[data-held="yes"]{color:#f7784e}
+.badge{opacity:0;transition:opacity .19s ease}
+.chair[data-held="yes"] .badge{opacity:1}
+.stage-caption{margin:0 34px 26px;padding-top:16px;border-top:1px dotted #6d9083;color:#e3efe4;font-size:15px;line-height:1.48;min-height:61px}
+.controls{padding:28px 34px 26px;min-width:0}
+.controls fieldset+fieldset,.sequence{margin-top:23px}
+.controls legend,.section-title{font-weight:650;font-size:15px;letter-spacing:-.012em;display:block;width:100%;margin-bottom:10px}
+.split{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.choices{display:grid;grid-template-columns:repeat(var(--count,3),minmax(0,1fr));gap:7px}
+.choices label{position:relative;display:block;cursor:pointer;min-width:0}
+.choices input+span{position:relative;display:flex;justify-content:center;align-items:center;height:100%;min-height:42px;border:1px solid #bfcec5;border-radius:6px;font-weight:550;font-size:14px;line-height:1.26;text-align:center}
+.choices input+span:hover{border-color:var(--green);background:#eef6ef}
+.choices input:checked+span{color:#fffefa;background:var(--ink);border-color:var(--ink)}
+#policy-note{margin-top:8px}
+#orders{--count:6}
+#orders input+span{flex-direction:column;gap:5px;font:600 14px/1.2 var(--mono);letter-spacing:.075em;padding:8px 0}
+#orders input+span::after{content:attr(data-caption);font:500 11px/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:0;color:var(--muted)}
+#orders input+span[data-seats="2"]::after{color:var(--rust)}
+#orders input:checked+span::after{color:#d5e8d9}
+#orders input:checked+span[data-seats="2"]::after{color:#ffc9b3}
+#summary{font:600 13px/1.35 var(--mono);color:var(--rust);letter-spacing:-.025em}
+#summary[data-ok="yes"]{color:var(--green)}
+.actors{display:flex;align-items:center;gap:13px;font-size:12px;font-weight:500}
+.person{display:inline-flex;gap:6px;align-items:center}
+.dot{display:inline-grid;place-items:center;border-radius:50%;background:var(--mint);color:#195641;font:650 12px/1 var(--mono);width:21px;height:21px}
+.dot[data-actor="B"]{background:var(--rose);color:#8a311e}
+#events{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.event{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);min-width:0;border-radius:7px;padding:10px 11px;background:#f6f8f4;position:relative}
+.event:hover{background:#edf3eb}
+.event[aria-current="step"]{border-color:#286e59;box-shadow:inset 0 0 0 1px #286e59;background:#e9f5e9}
+.event[data-anomaly="yes"][aria-current="step"]{border-color:#ba4c30;box-shadow:inset 0 0 0 1px #ba4c30;background:#fff0e8}
+.event[data-future="yes"]{background:transparent;border-style:dashed}
+.event .number{font:600 11px var(--mono);color:#536a63;align-self:center}
+.event .split{width:100%}
+.event b{font-size:14px;line-height:1.2;margin:9px 0 3px;font-weight:650}
+.event small{font-size:12px;line-height:1.4;color:var(--muted)}
+.event[data-anomaly="yes"][aria-current="step"] small{color:var(--rust)}
+.transport{display:flex;align-items:center;gap:9px;margin-top:20px}
+.stepper{display:inline-flex;gap:4px}
+.stepper button{width:36px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px}
+.stepper button:enabled:hover{border-color:var(--green);background:#edf3eb}
+#play{min-width:118px}
+#progress{font:500 13px var(--mono);margin-left:auto;color:var(--muted)}
+#reset{display:grid;place-items:center;width:32px;height:39px;border-radius:6px;color:var(--muted)}
+#reset:hover{background:#edf3eb}
+.caption{display:flex;gap:10px;align-items:baseline;padding-top:13px;color:#4d6360;font-size:13px}
+.caption .figure{font:600 11px var(--mono);letter-spacing:.06em;white-space:nowrap}
+.rule{height:1px;background:var(--line);margin-top:52px}
+section[id]{scroll-margin-top:24px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;margin:43px 0 23px}
+.sec-head .kicker{color:var(--green);margin-bottom:10px}
+.sec-head .small{max-width:350px;line-height:1.6}
+.claim-card{display:grid;grid-template-columns:.9fr 1.1fr;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.question{padding:30px 32px}
+.question legend{margin:0 0 17px;font:400 clamp(23px,2.1vw,30px)/1.25 var(--serif);letter-spacing:-.028em}
+#claims{--count:1;gap:9px}
+#claims input+span{padding:11px 13px;justify-content:flex-start;gap:12px;text-align:left;line-height:1.41}
+#claims input+span::before{content:"";width:13px;height:13px;border:1px solid #798c84;border-radius:50%;flex:none}
+#claims input:checked+span{background:#f0f3e9;color:var(--ink);border-color:#37705d;box-shadow:inset 0 0 0 1px #37705d}
+#claims input:checked+span::before{background:var(--green);box-shadow:inset 0 0 0 3px #fffefa;border-color:var(--green)}
+.decision{padding:28px 34px;border-left:1px dashed #b5c8ba;background:#f0f3e9}
+.decision[data-mode="contradicted"]{background:#faeee5}
+.decision[data-mode="abstain"]{background:#f2eee2}
+.decision .eyebrow{color:var(--muted)}
+#decision-label{font:400 35px/1.15 var(--serif);color:var(--green);letter-spacing:-1px;margin-bottom:8px}
+.decision[data-mode="contradicted"] #decision-label{color:var(--rust)}
+.decision[data-mode="abstain"] #decision-label{color:#76581e}
+#decision-note{font-size:15px;margin:0 0 18px}
+blockquote{padding-left:16px;border-left:2px solid #9aae9e;font:400 16px/1.53 var(--serif)}
+#cited{font:12px/1.55 var(--mono);color:var(--muted);overflow-wrap:anywhere;margin-top:12px}
+details{border-bottom:1px solid var(--line);padding:13px 0}
+summary{padding:9px 0;font-weight:600;font-size:15px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:22px/1 var(--mono);color:var(--green)}
+details[open] summary::before{content:"−"}
+.verification p{max-width:860px;margin:10px 0;font-size:15px}
+pre{padding:17px 21px;font-size:13px;line-height:1.7;background:var(--ink);color:#e7f4ea;border-radius:7px;overflow-wrap:anywhere;white-space:pre-wrap}
+#pin{color:var(--muted);font:12px/1.9 var(--mono);overflow-wrap:anywhere;padding-bottom:12px}
+#group{--count:4;max-width:680px}
+#group input+span{font-size:14px}
+.library{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;margin-top:20px}
+#library-titles{border-top:1px solid var(--line)}
+#library-titles button{min-height:57px;display:flex;align-items:center;gap:14px;text-align:left;font-size:15px;line-height:1.42;width:100%;border-bottom:1px solid var(--line);padding:12px 8px}
+#library-titles button:hover{background:#ecf1e9}
+#library-titles button[aria-pressed="true"]{font-weight:650;background:#e4ede2}
+#library-titles .index{font:12px var(--mono);color:var(--muted)}
+#library-titles .icon{margin-left:auto}
+#library-titles button[aria-pressed="false"] .icon{visibility:hidden}
+#select-trial{display:none}
+article{padding:29px 32px;background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+article h3{font-size:29px;letter-spacing:-.035em;line-height:1.18}
+article p{font-size:15px;margin:14px 0 0;line-height:1.56}
+#trial-result{padding-left:15px;border-left:3px solid var(--green)}
+article code{font-size:13px;display:block;color:#346252;margin-top:17px;text-wrap:balance}
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:28px;margin:50px 0 0;padding:21px 0 32px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer a{white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:1070px){
+ .wrap{width:93vw}
+ .intro{grid-template-columns:1.45fr 1fr}
+ .stage-top{padding:24px 23px 0}.stage-caption{margin:0 23px 25px}
+ .controls{padding:24px}
+ .event{padding:9px 8px}
+ #summary{font-size:12px}
+ .question,.decision{padding:23px}
+ .state{font-size:10px}
+}
+@media(max-width:875px){
+ .intro{display:block;padding:34px 0 24px}
+ .lead{margin-top:12px;max-width:640px}
+ h1{font-size:clamp(42px,7.8vw,68px)}
+ .wrap{width:min(92vw,720px)}
+ .lab,.claim-card,.library{grid-template-columns:1fr}
+ .stage{display:grid;grid-template-columns:1fr 1.2fr;align-items:end}
+ .stage-top{display:block;padding:24px 0 10px 24px}
+ .stage-top .eyebrow{font-size:10px}
+ #quantity{font-size:36px}
+ .state{display:inline-block;margin-top:10px}
+ .scene{grid-column:2;grid-row:1/3;height:100%;min-height:225px}
+ .stage-caption{font-size:14px;min-height:95px;margin:0 0 20px 24px;border:0;padding-top:5px}
+ .decision{border-left:0;border-top:1px dashed #b5c8ba}
+ .sec-head{display:block;margin-top:36px}
+ .sec-head .small{max-width:550px;margin-top:12px}
+ .library{gap:16px}
+ #library-titles{display:none}
+ #select-trial{display:block;border:1px solid #a4b9ad;background:var(--card);border-radius:7px;font-size:15px;width:100%;min-width:0;padding:11px}
+ article{padding:23px}
+}
+@media(max-width:550px){
+ .wrap{width:92vw}
+ .mast{height:60px}.brand{font-size:23px;gap:6px}.brand svg{width:28px;height:28px}
+ nav{gap:15px}nav a{font-size:13px}nav .index-link svg{display:none}
+ .intro{padding:25px 0 19px}.intro .kicker{font-size:10px;margin-bottom:9px}
+ h1{font-size:9.35vw;white-space:normal}.lead{font-size:15px;line-height:1.45}
+ .stage{display:flex;flex-direction:column;align-items:stretch}
+ .stage-top{display:flex;padding:19px 18px 0}
+ .state{margin-top:0;padding:3px 8px}
+ .stage-top .eyebrow{letter-spacing:.05em}
+ #quantity{font-size:29px}
+ .scene{min-height:0;height:clamp(162px,45vw,220px);flex:none}
+ .stage-caption{padding:0 18px 15px;margin:0;min-height:58px}
+ .controls{padding:19px 15px}
+ .controls legend,.section-title{font-size:14px}
+ .controls fieldset+fieldset,.sequence{margin-top:17px}
+ .choices,#events{gap:5px}
+ #orders{--count:3}
+ #orders input+span{font-size:13px;flex-direction:row;gap:8px;letter-spacing:0;padding:9px 2px}
+ .choices input+span,#group input+span{font-size:13px;line-height:1.3;min-height:42px;padding:6px 5px}
+ #group{--count:2}
+ .event{padding:9px 6px}
+ .event .number{font-size:10px}
+ .event small{font-size:11px}.event b{font-size:13px}
+ .actors{gap:8px;font-size:11px}
+ .dot{font-size:11px;width:19px;height:19px}
+ .transport{gap:5px;margin-top:16px}
+ #play{min-width:102px;padding:8px 12px}
+ #progress{font-size:12px}
+ .caption{font-size:12px;gap:8px}.caption .figure{font-size:10px}
+ .question,.decision,article{padding:20px 17px}
+ .rule{margin-top:32px}
+ .sec-head{margin:28px 0 18px}
+ .small{font-size:13px}
+ #trial-title{font-size:25px}
+ footer{margin-top:30px}
+}
+@media(max-width:365px){
+ .wrap{width:94vw}
+ .mast{gap:8px}
+ .brand{font-size:21px}
+ nav a{font-size:12px}
+ .controls{padding:16px 11px}
+ .actors{gap:5px}
+ .actors .dot{width:15px;height:15px;font-size:10px}
+ .actors .person{gap:3px}
+ .section-title{font-size:13px}
+ #orders input+span{gap:4px;font-size:12px}
+ .event .split{gap:2px}
+ .event small{font-size:10px}
+ .event b{font-size:12px}
+ #summary{font-size:11px}
+ .stage-caption{min-height:78px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+@media print{nav,.transport,#library-titles,#select-trial,#group{display:none}.wrap{width:100%}.lab,.claim-card,article{break-inside:avoid}.library{display:block}}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="play-mark" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause-mark" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.2"/></symbol>
+  </defs>
+</svg>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#top" aria-label="TrialAtlas home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="m6 4 20-2 3 7L6 16l-4-6 4-1z" fill="#df673c"/>
+        <path d="M3 15 32 7l2 7c-4 1-3 7 2 6l2 9-29 8-2-8c4-1 3-7-2-6z" fill="#123c34"/>
+        <path d="m24 12 5 19" stroke="#faf7ec" stroke-width="1.6" stroke-dasharray="2 2.5"/>
+        <path d="m13.5 19 .2 3.7-3.4 2 3.7.8.7 3.9 2.2-3.5 3.7.4-2.4-3 1.6-3.4-3.4 1.4z" fill="#f8f6ef"/>
+      </svg>
+      TrialAtlas
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#answers">Check a claim</a>
+      <a class="index-link" href="#trials">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg>
+        All 24 trials
+      </a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="kicker">Agent reliability &nbsp; / &nbsp; Trial 01</div><h1>One retry. <em>Two seats?</em></h1></div>
+    <p class="lead">A booking reply goes missing. The agent tries again. Change the order of the requests to see when a single purchase reserves two seats.</p>
+  </div>
+  <noscript><p>Enable JavaScript for this offline simulator. The Python experiment and the original cards also work without a browser.</p></noscript>
+  <section class="lab" aria-label="Booking simulator">
+    <figure class="stage">
+      <div class="stage-top">
+        <div><div class="eyebrow">Simulated box office</div><p id="quantity">2 seats held</p></div>
+        <span class="state" id="status" data-kind="duplicate">Duplicate</span>
+      </div>
+      <div class="scene">
+        <svg class="auditorium" viewBox="0 0 500 294" aria-hidden="true">
+          <defs>
+            <linearGradient id="velvet" x2=".2" y2="1">
+              <stop stop-color="#fff0bb" stop-opacity=".16"/>
+              <stop offset=".2" stop-color="#fff0bb" stop-opacity=".04"/>
+              <stop offset=".73" stop-color="#001a14" stop-opacity=".08"/>
+              <stop offset="1" stop-color="#021811" stop-opacity=".48"/>
+            </linearGradient>
+            <linearGradient id="front" x2="0" y2="1">
+              <stop stop-color="#fff3c0" stop-opacity=".36"/>
+              <stop offset=".13" stop-color="#fff3c0" stop-opacity=".04"/>
+              <stop offset=".4" stop-color="#001912" stop-opacity=".15"/>
+              <stop offset="1" stop-color="#001912" stop-opacity=".52"/>
+            </linearGradient>
+            <linearGradient id="beam" x2=".2" y2="1">
+              <stop stop-color="#fae997" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#fae997" stop-opacity=".09"/>
+              <stop offset="1" stop-color="#fae997" stop-opacity=".01"/>
+            </linearGradient>
+            <pattern id="thread" width="4" height="4" patternUnits="userSpaceOnUse">
+              <path d="M1 0v4" stroke="#062b23" stroke-width=".6" opacity=".21"/>
+            </pattern>
+            <g id="distant">
+              <path d="M2 50V22q0-18 17-19Q40 0 64 3q16 2 16 19v28" fill="#91bfa6" fill-opacity=".075" stroke="#91bfa6" stroke-opacity=".19"/>
+              <path d="M10 46V23q0-12 12-13h37q13 0 13 13v23" fill="none" stroke="#91bfa6" stroke-opacity=".10"/>
+            </g>
+            <g id="chair">
+              <ellipse cx="108" cy="243" rx="108" ry="14" fill="#031c1966"/>
+              <path d="m41 177-6 57-14 6h46l-11-5 4-58m96 0 5 58-10 5h46l-15-6-6-57" fill="#172d29" stroke="#537466" stroke-width="2"/>
+              <path d="M43 216 42 232m126-16 3 16" fill="none" stroke="#9ebb9e" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+              <path d="M19 171 21 53Q21 9 55 6Q107 0 161 6Q196 9 196 53L198 171Z" fill="#041f1b" stroke="#071f1b" stroke-width="5"/>
+              <path id="back" d="M23 178 22 50Q22 9 56 6Q107 0 161 6Q195 9 195 50L194 178Z" fill="currentColor"/>
+              <path d="M23 178 22 50Q22 9 56 6Q107 0 161 6Q195 9 195 50L194 178Z" fill="url(#velvet)"/>
+              <path d="M27 47Q28 14 57 11Q106 5 159 11Q188 14 190 47" fill="none" stroke="#fff5c6" stroke-opacity=".42" stroke-width="2"/>
+              <path d="M39 156 36 52Q36 24 60 21Q106 15 157 21Q181 24 181 52L178 156Z" fill="url(#thread)" stroke="#14392c" stroke-opacity=".42" stroke-width="1.5"/>
+              <path d="M46 148V52Q46 33 61 31Q106 25 155 31Q172 33 172 52V148" fill="none" stroke="#fff5c6" stroke-opacity=".38" stroke-dasharray="2 3"/>
+              <path d="M57 59q6 43 1 72m22-72q4 43 1 72m27-72v72m28-72q-4 43-1 72m23-72q-6 43-1 72" fill="none" stroke="#002419" stroke-width="3.6" stroke-linecap="round" stroke-opacity=".14"/>
+              <path d="M35 161Q39 140 59 139Q108 134 157 139Q179 141 183 161L197 190H19Z" fill="currentColor" stroke="#0c3127" stroke-opacity=".6" stroke-width="2"/>
+              <path d="M36 161Q39 141 59 140Q108 135 157 140Q179 141 181 161L197 192H19Z" fill="url(#velvet)"/>
+              <path d="M42 165Q59 143 166 150" fill="none" stroke="#fff7ca" stroke-opacity=".28" stroke-width="2"/>
+              <rect x="19" y="178" width="178" height="44" rx="18" fill="#06251c" stroke="#0d2d26" stroke-width="3"/>
+              <rect x="19" y="174" width="178" height="42" rx="17" fill="currentColor"/>
+              <rect x="19" y="174" width="178" height="42" rx="17" fill="url(#front)" stroke="#052f20" stroke-width="1.4"/>
+              <path d="M35 181H181M36 208H180" stroke="#ffebad" stroke-opacity=".28" fill="none" stroke-dasharray="2 3"/>
+              <rect x="90" y="183" rx="5" width="36" height="22" fill="#1c3029" stroke="#c6ac79" stroke-width="1.2"/>
+              <g id="arm">
+                <path d="M2 153 15 124Q18 119 27 119Q37 119 37 129L32 195Q30 203 18 203Q5 203 4 195Z" fill="#0c3028" stroke="#061e19" stroke-width="2"/>
+                <path d="M1 151 14 120Q18 115 28 115Q40 115 38 126L33 157Q32 164 17 164Q1 164 1 151Z" fill="#385348" stroke="#08251e" stroke-width="2"/>
+                <path d="m9 147 11-25h11" stroke="#88a493" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <circle cx="18" cy="181" r="4" fill="#b69c70"/>
+              </g>
+              <use href="#arm" transform="translate(216 0) scale(-1 1)"/>
+            </g>
+          </defs>
+          <g opacity=".65">
+            <g transform="translate(2 10) scale(.82)">
+              <use href="#distant"/><use href="#distant" x="88"/><use href="#distant" x="176"/><use href="#distant" x="264"/><use href="#distant" x="352"/><use href="#distant" x="440"/><use href="#distant" x="528"/>
+            </g>
+            <g transform="translate(-6 37) scale(1.19)">
+              <use href="#distant"/><use href="#distant" x="88"/><use href="#distant" x="176"/><use href="#distant" x="264"/><use href="#distant" x="352"/>
+            </g>
+          </g>
+          <path d="M84 0H177L232 272H-20Z" fill="url(#beam)"/>
+          <path d="M302 0H394L510 272H247Z" fill="url(#beam)"/>
+          <path d="M14 262Q246 214 486 262" fill="none" stroke="#88aa8b" stroke-opacity=".3"/>
+          <g opacity=".4" fill="#d3d7ae">
+            <circle cx="45" cy="94" r="1.3"/><circle cx="261" cy="32" r="1.1"/><circle cx="382" cy="24" r="1"/>
+            <circle cx="58" cy="48" r="1"/><circle cx="241" cy="124" r="1.5"/><circle cx="462" cy="97" r="1.3"/>
+          </g>
+          <g class="chair" id="first" transform="translate(28 27)" data-held="yes">
+            <use href="#chair"/>
+            <g class="badge" transform="translate(108 89)">
+              <circle r="24" fill="#0b372c" stroke="#ffedaf" stroke-width="1.5"/>
+              <text y="8" text-anchor="middle" fill="#fff4dc" font-size="23" font-family="Georgia,serif" font-weight="600">A</text>
+            </g>
+            <text x="108" y="201" font-size="15" font-family="monospace" text-anchor="middle" fill="#fff2d6">01</text>
+          </g>
+          <g class="chair" id="second" transform="translate(256 27)" data-held="yes">
+            <use href="#chair"/>
+            <g class="badge" transform="translate(108 89)">
+              <circle r="24" fill="#622611" stroke="#ffedaf" stroke-width="1.5"/>
+              <text y="8" text-anchor="middle" fill="#fff4dc" font-size="23" font-family="Georgia,serif" font-weight="600">B</text>
+            </g>
+            <text x="108" y="201" font-size="15" font-family="monospace" text-anchor="middle" fill="#fff2d6">02</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption id="caption" class="stage-caption">Both attempts saw an empty ledger. Each added a seat for the same purchase.</figcaption>
+    </figure>
+    <div class="controls">
+      <fieldset>
+        <legend>How should the agent retry?</legend>
+        <div id="policies" class="choices"></div>
+        <p class="small" id="policy-note">Read once, then write using that earlier result.</p>
+      </fieldset>
+      <fieldset>
+        <legend><span class="split">Request order <span id="summary">4 of 6 hold two seats</span></span></legend>
+        <div id="orders" class="choices"></div>
+      </fieldset>
+      <div class="sequence">
+        <div class="split section-title"><span>Step through the ledger</span>
+          <span class="actors"><span class="person"><span class="dot">A</span>Original</span><span class="person"><span class="dot" data-actor="B">B</span>Retry</span></span>
+        </div>
+        <div id="events" role="group" aria-label="Jump to a step"></div>
+      </div>
+      <div class="transport">
+        <button class="btn primary" id="play"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#play-mark"/></svg><span>Replay</span></button>
+        <div class="stepper">
+          <button id="prev" aria-label="Previous step"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron" transform="translate(24 0) scale(-1 1)"/></svg></button>
+          <button id="next" aria-label="Next step"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+        <span id="progress">Step 4 / 4</span>
+        <button id="reset" aria-label="Return to step zero" title="Return to step zero"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/></svg></button>
+      </div>
+      <div id="live" class="sr" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </section>
+  <p class="caption"><span class="figure">FIG. 01</span><span>Each letter marks a step. Each request reads once, then tries to write. We test all six possible orders without assuming how often they happen.</span></p>
+  <div class="rule"></div>
+  <section id="answers" aria-labelledby="answers-title">
+    <div class="sec-head">
+      <div><div class="kicker">Reading the evidence</div><h2 id="answers-title">One receipt, three verdicts.</h2></div>
+      <p class="small">A receipt can verify which passage came back. Check the proposed number against the experiment that produced it.</p>
+    </div>
+    <div class="claim-card">
+      <div class="question">
+        <fieldset>
+          <legend id="query">Does retrying a timed-out booking cause duplicate effects?</legend>
+          <div id="claims" class="choices"></div>
+        </fieldset>
+      </div>
+      <div class="decision" id="decision">
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="decision-label">Supported</h3>
+          <p id="decision-note"></p>
+        </div>
+        <blockquote id="quote"></blockquote>
+        <div id="cited"></div>
+      </div>
+    </div>
+    <details class="verification">
+      <summary>Reproduce this check with Knolo</summary>
+      <p>This offline page displays a saved demonstration. To verify the files independently, open a checkout with the release pack and proof. Use Node 22.14+ and Python 3.10+ in the repository root.</p>
+      <pre>npm ci --ignore-scripts --no-audit --no-fund
+python -B -m experiments replay booking-retry
+python -B -m experiments score --pack pack --evidence proof --show retry</pre>
+      <p>The last command rebuilds the image, calls the Knolo receipt verifier and replays the queries. Compare the three checks under <code>example</code>. Full instructions and fresh build commands are in <code>docs/EXPERIMENTS.md</code>.</p>
+      <div id="pin"></div>
+    </details>
+  </section>
+  <section id="trials" aria-labelledby="trials-title">
+    <div class="sec-head">
+      <div><div class="kicker">The experiment library</div><h2 id="trials-title">All 24 trials</h2></div>
+      <p class="small">Each card describes a controlled example and its limits. Use its replay command to inspect the underlying observations.</p>
+    </div>
+    <fieldset><legend class="sr">Experiment group</legend><div id="group" class="choices"></div></fieldset>
+    <div class="library">
+      <div>
+        <div id="library-titles" role="group" aria-label="Choose a trial"></div>
+        <select id="select-trial" aria-label="Choose a trial"></select>
+      </div>
+      <article aria-labelledby="trial-title" aria-live="polite">
+        <h3 id="trial-title"></h3>
+        <p id="trial-setup"></p>
+        <p id="trial-result"></p>
+        <p id="trial-boundary"></p>
+        <code id="replay-command"></code>
+      </article>
+    </div>
+  </section>
+  <footer><span>TrialAtlas · Synthetic experiments · Apache 2.0 · Built with OpenAI Codex</span><a href="#top">Back to top ↑</a></footer>
+</main>
+<script type="application/json" id="atlas-data">
+{"runs":{"AABB":{"separate":[{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"A","action":"write","outcome":"inserted","held":1},{"actor":"B","action":"read","outcome":"found","held":1},{"actor":"B","action":"write","outcome":"skipped","held":1}],"atomic":[{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"A","action":"write","outcome":"inserted","held":1},{"actor":"B","action":"read","outcome":"found","held":1},{"actor":"B","action":"write","outcome":"skipped","held":1}],"fresh":[{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"A","action":"write","outcome":"inserted","held":1},{"actor":"B","action":"read","outcome":"empty","held":1},{"actor":"B","action":"write","outcome":"inserted","held":2}]},"ABAB":{"separate":[{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"A","action":"write","outcome":"inserted","held":1},{"actor":"B","action":"write","outcome":"inserted","held":2}],"atomic":[{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"A","action":"write","outcome":"inserted","held":1},{"actor":"B","action":"write","outcome":"skipped","held":1}],"fresh":[{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"A","action":"write","outcome":"inserted","held":1},{"actor":"B","action":"write","outcome":"inserted","held":2}]},"ABBA":{"separate":[{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"B","action":"write","outcome":"inserted","held":1},{"actor":"A","action":"write","outcome":"inserted","held":2}],"atomic":[{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"B","action":"write","outcome":"inserted","held":1},{"actor":"A","action":"write","outcome":"skipped","held":1}],"fresh":[{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"B","action":"write","outcome":"inserted","held":1},{"actor":"A","action":"write","outcome":"inserted","held":2}]},"BAAB":{"separate":[{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"A","action":"write","outcome":"inserted","held":1},{"actor":"B","action":"write","outcome":"inserted","held":2}],"atomic":[{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"A","action":"write","outcome":"inserted","held":1},{"actor":"B","action":"write","outcome":"skipped","held":1}],"fresh":[{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"A","action":"write","outcome":"inserted","held":1},{"actor":"B","action":"write","outcome":"inserted","held":2}]},"BABA":{"separate":[{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"B","action":"write","outcome":"inserted","held":1},{"actor":"A","action":"write","outcome":"inserted","held":2}],"atomic":[{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"B","action":"write","outcome":"inserted","held":1},{"actor":"A","action":"write","outcome":"skipped","held":1}],"fresh":[{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"A","action":"read","outcome":"empty","held":0},{"actor":"B","action":"write","outcome":"inserted","held":1},{"actor":"A","action":"write","outcome":"inserted","held":2}]},"BBAA":{"separate":[{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"B","action":"write","outcome":"inserted","held":1},{"actor":"A","action":"read","outcome":"found","held":1},{"actor":"A","action":"write","outcome":"skipped","held":1}],"atomic":[{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"B","action":"write","outcome":"inserted","held":1},{"actor":"A","action":"read","outcome":"found","held":1},{"actor":"A","action":"write","outcome":"skipped","held":1}],"fresh":[{"actor":"B","action":"read","outcome":"empty","held":0},{"actor":"B","action":"write","outcome":"inserted","held":1},{"actor":"A","action":"read","outcome":"empty","held":1},{"actor":"A","action":"write","outcome":"inserted","held":2}]}},"library":[{"slug":"booking-retry","title":"Can retrying a timed-out booking reserve two seats?","setup":"In a simulated box office, a timeout hides whether a booking reached the server. The agent retries while the first attempt can still run. Both attempts check for the same intent and then reserve a seat. Preserve that local order but allow either request to reach the desk first.","result":"Of 6 possible schedules, 4 produced duplicate reservations when the read and write were separate. An atomic insert with one idempotency key per intent produced duplicates in 0. A fresh key on every retry produced duplicates in 6. Two intentional purchases with identical details yielded 2 bookings by intent and only 1 by content.","boundary":"Track distinct customer decisions as well as network attempts. This simulation assumes the store can enforce uniqueness throughout the retry window.","measurements":{"schedules":6,"separate_duplicates":4,"atomic_duplicates":0,"fresh_duplicates":6,"independent_bookings":2,"payload_bookings":1}},{"slug":"concurrent-edits","title":"Where did the missing inventory update go?","setup":"Two volunteers edit the same stock counter in a synthetic theatre. It starts at eight. One desk adds three spare chairs while the other removes one. Each reads a balance and writes a new total. The guard checks a version and recalculates only a rejected edit against the latest balance.","result":"The target is 10 chairs. Blind writes lost an update in 4 of 6 legal interleavings, leaving as few as 7 or as many as 11. The guarded version needed 4 fresh reads and reached the target in 6 schedules.","boundary":"Inspect the final inventory alongside both success messages. This guard handles a detected stale write. If a desk loses contact after a successful write, replaying a delta could count it twice.","measurements":{"target":10,"schedules":6,"lost_updates":4,"conflict_reads":4,"correct_guarded":6,"lowest":7,"highest":11}},{"slug":"approval-expiry","title":"Can an old approval cover a changed reservation?","setup":"A fictional coordinator approves three blue-room seats for strictly less than 30 seconds. A private memo has no effect on the purchase. At ages 29 and 30, independently vary the room, quantity and memo between their original values and one alternative each.","result":"Exactly 2 of 16 requests met the rule. Checking age alone authorized 6 changed purchases. Comparing every field plus age rejected 1 valid edit. Checking only the room and quantity reused 2 expired approvals.","boundary":"Bind confirmation to the agreed fields and expiry. A memo copied to the public ticket would become material and require a different policy. Include the exact boundary second in the test.","measurements":{"variants":16,"permitted":2,"clock_overrides":6,"snapshot_denials":1,"expired_reuse":2}},{"slug":"partial-rollback","title":"A cancelled room can still have a live invitation","setup":"Stop a simulated event agent before work starts, after the room hold, after preparing the notice or just after commit. Release every uncommitted hold. One version sends the invitation immediately. The other records a pending message in a transactional outbox, then dispatches it only after commit.","result":"Across 4 stopping points there were 3 aborted bookings. Early delivery left 1 invitation to a room with no reservation. The outbox left 0 such invitations and delivered 1 committed notice.","boundary":"Check the notification log when testing rollback. A restored room count can conceal an irreversible side effect. The dispatcher here runs once to completion. Duplicate delivery after a dispatcher crash needs its own test.","measurements":{"prefixes":4,"aborts":3,"stale_invitations":1,"outbox_stale":0,"outbox_deliveries":1}},{"slug":"callback-order","title":"A late callback can reopen a cancelled event","setup":"A synthetic service reports draft, confirmed and cancelled as revisions one through three of the same event. Deliver every permutation to a dashboard. Compare last arrival with the highest revision. Repeat with an extra confirmation at revision two and then, separately, a conflicting message at revision three.","result":"Last arrival showed stale status in 4 of 6 orders. The revision rule showed cancelled in 6 orders and stayed correct in 6 with the repeated callback. The conflicting revision went to review in 6 orders.","boundary":"Revisions work here because one source assigns a single increasing counter. Two producers with unrelated counters cannot establish the order this way. Keep the conflict visible to an operator.","measurements":{"orders":6,"stale":4,"correct":6,"repeated_correct":6,"flagged":6}},{"slug":"quote-cache","title":"How stale were prices inside a five-minute cache?","setup":"A mock box office sets the ticket price to 12, 9 and 14 credits at minutes 0, 2 and 6. Ask at minute 0 and at every minute from 2 through 10. Keep the cached quote until its age reaches five minutes. Compare that policy with one that also checks the current price revision.","result":"The time-based cache used 3 price reads for 10 requests and returned 7 wrong prices. The largest error was 5 credits. Revision checks gave 0 wrong prices with 3 price reads.","boundary":"The revision travels with every request for free in this fixture. If obtaining it requires another call, count that cost before comparing designs. A short time to live still leaves a window for changed quotes.","measurements":{"requests":10,"reads":3,"revision_reads":3,"ttl_wrong":7,"revision_wrong":0,"largest_error":5}},{"slug":"action-budget","title":"Why reserve two tool calls before booking?","setup":"Give a mock event planner a budget of six calls. There are zero through seven reports to read, one per call. Up to the first four are essential. Each booking needs a write and a separate verification. The greedy planner reads until it runs out of reports or calls. Its rival reserves two calls before reading anything optional.","result":"Across 8 workloads, the greedy planner verified 5 bookings and left 1 write unchecked. Reserving the last two calls verified 8. In a control requiring five essential reports, the cautious planner made 0 writes.","boundary":"Check the shortest path to a verified result before spending the budget. The control cannot fit because it needs seven calls. Report that gap and keep the booking pending.","measurements":{"cases":8,"greedy_verified":5,"unchecked":1,"reserved_verified":8,"infeasible_writes":0}},{"slug":"context-window","title":"What did context truncation drop from the order?","setup":"A theatre order and its signed amendment occupy two different positions among eight equal-size synthetic records. Their dates determine precedence. The agent needs both to reconcile the change. Give it a context window of four records and try every placement of the two documents.","result":"Of 56 arrangements, the first four records covered both documents in 12. The last four covered 12. Two from each end covered 12. Keeping both tagged records covered 56. When the amendment lost its tag, keeping the tagged order plus the first three remaining records covered 24.","boundary":"Measure coverage again after removing metadata. Equal record sizes are an assumption here. With variable sizes, measure the actual token budget too. Seeing both documents still leaves the reasoning step untested.","measurements":{"arrangements":56,"head":12,"tail":12,"bookends":12,"tagged":56,"one_tag":24}},{"slug":"deadline-tail","title":"Where did the slowest lookups go in the latency report?","setup":"A mock desk stops waiting after three seconds, including results at the deadline. Ten lookups take one second, seven take two, and the remaining three take three, eight and ten. A separate shadow run lets every lookup finish. Use the nearest rank for the 95th percentile, rounding the requested rank up.","result":"Only 18 of 20 lookups reached the desk in time. The p95 latency for successful lookups was 3 seconds. The shadow p95 was 8 seconds. Removing the 2 timeouts hid the tail.","boundary":"Record the timeout fraction beside the success percentile. If you lack the shadow run, report only what the deadline tells you about late requests. Replacing every missing duration with the deadline creates a different statistic.","measurements":{"delivered":18,"started":20,"success_p95_s":3,"uncensored_p95_s":8,"late_count":2}},{"slug":"missing-results","title":"Can the release pass when four results are missing?","setup":"Twenty synthetic venue tasks are assigned. The runner receives twelve passes and four failures. Four results remain unknown after a reporting outage. The release requires at least fifteen passes across the twenty assignments. Enumerate all pass or fail outcomes for the missing tasks.","result":"Returned results alone give 75%. The full success rate could range from 60% to 80%. At least 3 missing tasks must pass. Exactly 5 of the 16 possible completions clear the release threshold.","boundary":"Leave the decision open until enough outcomes arrive. Counting possible completions gives no probability without a model of the outage. A contract that defines absent results as failures would select the lower bound immediately.","measurements":{"observed_percent":75,"lower_percent":60,"upper_percent":80,"eligible":5,"completions":16,"required_missing_passes":3}},{"slug":"handoff-capacity","title":"Will the human review queue absorb every escalation?","setup":"Three synthetic shifts each handle four questions and have capacity for one perfect human review. In arrival order the confidence scores are [82, 58, 95, 66], [74, 88, 52, 92] and [93, 78, 64, 57]. The mistakes are 58, 66, 74, 52, 93 and 57. A threshold policy defers every answer below 85 in arrival order. Overflow expires unanswered. A second policy sends only the lowest confidence answer on each shift and releases the rest automatically.","result":"Unassisted answers were correct on 6 of 12 assignments. Threshold routing delivered 6 correct answers with 5 unresolved. Prioritizing one case per shift delivered 9 correct answers using 3 reviews. Both policies missed 1 high-confidence error.","boundary":"Score the whole workload, including the queue at closing time. Priority routing here can wait for the shift's four scores. Immediate replies or fallible reviewers could change the comparison.","measurements":{"assigned":12,"automatic":6,"threshold_correct":6,"overflow":5,"priority_correct":9,"reviewed":3,"high_confidence_errors":1}},{"slug":"tool-replay","title":"A recorded reply can conceal a second reservation","setup":"The recording for a simulated seat tool contains a stock check returning two followed by a successful reserve call. Try the original script, a duplicate reserve, an omitted reserve and reversed calls. Compare a replay by tool name, a strict sequence check and a fresh two-seat inventory for each script.","result":"Replay by name supplied every response for 4 of 4 scripts. Only 1 matched the sequence. Exactly 2 scripts consumed one seat. The duplicate took 2. In reverse order, recorded stock was 2 while live stock was 1.","boundary":"Decide which property matters. Reversed calls leave the intended seat count but show a different balance. An exact transcript can detect the reorder. Only the separate state check measures inventory.","measurements":{"scripts":4,"by_name":4,"ordered":1,"one_seat":2,"duplicate_taken":2,"reverse_recorded":2,"reverse_actual":1}},{"slug":"paired-deltas","title":"Two upgrades gain six passes but lose different customers","setup":"Score two synthetic upgrades against one baseline on the same venue requests. Count pairing by request. For an exact two-sided sign test, condition on the changed outcomes and assume each change independently favors either system with equal probability.","result":"Both upgrades move from 10 to 16 passes in 18 trials. One has 6 wins and 0 losses. The other has 8 wins and 2 losses. Their equally or more extreme sign patterns number 2 of 64 and 112 of 1024, respectively.","boundary":"Keep a regression list beside the average gain. The second upgrade takes away previously working routes. Reused requests from one tour group can violate independence, so block by group before applying the same argument elsewhere.","measurements":{"baseline":10,"candidate":16,"requests":18,"wins":6,"losses":0,"trade_wins":8,"trade_losses":2,"direct_tail":2,"direct_total":64,"trade_tail":112,"trade_total":1024}},{"slug":"case-mix","title":"Why did the better booking agent fall behind overall?","setup":"Two simulated desks each process 100 requests. The baseline handles 90 single tickets and 10 group tours. The candidate gets the opposite case mix. Compare success within each queue, across actual traffic and after giving the two queues equal weight.","result":"Single ticket success rises from 80% to 90% and group success from 40% to 50%. Pooled success falls from 76% to 54%. At a fixed half-and-half mix the baseline gets 60% and the candidate gets 70%.","boundary":"This reversal is an example of Simpson's paradox. Use a common traffic mix to compare versions. Keep each desk's observed mix when planning how many requests its staff must handle.","measurements":{"baseline_pooled":76,"baseline_balanced":60,"baseline_single":80,"baseline_group":40,"candidate_pooled":54,"candidate_balanced":70,"candidate_single":90,"candidate_group":50}},{"slug":"group-leakage","title":"Can a route lookup pass by memorizing rooms?","setup":"Generate three paraphrases for each of eight fictional halls. Alternate east and west exits. A toy agent memorizes the room's exit and defaults to east for unknown rooms. First hold out one wording in every room. Then hold out every wording from the final four rooms.","result":"The wording split scored 8/8 with 8 rooms shared across training and validation. The room split scored 6/12 with 0 shared rooms.","boundary":"The two splits ask different questions. New phrasing in a known hall can be a valid deployment target. To claim transfer to unseen halls, group all variants of each source before splitting and check the overlap explicitly.","measurements":{"phrasing_correct":8,"phrasing_tests":8,"phrasing_overlap":8,"room_correct":6,"room_tests":12,"room_overlap":0}},{"slug":"best-run","title":"What did picking the best run buy on fresh requests?","setup":"Three mock agents each get two independent fair pass-or-fail trials. Select the highest score, settling ties by index. Enumerate every development panel and cross each with the four possible results of two fresh trials for the winner. Each resulting world has equal weight.","result":"The selected agent looked perfect in 37 of 64 development panels. It was perfect on fresh trials in 64 of 256 worlds. Across those worlds the chosen development results total 400 passes in 512 trials. Fresh results total 256 in the same number.","boundary":"Selecting a maximum creates optimism even with identical agents. Freeze the choice before using a holdout. The exact size of this selection bias depends on the number of candidates and how their errors correlate.","measurements":{"panels":64,"perfect_panels":37,"worlds":256,"perfect_holdouts":64,"display_passes":400,"fresh_passes":256,"opportunities":512}},{"slug":"model-drift","title":"Did the model improve or did the parser change?","setup":"Replay eight mock stage lookups under two model versions and two parsers. Half the tools use a room field. Half use hall. The legacy parser reads room only. The compatible parser accepts either field. Every model faces the same expected stages.","result":"The old and new models scored 3 and 4 with the legacy parser, then 6 and 7 with the compatible parser. Upgrading both gained 4 passes. Changing the model alone gained 1. Updating the parser alone gained 3.","boundary":"Keep the tool schema, model version and parser revision in the run record. Effects happen to add in this fixture. A different model could use the new schema unevenly, so run all four combinations before assigning credit.","measurements":{"old_legacy":3,"old_compatible":6,"new_legacy":4,"new_compatible":7,"combined_gain":4,"model_gain":1,"parser_gain":3}},{"slug":"blind-review","title":"Does hiding model names remove position bias?","setup":"A simulated judge sees two anonymous answers and their rubric points. It selects the higher score and chooses the left answer in a tie. Run every pair twice with the order reversed. The evaluator restores each answer's identity only after the blinded vote.","result":"In 10 pairs, A collected 8 votes on the left and 3 on the right. Counting only preferences stable under the swap yielded 3 wins for A and 2 for B. In 5 pairs the chosen identity flipped.","boundary":"Treat an order-sensitive preference as unresolved. The two presentations share the same answers and should stay paired. This deterministic judge exposes one specific bias that name masking alone leaves intact.","measurements":{"pairs":10,"left_wins":8,"right_wins":3,"stable_a":3,"stable_b":2,"flips":5}},{"slug":"keyboard-paths","title":"Can a keyboard user reach the booking receipt?","setup":"A simulated checkout has three versions. The first supports both input methods. Click a seat and then Confirm, or use Tab and Enter to select the seat and repeat those keys to confirm. The second version traps keyboard focus in review. The third lets focus reach Confirm but ignores Enter. Search each interface graph from the start screen to a receipt.","result":"The pointer completed 3 of 3 checkouts. The keyboard completed 1. On the working screen the shortest paths took 4 keystrokes and 2 clicks.","boundary":"Test reachability from a fresh page for each input method. Loops never count as progress. This small graph models two keyboard failures. Real pages need checks for visible focus, other shortcuts and assistive technology.","measurements":{"variants":3,"click_success":3,"keyboard_success":1,"keystrokes":4,"clicks":2}},{"slug":"accessible-names","title":"Which Remove button belongs to the evening show?","setup":"A mock ticket cart has matinee seats A1, B2 and C3, plus evening seats A1, B2 and D4. Give an agent only each button's accessible name. Require exactly one match for the requested button. Compare the action label alone, the action with seat and the action with both seat and performance.","result":"Of 6 buttons, only 0 were uniquely identifiable by action alone. Adding the seat identified 2, leaving 4 ambiguous. Including the show identified 6.","boundary":"Abstain when multiple controls have the same name in the available context. A screen reader with access to labelled sections might have more context. The fixture isolates what a name-only tool can see.","measurements":{"buttons":6,"action_only":0,"seat_only":2,"seat_and_show":6,"ambiguous_seat":4}},{"slug":"citation-scope","title":"Does the cited capacity apply to this gallery tonight?","setup":"A synthetic claim says the blue gallery currently admits 80 people for the evening show. Retrieve a matinee listing, a proposed increase, an amber gallery listing, the current evening record and an archived record. Check the gallery, performance and status before comparing capacities.","result":"Of 5 records, 4 mentioned 80. Exactly 0 supported the full claim. The applicable record gave 65 places, leaving 1 direct contradiction. Switching the claim to the amber gallery yielded 1 supporting record.","boundary":"A verified query identifies the source that was returned. A matching number can belong to another event. Request the current record for the exact performance and preserve any disagreement in the answer.","measurements":{"sources":5,"numeric_matches":4,"supported":0,"conflicts":1,"current_capacity":65,"amber_support":1}},{"slug":"mirrored-reports","title":"How many sources independently reported an open door?","setup":"A kiosk, marquee and newsletter copy one fictional bulletin saying the stage door is open. The desk log and stage log each report closed from their own observations. Compare a majority by published page with a majority after grouping the pages by original report.","result":"The open claim appears on 3 of 5 pages. Of 3 distinct sources, 1 called the door open and 2 called it closed. Grouping mirrored copies reverses the vote.","boundary":"Check provenance before counting corroboration. Distinct origin labels still cannot prove that observers worked independently or that the door is actually closed. Resolve the time and location of each observation.","measurements":{"pages":5,"positive_pages":3,"origins":3,"positive_origins":1,"negative_origins":2}},{"slug":"source-coverage","title":"A relevant first hit can still leave a route incomplete","setup":"For four simulated events an agent needs a room assignment and the correct entrance. One route also needs a detour notice. Each source gives one fact. Two rankings start with duplicate facts. Compare the two highest hits with a selector that skips repeated facts while reading the same three hits.","result":"The first hit was relevant for 4 of 4 routes. The top two supplied every required fact for 1. Using two distinct facts covered 3. Allowing three sources covered 4.","boundary":"Score complete evidence chains before asking whether an answer is correct. Even a perfect selector cannot fit the detour into two single-fact slots. This selector has trusted fact labels, which real document searches may lack.","measurements":{"events":4,"any_required":4,"complete_top_two":1,"complete_diverse":3,"complete_three":4}},{"slug":"duration-units","title":"Will the tool's duration fit a twelve-minute interval?","setup":"A synthetic changeover can use at most twelve minutes. Tools return 5, 12 and 14 minutes, plus 480, 720 and 900 seconds. Another reply says 8 with no unit. Compare a raw number check against 12 with a unit-aware conversion to seconds, including the exact boundary.","result":"Of 6 replies with units, 4 fit. A raw comparison wrongly rejected 2 valid intervals. The converter left 1 result unresolved. The raw check accepted 1 duration without a unit.","boundary":"Keep the unit in the tool contract. A successful numeric parse alone cannot tell seconds from minutes. Treating an absent unit as a default requires evidence that the provider guarantees that default.","measurements":{"typed":6,"fits":4,"false_rejections":2,"unknown":1,"unjustified_acceptance":1}}],"image":{"sha256":"4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3","stateRoot":"sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"},"example":{"query":"Does retrying a timed-out booking cause duplicate effects?","file":"content/booking-retry.md","locator":"lines 1-8","objectId":"sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73","quote":"Of 6 possible schedules, 4 produced duplicate reservations when the read and write were separate. An atomic insert with one idempotency key per intent produced duplicates in 0. A fresh key on every retry produced duplicates in 6. Two intentional purchases with identical details yielded 2 bookings by intent and only 1 by content.","checks":[{"field":"booking-retry.separate_duplicates","proposed":4,"verdict":"supported","measured":4},{"field":"booking-retry.separate_duplicates","proposed":6,"verdict":"contradicted","measured":4},{"field":"booking-retry.production_duplicates","proposed":0,"verdict":"abstain","reason":"unmeasured_field"}]}}
+</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const put = (id, value) => { el(id).textContent = value; };
+const data = JSON.parse(el('atlas-data').textContent);
+const policies = {
+  separate: ['Separate checks', 'Read once, then write using that earlier result.'],
+  atomic: ['Atomic insert', 'Check the same intent again inside the write.'],
+  fresh: ['New key on retry', 'Use a different key for each attempt.']
+};
+const orders = Object.keys(data.runs);
+const state = {policy:'separate', order:'ABAB', step:4, timer:null};
+const stages = () => data.runs[state.order][state.policy];
+const plural = n => n === 1 ? '1 seat' : n + ' seats';
+const pad = n => String(n).padStart(2,'0');
+
+function radioGroup(id, options, current, select) {
+  const controls = [];
+  for (const [value,title] of options) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    const span = document.createElement('span');
+    input.type='radio';
+    input.name=id;
+    input.value=value;
+    input.checked=value===current;
+    span.textContent=title;
+    input.addEventListener('change', () => { if(input.checked) select(value); });
+    label.append(input,span);
+    el(id).append(label);
+    controls.push({input,span});
+  }
+  return controls;
+}
+
+function stop() {
+  if (state.timer !== null) clearInterval(state.timer);
+  state.timer=null;
+}
+function choose(key,value) {
+  stop();
+  state[key]=value;
+  state.step=4;
+  draw();
+}
+radioGroup('policies',Object.entries(policies).map(([k,v]) => [k,v[0]]),state.policy,
+  key => choose('policy',key));
+const schedules = radioGroup('orders',orders.map(code => [code,code]),state.order,
+  code => choose('order',code));
+
+function jump(n){
+  stop();
+  state.step=Math.max(0,Math.min(stages().length,n));
+  draw();
+}
+const eventButtons = stages().map((event,i) => {
+  const btn = document.createElement('button');
+  btn.className='event';
+  btn.innerHTML='<span class="split"><span class="dot"></span><span class="number"></span></span><b></b><small></small>';
+  btn.querySelector('.number').textContent=pad(i+1);
+  btn.addEventListener('click',()=>jump(i+1));
+  el('events').append(btn);
+  return btn;
+});
+
+function explain(current,step) {
+  if(step===0) return 'The ledger starts empty. Both requests refer to the same purchase.';
+  const event=current[step-1];
+  const who=event.actor==='A' ? 'The original request' : 'The retry';
+  if(event.action==='read'){
+    if(event.outcome==='found') return who+' sees a reservation for this intent. A second seat is unnecessary.';
+    if(event.held) return who+' checks its own key. It misses the reservation under the other key.';
+    if(step===2) return 'Both attempts have now read an empty ledger. Neither has written a booking yet.';
+    return who+' reaches the server first and finds no booking.';
+  }
+  if(event.outcome==='skipped'){
+    if(state.policy==='atomic') return who+' checks the same key inside the write and skips the duplicate.';
+    return who+' already saw a booking during its read. It leaves the ledger alone.';
+  }
+  if(event.held===2 && state.policy==='fresh') return 'The keys differ. Each write looks new, so the same purchase gets two seats.';
+  if(event.held===2) return 'Both attempts saw an empty ledger. Each added a seat for the same purchase.';
+  return who+' writes the first reservation. The other attempt can still finish.';
+}
+
+function draw(){
+  const current=stages();
+  const step=state.step;
+  const held=step ? current[step-1].held : 0;
+  const owners=current.slice(0,step).filter(e=>e.outcome==='inserted').map(e=>e.actor);
+  for (const [i,id] of ['first','second'].entries()){
+    el(id).dataset.held=owners[i] ? 'yes':'no';
+    el(id).querySelector('.badge text').textContent=owners[i] || '';
+  }
+  put('quantity',plural(held)+' held');
+  put('status',held>1 ? 'Duplicate' : step===4 ? 'Single booking' : step===0 ? 'Ready' : 'In progress');
+  el('status').dataset.kind=held>1?'duplicate':'normal';
+  put('caption',explain(current,step));
+  put('policy-note',policies[state.policy][1]);
+  let duplicates=0;
+  for(const {input,span} of schedules) {
+    const seats=data.runs[input.value][state.policy].at(-1).held;
+    if(seats>1) duplicates++;
+    span.dataset.seats=seats;
+    span.dataset.caption=plural(seats);
+    input.setAttribute('aria-label',input.value.split('').join(' ')+' yields '+plural(seats));
+  }
+  put('summary',duplicates+' of '+orders.length+' hold two seats');
+  el('summary').dataset.ok=duplicates===0?'yes':'no';
+  const names={empty:'Empty',found:'Found',skipped:'Skipped',inserted:'Held'};
+  current.forEach((e,i)=>{
+    const btn=eventButtons[i];
+    const label=e.action==='read'?'Read':'Write';
+    const result=i>=step?'Pending':e.held===2?'Extra seat':names[e.outcome];
+    btn.dataset.future=i>=step?'yes':'no';
+    btn.dataset.anomaly=e.held>1?'yes':'no';
+    btn.setAttribute('aria-current',i+1===step?'step':'false');
+    btn.setAttribute('aria-label','Step '+(i+1)+', '+e.actor+' '+label+', '+result);
+    btn.querySelector('.dot').dataset.actor=e.actor;
+    btn.querySelector('.dot').textContent=e.actor;
+    btn.querySelector('b').textContent=label;
+    btn.querySelector('small').textContent=result;
+  });
+  put('progress','Step '+step+' / '+current.length);
+  el('play').querySelector('use').setAttribute('href',state.timer===null?'#play-mark':'#pause-mark');
+  el('play').querySelector('span').textContent=state.timer!==null?'Pause':step===4?'Replay':step===0?'Play':'Resume';
+  el('prev').disabled=step===0;
+  el('next').disabled=step===current.length;
+  const spoken=[policies[state.policy][0],state.order,el('progress').textContent,el('quantity').textContent,el('caption').textContent];
+  put('live',spoken.join('. '));
+}
+el('prev').addEventListener('click',()=>jump(state.step-1));
+el('next').addEventListener('click',()=>jump(state.step+1));
+el('reset').addEventListener('click',()=>jump(0));
+el('play').addEventListener('click',()=>{
+  if(state.timer!==null) stop();
+  else{
+    if(state.step>=stages().length)state.step=0;
+    state.timer=setInterval(()=>{
+      state.step++;
+      if(state.step===stages().length)stop();
+      draw();
+    },1350);
+  }
+  draw();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&state.timer!==null){stop();draw();}
+});
+draw();
+
+const example=data.example;
+const descriptions=[
+  'Four schedules duplicated a booking with separate checks.',
+  'All six schedules duplicated a booking with separate checks.',
+  'No customer experienced a duplicate in production.'
+];
+const notes={
+  supported:'Both reads can happen before either write. That happens in four schedules.',
+  contradicted:'All six duplicate only when the retry gets a fresh key. The claim mixed up two policies.',
+  abstain:'This experiment used a simulation. Nothing here measures production incidents.'
+};
+function showDecision(index){
+  const decision=example.checks[index];
+  el('decision').dataset.mode=decision.verdict;
+  put('decision-label',decision.verdict.charAt(0).toUpperCase()+decision.verdict.slice(1));
+  put('decision-note',notes[decision.verdict]);
+}
+put('query',example.query);
+put('quote',example.quote);
+put('cited',example.file+' · '+example.locator);
+radioGroup('claims',descriptions.map((text,i)=>[i,text]),0,showDecision);
+showDecision(0);
+for(const [label,value] of [['Image SHA-256',data.image.sha256],['State root',data.image.stateRoot],['Source object',example.objectId]]){
+  const item=document.createElement('div');
+  item.textContent=label+'  ·  '+value;
+  el('pin').append(item);
+}
+
+const groups=['Side effects','Resource limits','Comparisons','Evidence'];
+const picker=el('select-trial');
+function showTrial(index){
+  const trial=data.library[index];
+  for(const button of el('library-titles').children)button.setAttribute('aria-pressed',Number(button.value)===index?'true':'false');
+  picker.value=String(index);
+  put('trial-title',trial.title);
+  put('trial-setup',trial.setup);
+  put('trial-result',trial.result);
+  put('trial-boundary',trial.boundary);
+  put('replay-command','python -B -m experiments replay '+trial.slug);
+}
+function selectGroup(group){
+  const start=group*6;
+  el('library-titles').replaceChildren();
+  picker.replaceChildren();
+  for(let i=start;i<start+6;i++){
+    const title=data.library[i].title;
+    const btn=document.createElement('button');
+    btn.value=i;
+    btn.innerHTML='<span class="index"></span><span class="name"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg>';
+    btn.querySelector('.index').textContent=pad(i+1);
+    btn.querySelector('.name').textContent=title;
+    btn.addEventListener('click',()=>showTrial(i));
+    el('library-titles').append(btn);
+    const topic=data.library[i].slug.replaceAll('-',' ');
+    picker.add(new Option(pad(i+1)+' · '+topic.charAt(0).toUpperCase()+topic.slice(1),String(i)));
+  }
+  showTrial(start);
+}
+picker.addEventListener('change',()=>showTrial(Number(picker.value)));
+radioGroup('group',groups.map((name,i)=>[i,name]),0,selectGroup);
+selectGroup(0);
+</script>
+</body>
+</html>
