@@ -6,6 +6,17 @@
 
 Two attempts can interleave six ways if both have to read before writing. Separate checks and writes made duplicate reservations in four of them. An atomic insert with one key per intent made none. A fresh key on every retry made duplicates in all six. These are counts over possible schedules, with no assumption about their frequency in production.
 
+## Give an agent the same evidence
+
+Run a [local MCP server](docs/HOST.md) or try this example without a model or account. Use Node.js 22.14+ and Python 3.10+.
+
+~~~sh
+npm ci --ignore-scripts --no-audit --no-fund
+node examples/check-claims.mjs
+~~~
+
+The [client](examples/check-claims.mjs) uses one Knolo receipt to check three claims. It confirms **4** simulated duplicate schedules, rejects **6** for the same strategy and declines to infer a production count. Each call replays the search, fetches the cited passage and reruns the experiment. Use `--json` to inspect the receipts and assumptions. A separate sample shows what the agent can learn from a retry log.
+
 ## Check a retry from your own agent
 
 Open the [retry inspector](https://plasticmemories-0823.github.io/trialatlas/experiments/retry-inspector.html) or save [the standalone page](experiments/retry-inspector.html) and open it offline. In the first example, rewind to line 2. A successful retry still leaves the original request unresolved. Advance to line 3, then switch to **Same receipt**. One different effect ID changes the verdict.

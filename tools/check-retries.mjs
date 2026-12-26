@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { lstat, open, readFile } from 'node:fs/promises'
+import { realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import './retry-ledger.js'
 
@@ -26,7 +27,7 @@ async function readLedger(stream) {
   return analyze(text)
 }
 
-async function readInput(name) {
+export async function readInput(name) {
   if (name === '-') return readLedger(process.stdin)
   const unsupported = failure('file', 'Choose a local regular file or use - to read stdin.')
   if (/^[\\/]{2}|^[a-z][\w+.-]*:\/\//iu.test(name)) return unsupported
@@ -106,4 +107,18 @@ function emit(value, code) {
   process.stdout.write(JSON.stringify(value) + '\n')
 }
 
-await run(process.argv.slice(2))
+// Older supported Node releases lack import.meta.main. The command line may
+// point through a symlink even when the module URL names the resolved file.
+export function isMain(meta, entry = process.argv[1]) {
+  if (typeof meta.main === 'boolean') return meta.main
+  if (!entry) return false
+  try {
+    return realpathSync(entry) === realpathSync(fileURLToPath(meta.url))
+  } catch {
+    return false
+  }
+}
+
+if (isMain(import.meta)) {
+  await run(process.argv.slice(2))
+}

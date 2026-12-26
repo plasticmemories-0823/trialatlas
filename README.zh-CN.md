@@ -4,6 +4,19 @@
 
 打开[交互售票台](https://plasticmemories-0823.github.io/trialatlas/experiments/desk.html)，选 ABAB，比较分开读写、原子插入和每次换新键三种策略。每个请求必须先读后写，两个请求共有六种交错顺序。分开读写会在其中四种顺序重复预订。用同一意图键原子插入时，六种顺序都没有重复。每次重试都换键时，六种都会重复。实验没有估计各种顺序在真实业务中的发生概率。
 
+## 让智能体现场验算
+
+在项目根目录运行下面两条命令。需要 Node.js 22.14 及以上版本和 Python 3.10 及以上版本，无需模型账号。
+
+~~~sh
+npm ci --ignore-scripts --no-audit --no-fund
+node examples/check-claims.mjs
+~~~
+
+[示例客户端](examples/check-claims.mjs)通过 MCP 连接本地服务，对同一份检索回执提三个问题。分开读写时，有 4 种顺序会重复订票吗？复算支持。改成 6 种呢？复算驳回。能据此断定线上有 4 个订单重复吗？证据不足。加上 `--json` 可查看每次取回的原文、回执编号和实验假设。
+
+按[接入说明](docs/HOST.md)连接支持标准输入输出的 MCP 客户端。默认只开放实验目录和数字核查。只有启动者主动指定脱敏账本，才会出现第三个工具，返回汇总计数、别名和行号。公开回执无法证明本地账本真实完整。
+
 ## 用自己的重试日志复验
 
 打开[重试检查页](https://plasticmemories-0823.github.io/trialatlas/experiments/retry-inspector.html)，点右上角 **中文**。也可以保存[单文件版](experiments/retry-inspector.html)离线打开。第一组示例先点第 2 行。重试虽然成功，第一次请求的结果仍然未知。再看第 3 行，迟到的回执显示另一个座位已经预订。切换到“同一张回执”，两次确认指向同一个座位，结论也会改变。

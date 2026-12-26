@@ -1,6 +1,6 @@
 {
   "name": "trialatlas",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Replayable evidence for evaluating language-model agents with Knolo V5",
@@ -12,10 +12,13 @@
     "build": "node tools/atlas.mjs build",
     "mount": "node tools/atlas.mjs mount",
     "batch": "node tools/atlas.mjs batch",
-    "test": "node --test --test-concurrency=1 tests/runtime/runtime.test.mjs tests/router.test.mjs tests/retry-ledger.test.mjs",
+    "test": "node --test --test-concurrency=1 tests/runtime/runtime.test.mjs tests/router.test.mjs tests/retry-ledger.test.mjs tests/public-evidence.test.mjs tests/host.test.mjs",
     "verify": "node tools/atlas.mjs verify",
     "search": "node tools/atlas.mjs search",
-    "test:runtime": "node --test --test-concurrency=1 tests/runtime/runtime.test.mjs"
+    "test:runtime": "node --test --test-concurrency=1 tests/runtime/runtime.test.mjs",
+    "test:host": "node --test --test-concurrency=1 tests/public-evidence.test.mjs tests/host.test.mjs",
+    "host": "node tools/host.mjs",
+    "demo": "node examples/check-claims.mjs"
   },
   "dependencies": {
     "@knolo/box": "0.1.2",
@@ -23,6 +26,8 @@
     "@knolo/core": "6.2.4",
     "@knolo/exchange": "0.1.1",
     "@knolo/mcp": "0.2.4",
-    "@knolo/tools": "0.2.2"
+    "@knolo/tools": "0.2.2",
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
   }
 }
