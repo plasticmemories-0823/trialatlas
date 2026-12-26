@@ -1,0 +1,96 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_2dd5220f08f54a45bbb09d2b",
+    "createdAt": "2026-12-26T14:38:31.982Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Which earlier instructions disappear when the conversation is \"trimmed?\"",
+    "match": "none",
+    "hitCount": 0,
+    "durationMs": 48,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "earlier",
+              "phrase": false
+            },
+            {
+              "text": "instructions",
+              "phrase": false
+            },
+            {
+              "text": "disappear",
+              "phrase": false
+            },
+            {
+              "text": "conversation",
+              "phrase": false
+            },
+            {
+              "text": "trimmed?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-e2f16134a428cad930f60380ad223d19bab70bc5a941a939b69a6d29848d6a73",
+      "hits": [],
+      "resultRoot": "sha256-da7dd60dbb1faa4fb19f5740d261406501763e2b9158e2b75c7fd5143caadc58"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-e2f16134a428cad930f60380ad223d19bab70bc5a941a939b69a6d29848d6a73",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-4f73076cbbac9255f6b9994a7d52f6455a9a7f9cb51e954532ccd640a3503ace"
+    },
+    "returned": []
+  }
+}

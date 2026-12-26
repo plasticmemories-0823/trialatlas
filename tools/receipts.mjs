@@ -88,7 +88,7 @@ export async function checkBundle({ home, image, pin }, file) {
   return { verification, citation, receipt: bundle.receipt }
 }
 
-async function exportOne(session, folder, key, record) {
+export async function exportOne(session, folder, key, record) {
   const destination = path.join(folder, key.bundle)
   const result = await commandJSON(session.home, 'cli', [
     'receipt', 'export', record.receiptId, '--config', session.config, '--out', destination, '--redact'

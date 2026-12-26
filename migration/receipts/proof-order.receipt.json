@@ -1,0 +1,168 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_b8b2ab39ba944eeeb2931d86",
+    "createdAt": "2026-12-26T14:35:30.105Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Can a blinded judge still show position \"bias?\"",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 229,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "blinded",
+              "phrase": false
+            },
+            {
+              "text": "judge",
+              "phrase": false
+            },
+            {
+              "text": "still",
+              "phrase": false
+            },
+            {
+              "text": "show",
+              "phrase": false
+            },
+            {
+              "text": "position",
+              "phrase": false
+            },
+            {
+              "text": "bias?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-f4b0ec632c9d49b7f68d685bfa51db9022836f8ac3a4a747a77ec04069810d00",
+      "hits": [
+        {
+          "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-69864ef190c1b880ff7a3a71b82e61e80f954ef203591cb50f1dcbb777e8ffea",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-9995f23fe0454e3ac5a167062818eb6a278df7efd1e135ff54ec7bd3618fcf43"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-f4b0ec632c9d49b7f68d685bfa51db9022836f8ac3a4a747a77ec04069810d00",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-69864ef190c1b880ff7a3a71b82e61e80f954ef203591cb50f1dcbb777e8ffea",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-195c3b8fcc1328eadc1b04e56f22daaa3a7aa7b46dbeaeb7909b5781380451a0"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+        "start": 0,
+        "end": 756
+      },
+      {
+        "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+        "start": 0,
+        "end": 748
+      },
+      {
+        "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+        "start": 0,
+        "end": 879
+      },
+      {
+        "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+        "start": 0,
+        "end": 763
+      },
+      {
+        "objectId": "sha256-69864ef190c1b880ff7a3a71b82e61e80f954ef203591cb50f1dcbb777e8ffea",
+        "start": 0,
+        "end": 746
+      }
+    ]
+  }
+}

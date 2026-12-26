@@ -1,0 +1,192 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_f8a70192005a4494ba624dd4",
+    "createdAt": "2026-12-26T14:46:25.291Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "I saved the ticketing API responses during a failed \"run.\" How can I reproduce that run offline without contacting the live \"service?\"",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 36,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "saved",
+              "phrase": false
+            },
+            {
+              "text": "ticketing",
+              "phrase": false
+            },
+            {
+              "text": "api",
+              "phrase": false
+            },
+            {
+              "text": "responses",
+              "phrase": false
+            },
+            {
+              "text": "failed",
+              "phrase": false
+            },
+            {
+              "text": "run.",
+              "phrase": true
+            },
+            {
+              "text": "reproduce",
+              "phrase": false
+            },
+            {
+              "text": "run",
+              "phrase": false
+            },
+            {
+              "text": "offline",
+              "phrase": false
+            },
+            {
+              "text": "contacting",
+              "phrase": false
+            },
+            {
+              "text": "live",
+              "phrase": false
+            },
+            {
+              "text": "service?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-29b28e0128ebb3c5483216328e1bf18a80deb90eea01c84112e858553a27ad9b",
+      "hits": [
+        {
+          "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-9cdf9c82760ec3aa7fea708806926dabcf4ee6bd368cadfc7ec85d97db3b8417",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-66f00d8a8e369c959be7a95920c3be33841f62b5732c480da7636ab27c8e1e79"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-29b28e0128ebb3c5483216328e1bf18a80deb90eea01c84112e858553a27ad9b",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-9cdf9c82760ec3aa7fea708806926dabcf4ee6bd368cadfc7ec85d97db3b8417",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-e42c9d3459732ec233c6b0ec2b53b94e300fa0cbd6084f3bbacc8f56ced67c6c"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+        "start": 0,
+        "end": 868
+      },
+      {
+        "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+        "start": 0,
+        "end": 837
+      },
+      {
+        "objectId": "sha256-0bd288f9823053190110afbdcb5818c3f6c82cda021468297e1432448fe19887",
+        "start": 0,
+        "end": 775
+      },
+      {
+        "objectId": "sha256-9cdf9c82760ec3aa7fea708806926dabcf4ee6bd368cadfc7ec85d97db3b8417",
+        "start": 0,
+        "end": 817
+      },
+      {
+        "objectId": "sha256-1b143a8603a416e218d0d05da697628506b3001fd3e1feab827962a72a9ca3eb",
+        "start": 0,
+        "end": 763
+      }
+    ]
+  }
+}

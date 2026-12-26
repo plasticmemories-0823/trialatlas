@@ -4,6 +4,14 @@
 
 打开[交互售票台](https://plasticmemories-0823.github.io/trialatlas/experiments/desk.html)，选 ABAB，比较分开读写、原子插入和每次换新键三种策略。每个请求必须先读后写，两个请求共有六种交错顺序。分开读写会在其中四种顺序重复预订。用同一意图键原子插入时，六种顺序都没有重复。每次重试都换键时，六种都会重复。实验没有估计各种顺序在真实业务中的发生概率。
 
+## 换一个检索版本，答案还能复现吗？
+
+打开[离线对照实验台](https://plasticmemories-0823.github.io/trialatlas/experiments/reader-lab.html#proof/retry)。旧版把句尾的问号当作检索词的一部分，新版会去掉它。订票问题的首条命中没变，第五张卡片却掉出了列表。选 **Quote punctuation**，查看显式保留问号后返回的结果和新回执。
+
+我们复现了[另一位参赛者报告的变化](https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8027833591)。保持原知识包和 Core 6.2.4 不变，Tools 从 0.2.2 换到 0.2.5 后，152 份历史记录中有 40 份找不齐原文，另有 6 份没有丢片段但首条变了。98 份显式生成新查询，54 份沿用原句，两版工具都按原顺序返回了全部 496 个字节区间。原有回执仍按原问题严格复验。
+
+首次安装后运行 `npm run readers -- --query proof:retry` 查看双版本对照，运行 `node examples/restate-claim.mjs` 查看真实 MCP 客户端返回的两个查询和回执。完整口径见[复现实验说明](docs/READERS.md)。
+
 ## 让智能体现场验算
 
 在项目根目录运行下面两条命令。需要 Node.js 22.14 及以上版本和 Python 3.10 及以上版本，无需模型账号。

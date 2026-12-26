@@ -1,0 +1,134 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_0bf7ee1f6a22499cb86032c8",
+    "createdAt": "2026-12-26T14:36:18.249Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "What do we hide by publishing only our highest \"score?\"",
+    "match": "partial",
+    "hitCount": 3,
+    "durationMs": 27,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "hide",
+              "phrase": false
+            },
+            {
+              "text": "publishing",
+              "phrase": false
+            },
+            {
+              "text": "highest",
+              "phrase": false
+            },
+            {
+              "text": "score?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-0dffe5d460c20f2a7ea87ba66e38be05407a8fead99b55708024e3babcf0462f",
+      "hits": [
+        {
+          "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-2a71020d5a946c89b73bcaed5c1d120f6b13239479d89bb72b0d545bb51bd6ae"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-0dffe5d460c20f2a7ea87ba66e38be05407a8fead99b55708024e3babcf0462f",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-645ae84b27d9963443deecb9e9e90c5359cce5213e57be5e4087fd13d18fef5a"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+        "start": 0,
+        "end": 811
+      },
+      {
+        "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+        "start": 0,
+        "end": 837
+      },
+      {
+        "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+        "start": 0,
+        "end": 804
+      }
+    ]
+  }
+}

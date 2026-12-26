@@ -1,0 +1,91 @@
+{
+  "version": "trialatlas-stdio-installations-v1",
+  "report": "31e11dc3bf4acc2da8de1a3258c7c0f7b1344a9d5656ab12336d67fff899f88f",
+  "node": "v24.14.0",
+  "python": "3.12.14",
+  "runs": [
+    {
+      "mode": "normal",
+      "runtime": "0.2.2",
+      "mcp": "0.2.4",
+      "cli": "6.2.11",
+      "core": "6.2.4",
+      "observed": {
+        "original": {
+          "query": "Does retrying a timed-out booking cause duplicate effects?",
+          "receipt": "qr_5b5f004257a44a2da6630846",
+          "status": "supported"
+        },
+        "separateSearch": {
+          "query": "Does retrying a timed-out booking cause duplicate \"effects?\"",
+          "receipt": "qr_9354ef2feb334a76b55f813d",
+          "status": "supported",
+          "measured": 4
+        },
+        "scope": "simulation",
+        "imageSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+        "boundary": "Track distinct customer decisions as well as network attempts. This simulation assumes the store can enforce uniqueness throughout the retry window."
+      },
+      "locks": "576c5e0b5f1486cc75881821137bb4b06aa3749c4828fff72e0dc25b8ee802c2",
+      "inspected": {
+        "tools/host.mjs": "312b3461a8b218b52ef26e48085d1bf2cbafc3609faa044dd26cf2aae5ea1915",
+        "tools/reader-bridge.mjs": "1bd13b043a2ce3e8375dbc7500df2a46c105c8cc63b3f01d40133c811c576c5b",
+        "tools/host-client.mjs": "ab270a798a76ccb8d3984c5b4caed5fa3cbef604a00c03d4828f6f4db782a799",
+        "tools/public-evidence.mjs": "4f60351ac549f96ab083cfc6886ed7b7948d28139310cde9f6c6644737762846",
+        "tools/receipts.mjs": "7d85c28bab7b854e893085d784f62963bedabe6d5f061856296074c8de6d0a2f",
+        "examples/restate-claim.mjs": "8509adeaca7eaa7f51f9560ac154dfbc0483e11d9a71fa14dd59a5f42ae446f2"
+      }
+    },
+    {
+      "mode": "upgrade",
+      "runtime": "0.2.5",
+      "mcp": "0.2.4",
+      "cli": "6.2.11",
+      "core": "6.2.4",
+      "observed": {
+        "original": {
+          "query": "Does retrying a timed-out booking cause duplicate effects?",
+          "receipt": "qr_5b5f004257a44a2da6630846",
+          "status": "verification_failed"
+        },
+        "separateSearch": {
+          "query": "Does retrying a timed-out booking cause duplicate \"effects?\"",
+          "receipt": "qr_9354ef2feb334a76b55f813d",
+          "status": "supported",
+          "measured": 4
+        },
+        "scope": "simulation",
+        "imageSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+        "boundary": "Track distinct customer decisions as well as network attempts. This simulation assumes the store can enforce uniqueness throughout the retry window."
+      },
+      "locks": "e7b1c976207941249dd01de0cbea0f3fda4ada4884307a784693ec521adfcf4e",
+      "inspected": {
+        "tools/host.mjs": "312b3461a8b218b52ef26e48085d1bf2cbafc3609faa044dd26cf2aae5ea1915",
+        "tools/reader-bridge.mjs": "1bd13b043a2ce3e8375dbc7500df2a46c105c8cc63b3f01d40133c811c576c5b",
+        "tools/host-client.mjs": "ab270a798a76ccb8d3984c5b4caed5fa3cbef604a00c03d4828f6f4db782a799",
+        "tools/public-evidence.mjs": "4f60351ac549f96ab083cfc6886ed7b7948d28139310cde9f6c6644737762846",
+        "tools/receipts.mjs": "7d85c28bab7b854e893085d784f62963bedabe6d5f061856296074c8de6d0a2f",
+        "examples/restate-claim.mjs": "8509adeaca7eaa7f51f9560ac154dfbc0483e11d9a71fa14dd59a5f42ae446f2"
+      }
+    },
+    {
+      "mode": "missing",
+      "runtime": "0.2.2",
+      "mcp": "0.2.4",
+      "cli": "6.2.11",
+      "core": "6.2.4",
+      "observed": {
+        "missing_citation": "refused"
+      },
+      "locks": "576c5e0b5f1486cc75881821137bb4b06aa3749c4828fff72e0dc25b8ee802c2",
+      "inspected": {
+        "tools/host.mjs": "312b3461a8b218b52ef26e48085d1bf2cbafc3609faa044dd26cf2aae5ea1915",
+        "tools/reader-bridge.mjs": "1bd13b043a2ce3e8375dbc7500df2a46c105c8cc63b3f01d40133c811c576c5b",
+        "tools/host-client.mjs": "ab270a798a76ccb8d3984c5b4caed5fa3cbef604a00c03d4828f6f4db782a799",
+        "tools/public-evidence.mjs": "4f60351ac549f96ab083cfc6886ed7b7948d28139310cde9f6c6644737762846",
+        "tools/receipts.mjs": "7d85c28bab7b854e893085d784f62963bedabe6d5f061856296074c8de6d0a2f",
+        "examples/restate-claim.mjs": "8509adeaca7eaa7f51f9560ac154dfbc0483e11d9a71fa14dd59a5f42ae446f2"
+      }
+    }
+  ]
+}

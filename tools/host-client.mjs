@@ -57,7 +57,7 @@ export async function runHost(args, fn) {
       protocolVersion, capabilities: {}, clientInfo: { name: 'trialatlas-check', version: '1.0' }
     })
     assert.equal(hello.result.serverInfo.name, 'trialatlas')
-    assert.equal(hello.result.serverInfo.version, '1.2.0')
+    assert.equal(hello.result.serverInfo.version, '1.3.0')
     assert.equal(hello.result.protocolVersion, protocolVersion)
     send({ method: 'notifications/initialized' })
     const { tools } = (await request('tools/list', {})).result

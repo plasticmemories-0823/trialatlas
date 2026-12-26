@@ -6,6 +6,20 @@
 
 Two attempts can interleave six ways if both have to read before writing. Separate checks and writes made duplicate reservations in four of them. An atomic insert with one key per intent made none. A fresh key on every retry made duplicates in all six. These are counts over possible schedules, with no assumption about their frequency in production.
 
+## What changed when the reader upgraded?
+
+[Try the two readers](https://plasticmemories-0823.github.io/trialatlas/experiments/reader-lab.html#proof/retry). The first result for the booking question stays the same, but the fifth card disappears. Select **Quote punctuation**. Putting quotes around `"effects?"` preserves the original search term. The question has changed, so it gets a [separate receipt](migration/receipts/proof-retry.receipt.json).
+
+We reproduced [an independent report of search changes](https://github.com/HiveForensics-AI/knolo-core/issues/294#issuecomment-8027833591) on the unchanged image. Upgrading Tools from 0.2.2 to 0.2.5 dropped an earlier passage in 40 of 152 archived searches. Six more changed the first result while keeping every prior passage. With 98 explicit restatements and 54 unchanged questions, both readers returned all 496 original ranges in order. The [replay guide](docs/READERS.md) distinguishes search results, verified exports and the decisions an agent can make.
+
+~~~sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run readers -- --query proof:retry
+node examples/restate-claim.mjs
+~~~
+
+The MCP host still requires strict replay by default. The [new opt-in tool](docs/HOST.md#explicit-search-restatements) names both questions and both receipts when it reissues a search.
+
 ## Give an agent the same evidence
 
 Run a [local MCP server](docs/HOST.md) or try this example without a model or account. Use Node.js 22.14+ and Python 3.10+.

@@ -1,0 +1,164 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_f743aa2010204fa5b9ee86ed",
+    "createdAt": "2026-12-26T14:34:29.153Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "How can two volunteers lose an inventory \"update?\"",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 34,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "two",
+              "phrase": false
+            },
+            {
+              "text": "volunteers",
+              "phrase": false
+            },
+            {
+              "text": "lose",
+              "phrase": false
+            },
+            {
+              "text": "inventory",
+              "phrase": false
+            },
+            {
+              "text": "update?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-9a26cd0b86624b247009ca962cd302f079b32a4230eafd4b75fb4fddafebd612",
+      "hits": [
+        {
+          "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-df339b4c458c74e39bef234fc8d5a9cded43eaccc3251c02b54e0780a1a8f987",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-b0083a44831eb7fab936a6aeddf0762c974f6d3e5e9ffedcff67a811fbc17652"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-9a26cd0b86624b247009ca962cd302f079b32a4230eafd4b75fb4fddafebd612",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-df339b4c458c74e39bef234fc8d5a9cded43eaccc3251c02b54e0780a1a8f987",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-bada4b31967f12fb18ee797e6d49608f17ad948cfb840ac2910ae50bde81c119"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+        "start": 0,
+        "end": 786
+      },
+      {
+        "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+        "start": 0,
+        "end": 807
+      },
+      {
+        "objectId": "sha256-df339b4c458c74e39bef234fc8d5a9cded43eaccc3251c02b54e0780a1a8f987",
+        "start": 0,
+        "end": 819
+      },
+      {
+        "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+        "start": 0,
+        "end": 804
+      },
+      {
+        "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+        "start": 0,
+        "end": 879
+      }
+    ]
+  }
+}

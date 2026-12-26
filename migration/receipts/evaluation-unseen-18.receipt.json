@@ -1,0 +1,196 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_a5cbc1bca70a4c12b6574b38",
+    "createdAt": "2026-12-26T14:41:22.806Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "The test runner started 200 \"tasks,\" but only 187 have recorded \"outcomes.\" Which number should we use to calculate the pass \"rate?\"",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 283,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "test",
+              "phrase": false
+            },
+            {
+              "text": "runner",
+              "phrase": false
+            },
+            {
+              "text": "started",
+              "phrase": false
+            },
+            {
+              "text": "200",
+              "phrase": false
+            },
+            {
+              "text": "tasks,",
+              "phrase": true
+            },
+            {
+              "text": "187",
+              "phrase": false
+            },
+            {
+              "text": "recorded",
+              "phrase": false
+            },
+            {
+              "text": "outcomes.",
+              "phrase": true
+            },
+            {
+              "text": "number",
+              "phrase": false
+            },
+            {
+              "text": "use",
+              "phrase": false
+            },
+            {
+              "text": "calculate",
+              "phrase": false
+            },
+            {
+              "text": "pass",
+              "phrase": false
+            },
+            {
+              "text": "rate?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-a9fe3e3280257dddb47facc746137ffc473c843d6e0bf0222a591e2346fc95e3",
+      "hits": [
+        {
+          "objectId": "sha256-291ba631ab78f49f2ffcc8d24bec960d2a4e8c7a468249a201c3a278bf49670a",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-b006a48da87b5a287ac9debb1eaca644fcf68a530a7981cccade2c207900c0dd"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-a9fe3e3280257dddb47facc746137ffc473c843d6e0bf0222a591e2346fc95e3",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-291ba631ab78f49f2ffcc8d24bec960d2a4e8c7a468249a201c3a278bf49670a",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-80451a408828e8cd120358af99b28808c646806774ab1b044aaea1053bf7b478"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-291ba631ab78f49f2ffcc8d24bec960d2a4e8c7a468249a201c3a278bf49670a",
+        "start": 0,
+        "end": 815
+      },
+      {
+        "objectId": "sha256-941355722cabb70bacdace5bcf20b2c3784d176f1b90001acf2a141e5bfa29db",
+        "start": 0,
+        "end": 837
+      },
+      {
+        "objectId": "sha256-3771b417601c5a257d59b317dfd14b281a17f96d78506d03d10aff078f461619",
+        "start": 0,
+        "end": 807
+      },
+      {
+        "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+        "start": 0,
+        "end": 819
+      },
+      {
+        "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+        "start": 0,
+        "end": 754
+      }
+    ]
+  }
+}

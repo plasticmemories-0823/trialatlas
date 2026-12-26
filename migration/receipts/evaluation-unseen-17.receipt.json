@@ -1,0 +1,196 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_ba267e66e8da4c58908f14c5",
+    "createdAt": "2026-12-26T14:41:18.063Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Three theatre blogs have republished a single press \"release.\" How many independent accounts should the research bot \"count?\"",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 289,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "three",
+              "phrase": false
+            },
+            {
+              "text": "theatre",
+              "phrase": false
+            },
+            {
+              "text": "blogs",
+              "phrase": false
+            },
+            {
+              "text": "republished",
+              "phrase": false
+            },
+            {
+              "text": "single",
+              "phrase": false
+            },
+            {
+              "text": "press",
+              "phrase": false
+            },
+            {
+              "text": "release.",
+              "phrase": true
+            },
+            {
+              "text": "many",
+              "phrase": false
+            },
+            {
+              "text": "independent",
+              "phrase": false
+            },
+            {
+              "text": "accounts",
+              "phrase": false
+            },
+            {
+              "text": "research",
+              "phrase": false
+            },
+            {
+              "text": "bot",
+              "phrase": false
+            },
+            {
+              "text": "count?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-96739ed52800368f169356fbb5e111c6444e8855c24deb5e321179744f32e903",
+      "hits": [
+        {
+          "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-c1b6cee409390593ce6f0fd2dc1e83c9448472ea1b54c85a13c046449c7fc59e",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-24ba2ba6b7cbd7fe6f98b6d38e273769b29ad3b40be38c176363ca74d6fa0a10"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-96739ed52800368f169356fbb5e111c6444e8855c24deb5e321179744f32e903",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-c1b6cee409390593ce6f0fd2dc1e83c9448472ea1b54c85a13c046449c7fc59e",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-d97a83bcfe28a1d62fc8c07b23aef4d1e0d2ad21129cffce56bbc098b0ca7391"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-10463a10cd779ef4f9859348f3c2e127b702107ccd81b21f0baaa9f1eb61a1c6",
+        "start": 0,
+        "end": 786
+      },
+      {
+        "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+        "start": 0,
+        "end": 811
+      },
+      {
+        "objectId": "sha256-c1b6cee409390593ce6f0fd2dc1e83c9448472ea1b54c85a13c046449c7fc59e",
+        "start": 0,
+        "end": 734
+      },
+      {
+        "objectId": "sha256-ca6938636c111f1c623506806cb61bf9023dd79392cf8799599841f75383e9f1",
+        "start": 0,
+        "end": 804
+      },
+      {
+        "objectId": "sha256-029a6358cfd67cbf3b67fddda5e5f91b82492abd01468276c2547480e2a48de4",
+        "start": 0,
+        "end": 879
+      }
+    ]
+  }
+}

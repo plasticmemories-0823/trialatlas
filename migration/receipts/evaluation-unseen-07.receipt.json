@@ -1,0 +1,200 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_6e95dc3bb8694bca917ae906",
+    "createdAt": "2026-12-26T14:40:30.023Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "The ticketing service sends a cancellation first and an older confirmation seconds \"later.\" How can we keep the seat from switching back to \"sold?\"",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 36,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "ticketing",
+              "phrase": false
+            },
+            {
+              "text": "service",
+              "phrase": false
+            },
+            {
+              "text": "sends",
+              "phrase": false
+            },
+            {
+              "text": "cancellation",
+              "phrase": false
+            },
+            {
+              "text": "first",
+              "phrase": false
+            },
+            {
+              "text": "older",
+              "phrase": false
+            },
+            {
+              "text": "confirmation",
+              "phrase": false
+            },
+            {
+              "text": "seconds",
+              "phrase": false
+            },
+            {
+              "text": "later.",
+              "phrase": true
+            },
+            {
+              "text": "keep",
+              "phrase": false
+            },
+            {
+              "text": "seat",
+              "phrase": false
+            },
+            {
+              "text": "switching",
+              "phrase": false
+            },
+            {
+              "text": "back",
+              "phrase": false
+            },
+            {
+              "text": "sold?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-a09ae75f5c1a21dc9d3f5247bd4fd0c93b2fda5723f22efcac0046a993c3450a",
+      "hits": [
+        {
+          "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1d633ee03003484409f36441fcbd3d955c5cb5ddfbe2b44095e924e695533365",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-546e9f69b988ef3e6e6de12f1ad6e93fc9427871b85c7f1c778256bef6c9889e"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-a09ae75f5c1a21dc9d3f5247bd4fd0c93b2fda5723f22efcac0046a993c3450a",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-1d633ee03003484409f36441fcbd3d955c5cb5ddfbe2b44095e924e695533365",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-f1295c2b2d929ad5a5628ad9a6d3a1ae749413c12240a90414beaf80d18d3c9f"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-5ccb868dadcd19d84b0054990c9036684b9a3a31e3564ce31960cf841aa78e1c",
+        "start": 0,
+        "end": 811
+      },
+      {
+        "objectId": "sha256-742dc79e430a97530d959b042c73d1cf51b70407b6aa4229aa765f476f8de010",
+        "start": 0,
+        "end": 754
+      },
+      {
+        "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+        "start": 0,
+        "end": 819
+      },
+      {
+        "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+        "start": 0,
+        "end": 868
+      },
+      {
+        "objectId": "sha256-1d633ee03003484409f36441fcbd3d955c5cb5ddfbe2b44095e924e695533365",
+        "start": 0,
+        "end": 811
+      }
+    ]
+  }
+}

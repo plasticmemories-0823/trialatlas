@@ -10,6 +10,7 @@ import { normalizeCard } from './image.mjs'
 import { ID, mounted } from './mount.mjs'
 import { check, cleanEnv, hash, isolated, readJSON } from './platform.mjs'
 import { checkBundle } from './receipts.mjs'
+import { protectLiterals, sameReplay } from './reader-bridge.mjs'
 
 const run = promisify(execFile)
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -72,7 +73,7 @@ async function python() {
   throw new Error('Python unavailable')
 }
 
-async function measurements(home, pin, selected) {
+export async function measurements(home, pin, selected) {
   const script = path.join(root, 'tools', 'public_measurements.py')
   const args = ['-I', '-B', '-S', script]
   if (selected) args.push(selected)
@@ -121,25 +122,44 @@ function parse(input) {
   return { query_id, field, proposed: equals, scope }
 }
 
-async function replayQuery(session, row) {
+async function verifyExport(session, folder, files) {
+  const bundle = await checkBundle(session, path.join(folder, files.bundle))
+  check(equal(bundle.verification, await readJSON(path.join(folder, files.verification))) &&
+    equal(bundle.citation, await readJSON(path.join(folder, files.citation))), 'Different verifier or citation record')
+  return bundle
+}
+
+async function replayQuery(session, row, restate) {
   const { call, pin, audit } = session
-  const { receipt, verification, citation } = await checkBundle(session, path.join(proof, row.bundle))
-  check(equal(verification, await readJSON(path.join(proof, row.verification))) &&
-    equal(citation, await readJSON(path.join(proof, row.citation))) &&
-    receipt.receiptId === row.receiptId && receipt.query === row.query &&
+  const original = await verifyExport(session, proof, row)
+  const { receipt } = original
+  check(receipt.receiptId === row.receiptId && receipt.query === row.query &&
     receipt.queryResult.plan.limit === row.limit && receipt.match === row.match &&
     receipt.hitCount === row.hits.length && receipt.imageId === ID &&
     receipt.byteSha256 === pin.sha256 && receipt.stateRoot === pin.stateRoot &&
     equal(receipt.returned, row.hits.map(({ objectId, start, end }) => ({ objectId, start, end }))),
   'Unexpected receipt for this query')
 
-  const { receipts, hits } = await call('knolo_search', { imageIds: [ID], query: row.query, limit: row.limit })
+  let evidence = original
+  const query = restate ? protectLiterals(row.query, receipt.queryResult.plan.textQuery) : row.query
+  if (query !== row.query) {
+    const name = 'proof-' + row.id
+    evidence = await verifyExport(session, path.join(root, 'migration', 'receipts'), {
+      bundle: name + '.receipt.json', verification: name + '.verify.json', citation: name + '.cite.json'
+    })
+    const next = evidence.receipt
+    check(next.receiptId !== receipt.receiptId && next.imageId === ID && next.stateRoot === pin.stateRoot &&
+      next.byteSha256 === pin.sha256 && next.query === query && next.queryResult.plan.limit === row.limit &&
+      equal(next.returned, receipt.returned) && next.hitCount === row.hits.length &&
+      equal(next.queryResult.plan.textQuery.terms.map(x => x.text), receipt.queryResult.plan.textQuery.terms.map(x => x.text)),
+    'Different search terms, image or passage sequence')
+  }
+  const { receipts, hits } = await call('knolo_search', { imageIds: [ID], query, limit: row.limit })
   check(receipts.length === 1 && /^qr_[a-f0-9]{24}$/u.test(receipts[0].receiptId) &&
     hits.length === row.hits.length, 'Missing live search')
   const live = await readJSON(path.join(audit, receipts[0].receiptId + '.json'))
-  check(live.query === row.query && live.receiptId === receipts[0].receiptId &&
-    equal(live.authorization, receipt.authorization) && equal(live.queryResult, receipt.queryResult) &&
-    equal(live.returned, receipt.returned), 'Search changed')
+  check(live.query === query && live.receiptId === receipts[0].receiptId &&
+    sameReplay(live, evidence.receipt), 'Search changed')
   for (const [i, hit] of hits.entries()) {
     const expected = row.hits[i]
     check(hit.imageId === ID && hit.stateRoot === pin.stateRoot && hit.receiptId === live.receiptId &&
@@ -147,8 +167,10 @@ async function replayQuery(session, row) {
       expected.rank === i + 1 && hit.excerpt === excerpt(expected), 'Unexpected passage or rank')
   }
   return {
-    verified: true, scope: 'public-query-only', receiptId: row.receiptId,
-    bundleSha256: citation.bundleSha256, imageSha256: pin.sha256, stateRoot: pin.stateRoot
+    verified: true, scope: 'public-query-only', receiptId: evidence.receipt.receiptId,
+    bundleSha256: evidence.citation.bundleSha256, imageSha256: pin.sha256, stateRoot: pin.stateRoot,
+    ...(restate ? { originalReceiptId: row.receiptId, originalQuery: row.query,
+      replayedQuery: query, restated: query !== row.query } : {})
   }
 }
 
@@ -157,6 +179,16 @@ function excerpt(hit) {
 }
 
 export async function verifyClaim(input) {
+  return inspectClaim(input, false)
+}
+
+// A separate method keeps strict archived replay as the default. A new
+// question always needs its own receipt, citation and matching live search.
+export async function restateClaim(input) {
+  return inspectClaim(input, true)
+}
+
+async function inspectClaim(input, restate) {
   return guarded(async () => {
     const claim = parse(input)
     const { pin, manifest } = await index()
@@ -166,7 +198,7 @@ export async function verifyClaim(input) {
     if (!row || !pin.files.some(c => c.file === card)) throw invalid
     return mounted(pack, async session => {
       check(equal(session.pin, pin) && equal(session.server, manifest.mcp), 'Wrong mount')
-      const reference = await replayQuery(session, row)
+      const reference = await replayQuery(session, row, restate)
       const result = { ...claim, verdict: 'abstain', reference }
       const hit = row.hits.find(h => h.file === card)
       if (!hit) return { ...result, reason: 'no_hit_for_card' }

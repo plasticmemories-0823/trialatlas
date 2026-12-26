@@ -1,0 +1,125 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_7b0b40b1a6374e56a43a1b1d",
+    "createdAt": "2026-12-26T14:46:37.005Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Why does copper turn green \"outdoors?\"",
+    "match": "partial",
+    "hitCount": 2,
+    "durationMs": 29,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "does",
+              "phrase": false
+            },
+            {
+              "text": "copper",
+              "phrase": false
+            },
+            {
+              "text": "turn",
+              "phrase": false
+            },
+            {
+              "text": "green",
+              "phrase": false
+            },
+            {
+              "text": "outdoors?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-47aebac1296a238cd2a8a11afaa903fae8bddcd94bbd971476136216ad2d4ce8",
+      "hits": [
+        {
+          "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-c31efcd7481305b099b60e999c152ed42d97673adf24493b6bef6aed3568e9fa",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-abdb1a3417f87f8e5043ff9ddcb8169202f6a0ed561bd53acbe551035cc56373"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-47aebac1296a238cd2a8a11afaa903fae8bddcd94bbd971476136216ad2d4ce8",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-c31efcd7481305b099b60e999c152ed42d97673adf24493b6bef6aed3568e9fa",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-adc394653eff308b56b92edecb3483d61790821ab79a1309fd77f1f02e542815"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-bf8ad1895ded2e688df23f41dbf5cd02edef1596cc2d2085dfeb62c129a478bd",
+        "start": 0,
+        "end": 756
+      },
+      {
+        "objectId": "sha256-c31efcd7481305b099b60e999c152ed42d97673adf24493b6bef6aed3568e9fa",
+        "start": 0,
+        "end": 808
+      }
+    ]
+  }
+}

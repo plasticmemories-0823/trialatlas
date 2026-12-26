@@ -60,7 +60,7 @@ function withFixture(action) {
     for (const name of ['tools', 'experiments', 'content', 'pack', 'proof/proofs']) {
       await mkdir(local(name), { recursive: true })
     }
-    for (const helper of ['platform', 'mount', 'image', 'receipts']) {
+    for (const helper of ['platform', 'mount', 'image', 'receipts', 'reader-bridge']) {
       const module = new URL('../tools/' + helper + '.mjs', import.meta.url)
       await writeFile(local('tools/' + helper + '.mjs'), 'export * from ' + JSON.stringify(module.href))
     }
@@ -117,6 +117,24 @@ test('real Knolo replay binds a non-leading hit and rejects a different complete
       await copyFile(path.join(root, 'proof', second[key]), local('proof/' + first[key]))
     }
     await assert.rejects(entry.verifyClaim(retry), sanitized('verification_failed'))
+  })
+})
+
+test('a missing restatement or a swapped citation cannot borrow the original verification', async () => {
+  await withFixture(async (local, entry) => {
+    await assert.rejects(entry.restateClaim(retry), sanitized('verification_failed'))
+    await mkdir(local('migration/receipts'), { recursive: true })
+    const stem = 'migration/receipts/proof-retry.'
+    for (const suffix of ['receipt.json', 'verify.json', 'cite.json']) {
+      await copyFile(path.join(root, stem + suffix), local(stem + suffix))
+    }
+    const fresh = await entry.restateClaim(retry)
+    assert.equal(fresh.verdict, 'supported')
+    assert.equal(fresh.reference.originalReceiptId, proof.queries[0].receiptId)
+    assert.notEqual(fresh.reference.receiptId, proof.queries[0].receiptId)
+    await copyFile(local('proof/' + proof.queries[0].citation), local(stem + 'cite.json'))
+    await assert.rejects(entry.restateClaim(retry), sanitized('verification_failed'))
+    assert.equal((await entry.verifyClaim(retry)).verdict, 'supported')
   })
 })
 

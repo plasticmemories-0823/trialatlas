@@ -1,0 +1,112 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_5858dfb9e3b94579a5e7b80a",
+    "createdAt": "2026-12-26T14:35:18.559Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "Can paraphrases leak rooms from training into \"validation?\"",
+    "match": "partial",
+    "hitCount": 1,
+    "durationMs": 26,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "paraphrases",
+              "phrase": false
+            },
+            {
+              "text": "leak",
+              "phrase": false
+            },
+            {
+              "text": "rooms",
+              "phrase": false
+            },
+            {
+              "text": "training",
+              "phrase": false
+            },
+            {
+              "text": "validation?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-268e3015d6b628e9dac738b1e09a6cb5ff7489a5210de80859198ce07626bbfa",
+      "hits": [
+        {
+          "objectId": "sha256-f537a87ed7b2df3fa8a6605b0cae756cc415125b6a0b8f902330178431753105",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-d710555f51ffbb38a9ef43c1b9d447f55fb85b6fa6e37b99fb38b9bacb884078"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-268e3015d6b628e9dac738b1e09a6cb5ff7489a5210de80859198ce07626bbfa",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-f537a87ed7b2df3fa8a6605b0cae756cc415125b6a0b8f902330178431753105",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-a4a15bcfd783067ad35fd79fa65dd05689a3d24366cfa2c9db4a3e4558ceab93"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-f537a87ed7b2df3fa8a6605b0cae756cc415125b6a0b8f902330178431753105",
+        "start": 0,
+        "end": 722
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_5c18474336b3434fb7222a80",
+    "createdAt": "2026-12-26T14:41:37.205Z",
+    "imageId": "trialatlas",
+    "byteSha256": "4c32c6ec7ee4f04214d767f7936ce7eef90315e1c7b76eac8e44eac3a6e1c6f3",
+    "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+    "query": "After an exchange \"failed,\" the agent released the new seat but never restored the original \"ticket.\" How do we spot which changes still need \"undoing?\"",
+    "match": "partial",
+    "hitCount": 5,
+    "durationMs": 24,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 5,
+        "textQuery": {
+          "mode": "partial",
+          "terms": [
+            {
+              "text": "exchange",
+              "phrase": false
+            },
+            {
+              "text": "failed,",
+              "phrase": true
+            },
+            {
+              "text": "agent",
+              "phrase": false
+            },
+            {
+              "text": "released",
+              "phrase": false
+            },
+            {
+              "text": "new",
+              "phrase": false
+            },
+            {
+              "text": "seat",
+              "phrase": false
+            },
+            {
+              "text": "never",
+              "phrase": false
+            },
+            {
+              "text": "restored",
+              "phrase": false
+            },
+            {
+              "text": "original",
+              "phrase": false
+            },
+            {
+              "text": "ticket.",
+              "phrase": true
+            },
+            {
+              "text": "spot",
+              "phrase": false
+            },
+            {
+              "text": "changes",
+              "phrase": false
+            },
+            {
+              "text": "still",
+              "phrase": false
+            },
+            {
+              "text": "need",
+              "phrase": false
+            },
+            {
+              "text": "undoing?",
+              "phrase": true
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-5fd4ff18a8651626ae57f6fecaba0a1b7148b405bdfd7e2994324c5a38db72c3",
+      "hits": [
+        {
+          "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-e0e7d7317e9111aa0db3ede2f165a98c9c3e1a0efebf123e32748da4094007a9",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-df339b4c458c74e39bef234fc8d5a9cded43eaccc3251c02b54e0780a1a8f987",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-abc2c49ba2c19fc71055fe9521dd061afaf25f6f11c706a0a57f7f14c8f3732f"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-69b4f7ddd219e3de3126e70fbbf468425705e787ab109433d51193b9ef342689",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-5fd4ff18a8651626ae57f6fecaba0a1b7148b405bdfd7e2994324c5a38db72c3",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-e0e7d7317e9111aa0db3ede2f165a98c9c3e1a0efebf123e32748da4094007a9",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-df339b4c458c74e39bef234fc8d5a9cded43eaccc3251c02b54e0780a1a8f987",
+          "kind": "chunk"
+        },
+        {
+          "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-3a4c8cc4aa7946e86b32c031a42c6a0a672edb9982ead51c3df6b51a98cd4269"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-3f7c6e8801109ea2809fc454743b318555dfca707936c2bfaecd8e7b665a16b0",
+        "start": 0,
+        "end": 819
+      },
+      {
+        "objectId": "sha256-d6eb6231e14473f8b6d86a1c6aa940e60c4cea5cb621f4ed20374f325256de73",
+        "start": 0,
+        "end": 868
+      },
+      {
+        "objectId": "sha256-e0e7d7317e9111aa0db3ede2f165a98c9c3e1a0efebf123e32748da4094007a9",
+        "start": 0,
+        "end": 819
+      },
+      {
+        "objectId": "sha256-df339b4c458c74e39bef234fc8d5a9cded43eaccc3251c02b54e0780a1a8f987",
+        "start": 0,
+        "end": 819
+      },
+      {
+        "objectId": "sha256-60c5e15e346f2c9b85ba861b958a199f8a0003f5fe90a9cbf581a7ac8415cfad",
+        "start": 0,
+        "end": 748
+      }
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="@@POLICY@@">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Compare two Knolo readers on the same TrialAtlas archive. Inspect a dropped passage and try a separately recorded search with quoted punctuation.">
+  <title>Reader lab · TrialAtlas</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="glyphs" width="0" height="0" aria-hidden="true">
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M5 18h14V3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12M8 3v14M18 18v3"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <path d="m6 4 20-2 3 7L6 16l-4-6 4-1z" fill="#df673c"/>
+        <path d="M3 15 32 7l2 7c-4 1-3 7 2 6l2 9-29 8-2-8c4-1 3-7-2-6z" fill="#123c34"/>
+        <path d="m24 12 5 19" stroke="#faf7ec" stroke-width="1.6" stroke-dasharray="2 2.5"/>
+        <path d="m13.5 19 .2 3.7-3.4 2 3.7.8.7 3.9 2.2-3.5 3.7.4-2.4-3 1.6-3.4-3.4 1.4z" fill="#f8f6ef"/>
+      </svg>
+      TrialAtlas <span>Reader lab</span>
+    </div>
+    <div class="tools">
+      <span class="local"><svg class="ic"><use href="#book"/></svg>Offline snapshot</span>
+      <button type="button" class="browse" id="browse" aria-haspopup="dialog">
+        <svg class="ic"><use href="#grid"/></svg>Browse<span id="browse-count"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript>This recording needs JavaScript to show the ranked passages. The data is embedded in this page.</noscript>
+  <div class="intro">
+    <div>
+      <h1>Same question. <em>Different hits?</em></h1>
+      <p id="byline"></p>
+    </div>
+    <nav aria-label="Browse searches">
+      <button type="button" class="icon-button" id="previous" aria-label="Previous record">
+        <svg class="ic back"><use href="#next"/></svg>
+      </button>
+      <span id="position" aria-live="polite"></span>
+      <button type="button" class="icon-button" id="following" aria-label="Next record">
+        <svg class="ic"><use href="#next"/></svg>
+      </button>
+    </nav>
+  </div>
+  <div id="active-filter" hidden>
+    <span id="filter-description"></span>
+    <button type="button" class="inline" id="clear">Show all records</button>
+  </div>
+
+  <section class="sheet" aria-label="Compare ranked passages">
+    <div class="query-box">
+      <div class="switch" role="group" aria-label="Query for the upgraded reader">
+        <button type="button" id="original" aria-pressed="true">Original query</button>
+        <button type="button" id="quoted" aria-pressed="false">Quote punctuation</button>
+      </div>
+      <div class="eyebrow" id="record"></div>
+      <h2 id="question"></h2>
+      <div class="description">
+        <p id="explain"></p>
+        <button type="button" id="terms-toggle" class="inline" aria-expanded="false" aria-controls="terms">Compare terms</button>
+      </div>
+      <div id="terms" hidden>
+        <p>How each reader parsed the original question</p>
+        <dl>
+          <dt id="old-version"></dt><dd id="old-terms"></dd>
+          <dt id="new-version"></dt><dd id="new-terms"></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="map-head">
+      <div><span id="left-name"></span><span>Archive</span></div>
+      <div><span id="right-name"></span><span id="right-kind"></span></div>
+    </div>
+    <div class="map" id="map" aria-label="Ranked results. Open any passage to see its source." role="group"></div>
+    <div class="verdict" aria-live="polite" aria-atomic="true">
+      <strong id="verdict"></strong>
+      <span id="outcome"></span>
+    </div>
+  </section>
+  <div class="links">
+    <p>Open a title to read its passage.</p>
+    <div id="bundle-links"></div>
+  </div>
+  <details id="claims" class="method" hidden>
+    <summary id="claim-label"></summary>
+    <table>
+      <caption>Recorded checks for this question. The counts refer to simulations.</caption>
+      <thead><tr><th scope="col">Claim</th><th scope="col">Archive</th><th scope="col" id="claim-mode"></th></tr></thead>
+      <tbody id="claim-rows"></tbody>
+    </table>
+  </details>
+
+  <section class="archive" aria-labelledby="archive-heading">
+    <div class="archive-intro">
+      <div class="eyebrow">Across the archive</div>
+      <h2 id="archive-heading"></h2>
+      <p id="population"></p>
+      <p id="coverage"></p>
+      <button type="button" class="inline" id="browse-gaps">Find affected searches <svg class="ic"><use href="#next"/></svg></button>
+    </div>
+    <table>
+      <caption id="metric-heading"></caption>
+      <thead><tr><th scope="col">Check</th><th scope="col">Original</th><th scope="col">With quotes</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table>
+  </section>
+  <details class="method">
+    <summary>How to read the comparison</summary>
+    <div class="method-text">
+      <p id="method"></p>
+      <p>Each line follows a passage from its archived rank to its new rank. A gap means the passage left the result list. Matching text elsewhere does not preserve a particular object and byte range.</p>
+      <p>Full replay compares the query result, authorization and ordered byte ranges for the original question. The same visible list can still come from a different query plan.</p>
+      <p>A quoted search has its own receipt. Even if it recovers every passage in order, it cannot change the original replay. A receipt records retrieval. Whether a passage supports a claim is a separate check.</p>
+    </div>
+    <dl id="identity"></dl>
+  </details>
+  <footer>
+    <span>TrialAtlas · Reader lab</span>
+    <span>Local snapshot only. No live queries. File links need the accompanying repository.</span>
+  </footer>
+</main>
+
+<dialog id="picker" aria-labelledby="picker-heading">
+  <div class="dialog-top">
+    <h2 id="picker-heading">Browse the archive</h2>
+    <button type="button" class="icon-button" aria-label="Close archive" data-close><svg class="ic"><use href="#close"/></svg></button>
+  </div>
+  <div class="options">
+    <label class="search">
+      <svg class="ic"><use href="#search"/></svg>
+      <input id="filter-query" type="search" placeholder="Search questions, IDs or cards" aria-label="Search questions, IDs or cards" autocomplete="off">
+    </label>
+    <div class="selects">
+      <label>Collection<select id="panel">
+        <option value="all">All collections</option><option value="proof">Proof</option><option value="evaluation">Evaluation</option>
+      </select></label>
+      <label>Original query<select id="filter"></select></label>
+    </div>
+    <div class="result-line">
+      <span id="match-count" role="status"></span>
+      <button type="button" id="reset" class="inline">Reset filters</button>
+    </div>
+  </div>
+  <div class="results" id="results"></div>
+</dialog>
+
+<dialog id="detail" aria-labelledby="detail-heading">
+  <div class="dialog-top">
+    <span class="eyebrow">Passage from the pinned image</span>
+    <button type="button" class="icon-button" aria-label="Close passage" data-close><svg class="ic"><use href="#close"/></svg></button>
+  </div>
+  <div class="reading">
+    <h2 id="detail-heading"></h2>
+    <p class="rank-note" id="rank-note"></p>
+    <pre id="excerpt" tabindex="0"></pre>
+    <dl id="location"></dl>
+    <p id="detail-links"></p>
+  </div>
+</dialog>
+
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

@@ -83,6 +83,14 @@ Keep the scope with the number. The complete reply includes a quote, the experim
 
 The verifier checks a pinned policy, pack and query manifest, runs Knolo receipt verification and citation, reproduces the ordered search results, and fetches the exact range with `knolo_get`. It then runs the matching Python experiment in isolated mode and compares its generated passage to both the retrieved text and the pinned source. The local checkout and runtime are trusted. These checks detect drift and make the conclusion reproducible. They do not show that these synthetic schedules occur equally often or that a natural-language question was mapped to the right field.
 
+### Explicit search restatements
+
+Start the host with `node tools/host.mjs --restatements` to add `trialatlas_restate_claim`. For a ledger, put `--restatements` before `--ledger`. The tool takes the same four fields as `trialatlas_check_claim`. Run `node examples/restate-claim.mjs` for a live client.
+
+Only the 56 published query IDs are in scope. The operator chooses whether to expose this tool. The original checker never retries with a different question on its own. The new checker verifies the original bundle, derives the query from its retained terms, checks a separate export when the text changes, and demands a live ordered replay of that question against the same pack. It still requires the archived byte ranges and the local experiment before checking a measurement.
+
+Display `originalQuery`, `originalReceiptId`, `replayedQuery`, `receiptId` and `restated` from the reference. When `restated` is true, cite the new receipt for the new search. The previous receipt still describes the previous search. When the words need no change, both IDs are the same. A changed list, missing citation or failed replay returns an error. Production claims always abstain. See [two-reader checks](READERS.md).
+
 ### Optional `trialatlas_retry_summary`
 
 The default host exposes two tools. To enable a third, append `"--ledger"` and an absolute path to an anonymized JSON Lines file to the startup arguments. Use [the sample](../samples/retries/duplicate.jsonl) first. See [input rules](RETRIES.md) for the event format and assumptions. The file must be a local regular file with at most 1 MiB and 5,000 rows. A bad selection stops startup.
