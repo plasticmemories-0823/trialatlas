@@ -6,6 +6,19 @@
 
 Two attempts can interleave six ways if both have to read before writing. Separate checks and writes made duplicate reservations in four of them. An atomic insert with one key per intent made none. A fresh key on every retry made duplicates in all six. These are counts over possible schedules, with no assumption about their frequency in production.
 
+## Check a retry from your own agent
+
+Open the [retry inspector](https://plasticmemories-0823.github.io/trialatlas/experiments/retry-inspector.html) or save [the standalone page](experiments/retry-inspector.html) and open it offline. In the first example, rewind to line 2. A successful retry still leaves the original request unresolved. Advance to line 3, then switch to **Same receipt**. One different effect ID changes the verdict.
+
+**Use my log** accepts anonymized JSON Lines. Each intent must represent at most one authorized effect. The browser and [CI command](docs/RETRIES.md) use the same classifier. The browser exports aliases, line numbers and reasons. It keeps the public Knolo evidence in a separate download.
+
+~~~sh
+node tools/check-retries.mjs samples/retries/replay.jsonl
+node tools/check-retries.mjs --verify-receipt samples/retries/duplicate.jsonl
+~~~
+
+Install the pinned tools below before using `--verify-receipt`. The second command exits with status 1 for two distinct effects. The public receipt can verify successfully at the same time. It covers the experiment card only.
+
 ## Check it locally
 
 The [24 experiment cards](content) cover retries, stale approvals, misleading benchmarks, inaccessible controls and incomplete citations. Every measurement comes from an executable, synthetic example. The pack runs on Knolo Box and its read-only MCP server. Use Node.js 22.14+ and Python 3.10+. No account or model key is required.

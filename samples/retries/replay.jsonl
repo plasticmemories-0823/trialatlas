@@ -1,0 +1,3 @@
+{"intent":"order-a","attempt":"try-1","state":"timeout"}
+{"intent":"order-a","attempt":"try-2","state":"committed","effect":"seat-1"}
+{"intent":"order-a","attempt":"try-1","state":"committed","effect":"seat-1"}

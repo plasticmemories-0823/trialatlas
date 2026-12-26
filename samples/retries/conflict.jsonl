@@ -1,0 +1,2 @@
+{"intent":"order-a","attempt":"try-1","state":"committed","effect":"seat-1"}
+{"intent":"order-a","attempt":"try-1","state":"rejected"}

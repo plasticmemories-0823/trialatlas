@@ -1,0 +1,12 @@
+{"intent":"order-1","attempt":"try-1","state":"started"}
+{"intent":"order-2","attempt":"try-1","state":"committed","effect":"seat-c"}
+{"intent":"order-1","attempt":"try-1","state":"timeout"}
+{"intent":"order-3","attempt":"try-1","state":"timeout"}
+{"intent":"order-1","attempt":"try-2","state":"committed","effect":"seat-b"}
+{"intent":"order-2","attempt":"try-1","state":"committed","effect":"seat-c"}
+{"intent":"order-3","attempt":"try-2","state":"committed","effect":"seat-d"}
+{"intent":"order-4","attempt":"try-1","state":"rejected"}
+{"intent":"order-1","attempt":"try-1","state":"committed","effect":"seat-a"}
+{"intent":"order-5","attempt":"try-1","state":"committed","effect":"seat-e"}
+{"intent":"order-6","attempt":"try-1","state":"committed","effect":"seat-e"}
+{"intent":"order-3","attempt":"try-1","state":"started"}

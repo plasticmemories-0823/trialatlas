@@ -1,6 +1,6 @@
 {
   "name": "trialatlas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Replayable evidence for evaluating language-model agents with Knolo V5",
@@ -12,7 +12,7 @@
     "build": "node tools/atlas.mjs build",
     "mount": "node tools/atlas.mjs mount",
     "batch": "node tools/atlas.mjs batch",
-    "test": "node --test --test-concurrency=1 tests/runtime/runtime.test.mjs tests/router.test.mjs",
+    "test": "node --test --test-concurrency=1 tests/runtime/runtime.test.mjs tests/router.test.mjs tests/retry-ledger.test.mjs",
     "verify": "node tools/atlas.mjs verify",
     "search": "node tools/atlas.mjs search",
     "test:runtime": "node --test --test-concurrency=1 tests/runtime/runtime.test.mjs"

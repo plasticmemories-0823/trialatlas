@@ -4,6 +4,21 @@
 
 打开[交互售票台](https://plasticmemories-0823.github.io/trialatlas/experiments/desk.html)，选 ABAB，比较分开读写、原子插入和每次换新键三种策略。每个请求必须先读后写，两个请求共有六种交错顺序。分开读写会在其中四种顺序重复预订。用同一意图键原子插入时，六种顺序都没有重复。每次重试都换键时，六种都会重复。实验没有估计各种顺序在真实业务中的发生概率。
 
+## 用自己的重试日志复验
+
+打开[重试检查页](https://plasticmemories-0823.github.io/trialatlas/experiments/retry-inspector.html)，点右上角 **中文**。也可以保存[单文件版](experiments/retry-inspector.html)离线打开。第一组示例先点第 2 行。重试虽然成功，第一次请求的结果仍然未知。再看第 3 行，迟到的回执显示另一个座位已经预订。切换到“同一张回执”，两次确认指向同一个座位，结论也会改变。
+
+每个意图最多只应产生一个业务结果。导入脱敏 JSONL 后，可以按行回看当时已知的信息，导出仅含别名、行号和判断依据的报告。页面不上传日志。导出的 Knolo 证据包只包含公开实验材料，不能证明用户日志真实或完整。
+
+命令行和网页共用同一份判断逻辑。[格式与退出码说明](docs/RETRIES.md)列出了接入 CI 的方法。
+
+~~~sh
+node tools/check-retries.mjs samples/retries/replay.jsonl
+node tools/check-retries.mjs --verify-receipt samples/retries/duplicate.jsonl
+~~~
+
+第二条命令需要先安装项目依赖。它会核验固定实验卡片，再以退出码 1 提示示例中存在重复订票。
+
 ## 面试时怎么演示
 
 1. 先让对方挑一种请求顺序，逐步回放账本，定位第二次写入发生的时刻。

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="@@POLICY@@">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Inspect anonymized retry logs on your device. Distinguish repeated acknowledgements, duplicate effects and missing evidence.">
+  <title>Retry inspector · TrialAtlas</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="glyphs" aria-hidden="true">
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H4v18h16V9zM14 3v6h6M12 18v-6m-3 3 3-3 3 3"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M5 18h14V3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12M8 3v14M18 18v3"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header><div class="wrap mast">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <path d="m6 4 20-2 3 7L6 16l-4-6 4-1z" fill="#df673c"/>
+      <path d="M3 15 32 7l2 7c-4 1-3 7 2 6l2 9-29 8-2-8c4-1 3-7-2-6z" fill="#123c34"/>
+      <path d="m24 12 5 19" stroke="#faf7ec" stroke-width="1.6" stroke-dasharray="2 2.5"/>
+      <path d="m13.5 19 .2 3.7-3.4 2 3.7.8.7 3.9 2.2-3.5 3.7.4-2.4-3 1.6-3.4-3.4 1.4z" fill="#f8f6ef"/>
+    </svg>TrialAtlas
+  </div>
+  <div class="header-actions">
+    <span class="privacy"><svg class="ic"><use href="#lock"/></svg><span data-t="privacy">On this device</span></span>
+    <button type="button" class="link" id="language">中文</button>
+    <button type="button" class="btn green" id="open-log"><svg class="ic"><use href="#file"/></svg><span data-t="import">Use my log</span></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div class="over" data-t="kicker">Agent reliability / Retry inspector</div>
+    <h1><span data-t="h1">One retry.</span> <em data-t="h2">Two bookings?</em></h1>
+    <p data-t="sub">Trace each attempt to the change it made. A second confirmation can refer to the same booking.</p>
+  </div>
+  <div id="choices" class="choices" role="group" aria-label="Examples">
+    <button data-case="duplicate" aria-pressed="true"><span>01</span><b data-t="duplicate">Double booking</b></button>
+    <button data-case="replay" aria-pressed="false"><span>02</span><b data-t="replay">Same receipt</b></button>
+    <button data-case="independent" aria-pressed="false"><span>03</span><b data-t="independent">Two intents</b></button>
+    <button data-case="unknown" aria-pressed="false"><span>04</span><b data-t="unknown">Missing result</b></button>
+    <button data-case="conflict" aria-pressed="false"><span>05</span><b data-t="conflict">Conflict</b></button>
+  </div>
+  <section class="board" aria-label="Trace replay">
+    <div class="sheet">
+      <div class="sheet-title">
+        <div><span class="over" id="source"></span><h2 data-t="log">Event log</h2></div>
+        <div class="sheet-tools"><button class="link" id="view-log" data-t="edit">Edit JSONL</button><button class="link" id="forget" hidden data-t="clear">Clear log</button></div>
+      </div>
+      <div class="scroll" id="scroll">
+        <table>
+          <thead><tr><th scope="col" data-t="line">Line</th><th scope="col" data-t="intent">Intent</th><th scope="col" data-t="attempt">Attempt</th><th scope="col" data-t="event">Event</th><th scope="col" data-t="effect">Effect</th></tr></thead>
+          <tbody id="events"></tbody>
+        </table>
+      </div>
+      <div class="playback">
+        <div class="stepper">
+          <button type="button" id="back" class="square" aria-label="Previous event"><svg class="ic reverse"><use href="#arrow"/></svg></button>
+          <label for="step" id="count" class="mono"></label>
+          <button type="button" id="next" class="square" aria-label="Next event"><svg class="ic"><use href="#arrow"/></svg></button>
+        </div>
+        <input type="range" id="step" min="1" max="3" value="3" aria-label="Read through line">
+        <button id="reset" class="link" data-t="restart">Restart</button>
+      </div>
+      <p class="tip" id="hint"></p>
+    </div>
+    <section class="ticket" aria-live="polite" aria-atomic="true" aria-labelledby="status">
+      <div class="ticket-head"><span class="over" data-t="verdict">Finding</span><span id="stamp"></span></div>
+      <h2 id="status"></h2>
+      <p id="reason"></p>
+      <div class="stats">
+        <div><strong id="intents">1</strong><span data-t="intents">Intents</span></div>
+        <div><strong id="attempts">2</strong><span data-t="attempts">Attempts</span></div>
+        <div><strong id="effects">2</strong><span data-t="effects">Effects</span></div>
+      </div>
+      <div class="perf"></div>
+      <div class="ticket-foot"><span id="consequence"></span><button id="export" class="btn cream"><svg class="ic"><use href="#download"/></svg><span data-t="export">Export report</span></button></div>
+    </section>
+  </section>
+  <div class="detail" id="inspect">
+    <details id="per-intent"><summary><span data-t="per">Findings by intent</span><span class="mono" id="breakdown"></span></summary>
+      <div id="intent-items"></div>
+    </details>
+  </div>
+  <section class="evidence">
+    <div class="symbol"><svg class="ic"><use href="#book"/></svg></div>
+    <div><span class="over">Knolo / 01</span><h2 data-t="evidence">What can a receipt prove?</h2>
+      <p data-t="scope">The receipt verifies the retrieved experiment card. It cannot authenticate your log.</p></div>
+    <button type="button" class="btn pale" id="read-proof"><span data-t="show">Inspect evidence</span><svg class="ic"><use href="#arrow"/></svg></button>
+  </section>
+  <footer>
+    <span data-t="foot">TrialAtlas · Apache 2.0 · Built with OpenAI Codex</span>
+    <a href="https://github.com/plasticmemories-0823/trialatlas" target="_blank" rel="noreferrer noopener" data-t="repo">Source on GitHub ↗</a>
+  </footer>
+</main>
+<dialog id="input-dialog" aria-labelledby="input-title">
+  <div class="dialog-top"><h2 id="input-title" data-t="load">Inspect a local log</h2><button class="square dismiss" aria-label="Close"><svg class="ic"><use href="#close"/></svg></button></div>
+  <p data-t="rules">Use anonymous IDs. One intent represents one authorized effect. Repeated attempts share the intent, and each confirmed change has a stable effect ID.</p>
+  <p class="small" data-t="format">One JSON object per line. Use started, timeout, rejected or committed. Include effect only for committed events. Maximum 1 MiB or 5,000 lines.</p>
+  <label for="jsonl" class="over" data-t="field">JSON Lines</label>
+  <textarea id="jsonl" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" rows="7" placeholder='{"intent":"i1","attempt":"a1","state":"committed","effect":"e1"}'></textarea>
+  <div class="dialog-row">
+    <input type="file" accept=".jsonl,.ndjson,.txt" hidden id="file-input">
+    <button class="btn pale" id="pick"><svg class="ic"><use href="#file"/></svg><span data-t="file">Choose file</span></button>
+    <button class="link" id="sample" data-t="sample">Use example</button>
+    <button class="btn green" id="analyze"><span data-t="check">Check log</span><svg class="ic"><use href="#arrow"/></svg></button>
+  </div>
+  <div class="problem" id="problem" role="alert" hidden></div>
+  <p class="small privacy-note" data-t="handling">The page keeps the log in memory. No upload or browser storage. Reports replace your IDs with aliases and include the visible prefix only.</p>
+</dialog>
+<dialog id="proof-dialog" aria-labelledby="proof-title">
+  <div class="dialog-top"><h2 id="proof-title" data-t="what">Public experiment receipt</h2><button class="square dismiss" aria-label="Close"><svg class="ic"><use href="#close"/></svg></button></div>
+  <p data-t="proof-scope">This saved Knolo result checks which passage the public query returned. The six simulated schedules do not estimate a production failure rate.</p>
+  <p class="over" id="locator"></p>
+  <blockquote id="quotation"></blockquote>
+  <details><summary data-t="guide">How to verify it locally</summary>
+    <p class="small" data-t="verify">Unzip the public example. With Knolo CLI 6.2.11 installed, run these commands in the extracted folder. The archive never includes your trace.</p>
+    <pre id="commands"></pre>
+    <dl><dt>V5 SHA-256</dt><dd id="checksum"></dd><dt>stateRoot</dt><dd id="root-hash"></dd></dl>
+  </details>
+  <div class="dialog-row"><button id="download-proof" class="btn green"><svg class="ic"><use href="#download"/></svg><span data-t="bundle">Download proof ZIP</span></button></div>
+</dialog>
+<script type="application/json" id="evidence-data">@@EVIDENCE@@</script>
+<script>@@ENGINE@@</script>
+<script>@@APP@@</script>
+</body>
+</html>
