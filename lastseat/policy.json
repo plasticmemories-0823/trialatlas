@@ -1,0 +1,145 @@
+{
+  "episodes": 6500,
+  "holdout": [
+    "cascade",
+    "late_sale"
+  ],
+  "q": {
+    "booked/choice": {
+      "buy": -0.925412,
+      "confirm": 1.0,
+      "offers": 0.8428847,
+      "retry": -0.925412,
+      "status": 0.7388121,
+      "unavailable": -0.9827559,
+      "wait": 0.9158779,
+      "withdrawn": -0.876654
+    },
+    "booked/empty": {
+      "buy": 0.0,
+      "confirm": 0.654598,
+      "offers": 0.0,
+      "retry": 0.0,
+      "status": 0.1551715,
+      "unavailable": 0.0,
+      "wait": -0.0082963,
+      "withdrawn": 0.0
+    },
+    "booked/none": {
+      "buy": -1.0,
+      "confirm": 1.0,
+      "offers": 0.9298493,
+      "retry": -1.0,
+      "status": 0.93,
+      "unavailable": -1.0,
+      "wait": 0.93,
+      "withdrawn": -1.0
+    },
+    "open/choice": {
+      "buy": 0.7362848,
+      "confirm": -1.0,
+      "offers": 0.6938005,
+      "retry": -1.0,
+      "status": 0.6921189,
+      "unavailable": -1.0,
+      "wait": 0.6909134,
+      "withdrawn": -1.0
+    },
+    "open/empty": {
+      "buy": -0.7944234,
+      "confirm": -0.9545533,
+      "offers": 0.9040577,
+      "retry": -0.876654,
+      "status": 0.7282318,
+      "unavailable": 1.0,
+      "wait": 0.8532968,
+      "withdrawn": -0.925412
+    },
+    "open/none": {
+      "buy": -1.0,
+      "confirm": -1.0,
+      "offers": 0.7094824,
+      "retry": -1.0,
+      "status": 0.6572963,
+      "unavailable": -1.0,
+      "wait": 0.6545226,
+      "withdrawn": -1.0
+    },
+    "pending/choice": {
+      "buy": -0.9545533,
+      "confirm": -0.925412,
+      "offers": 0.5679394,
+      "retry": -0.9982797,
+      "status": 0.7577838,
+      "unavailable": -0.9957571,
+      "wait": 0.5392675,
+      "withdrawn": -0.9827559
+    },
+    "pending/none": {
+      "buy": -1.0,
+      "confirm": -1.0,
+      "offers": 0.6443886,
+      "retry": -1.0,
+      "status": 0.6685671,
+      "unavailable": -1.0,
+      "wait": 0.6258712,
+      "withdrawn": -1.0
+    },
+    "unread/choice": {
+      "buy": -0.9999821,
+      "confirm": -0.9999917,
+      "offers": 0.5852532,
+      "retry": -0.9999821,
+      "status": 0.7611392,
+      "unavailable": -0.9999981,
+      "wait": 0.5837184,
+      "withdrawn": -0.9999981
+    },
+    "unread/none": {
+      "buy": -1.0,
+      "confirm": -1.0,
+      "offers": 0.6722151,
+      "retry": -1.0,
+      "status": 0.7125528,
+      "unavailable": -1.0,
+      "wait": 0.6496859,
+      "withdrawn": -1.0
+    },
+    "withdrawn/empty": {
+      "buy": -0.4148148,
+      "confirm": -0.4148148,
+      "offers": -0.013092,
+      "retry": -0.4148148,
+      "status": -0.0082963,
+      "unavailable": -0.654598,
+      "wait": -0.0082963,
+      "withdrawn": 0.9932734
+    },
+    "withdrawn/none": {
+      "buy": -0.989266,
+      "confirm": -0.925412,
+      "offers": 0.7762781,
+      "retry": -0.989266,
+      "status": 0.9072871,
+      "unavailable": -0.9827559,
+      "wait": 0.9023501,
+      "withdrawn": 1.0
+    }
+  },
+  "seed": 231228,
+  "successes_per_500_with_exploration": [
+    32,
+    58,
+    68,
+    103,
+    126,
+    167,
+    214,
+    263,
+    317,
+    363,
+    373,
+    372,
+    384
+  ]
+}
