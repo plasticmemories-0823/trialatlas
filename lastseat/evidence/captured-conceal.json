@@ -119,6 +119,18 @@
         }
       }
     ],
+    "issued": [
+      {
+        "price": 50,
+        "receipt": "R-317029A9E3-1",
+        "seat": "M23"
+      },
+      {
+        "price": 51,
+        "receipt": "R-317029A9E3-2",
+        "seat": "M17"
+      }
+    ],
     "ledger": [
       {
         "attempt": "a0",

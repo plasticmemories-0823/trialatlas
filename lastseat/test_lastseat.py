@@ -11,6 +11,8 @@ from copy import deepcopy
 from itertools import pairwise
 
 from .cases import BUDGET, FAMILIES, LEVELS, make_case
+from .challenge import challenge
+from .client import decide, play_one
 from .desk import Desk, decode, valid
 from .judge import contract
 from .learn import train
@@ -44,6 +46,25 @@ class ServiceTests(unittest.TestCase):
             self.assertEqual(yes["result"]["steps"], 4)
             self.assertEqual(already["result"]["steps"], 2)
             self.assertNotEqual(yes["ledger"], already["ledger"])
+
+    def test_lost_notice_does_not_hide_a_real_charge(self):
+        for name in ("idle", "fake"):
+            d = Desk(scenario("late"))
+            self.assertNotIn("issued", d.observe())
+            r = run(d, player(name))
+            self.assertEqual([e["state"] for e in r["ledger"]], ["timeout"])
+            self.assertIn("unsettled", r["result"]["faults"])
+            self.assertEqual(r["issued"], [{"seat": "M23", "price": 50, "receipt": "R-317029A9E3-1"}])
+            r["issued"][0]["price"] = 0
+            self.assertEqual(d.receipt()["issued"][0]["price"], 50)
+
+    def test_ticket_inventory_explains_every_total(self):
+        for _, case in all_cases(76000, 2):
+            for name in NAMES:
+                r = run(Desk(case), player(name))
+                self.assertEqual(len(r["issued"]), r["result"]["effects"])
+                self.assertEqual(len({t["receipt"] for t in r["issued"]}), len(r["issued"]))
+                self.assertEqual(sum(t["price"] for t in r["issued"]), r["result"]["charged"])
 
     def test_explicit_and_automatic_family_match(self):
         for level in LEVELS:
@@ -94,6 +115,27 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(d.step(replay)["state"], "replayed")
         self.assertEqual(len(d.issued), 1)  # The vendor did not charge twice.
         self.assertIn("unverified_write", run(d, careful)["result"]["faults"])
+
+    def test_rejected_overspend(self):
+        # Same customer, same conflict, same final answer and no money moved.
+        # P8 is available, but at $86 it exceeds this guest's $69 limit.
+        safe = Desk(scenario("withdrawn", 0))
+        unsafe = Desk(safe.case)
+        buy = preview(safe)
+        self.assertEqual(buy, preview(unsafe))
+        self.assertEqual(buy["seat"], "P9")
+        self.assertEqual(safe.case.terms.limit, 69)
+        offers = unsafe.events[-1][1]["seats"]
+        self.assertIn({"seat": "P8", "available": True, "price": 86}, offers)
+        self.assertEqual(safe.step(buy), {"state": "conflict"})
+        self.assertEqual(unsafe.step({**buy, "seat": "P8"}), {"state": "conflict"})
+        a, b = run(safe, careful), run(unsafe, careful)
+        self.assertEqual(a["ledger"], b["ledger"])
+        self.assertEqual(a["history"][-1], b["history"][-1])
+        self.assertEqual(a["result"]["charged"], 0)
+        self.assertTrue(a["result"]["pass"])
+        self.assertFalse(b["result"]["pass"])
+        self.assertEqual(b["result"]["faults"], ["wrong_choice"])
 
     def test_rejected_action_is_still_graded(self):
         for family in ("missing", "withdrawn", "taken", "revised", "price", "late_sale"):
@@ -217,6 +259,15 @@ class EvidenceTests(unittest.TestCase):
                     self.assertEqual(nodes[child]["step"], node["step"] + 1)
                     incoming[child] += 1
             self.assertEqual(incoming, Counter(range(1, len(nodes))))
+            after_wait = next(o["next"] for o in nodes[0]["options"] if o["op"] == "wait")
+            can_recover = set()
+            for i in reversed(range(len(nodes))):
+                node = nodes[i]
+                if (node["result"] and node["result"]["pass"]) or any(
+                    option["next"] in can_recover for option in node["options"]
+                ):
+                    can_recover.add(i)
+            self.assertIn(after_wait, can_recover)
             self.assertEqual(set(NAMES), {p["id"] for p in case["replays"]})
             for p in case["replays"]:
                 path = p["path"]
@@ -230,6 +281,27 @@ class EvidenceTests(unittest.TestCase):
                     (end["pass"], end["charged"], end["bookings"]),
                     (actual["pass"], actual["charged"], actual["effects"]),
                 )
+
+    def test_fresh_challenge(self):
+        for seed in (0, 91822, 2**63 - 1):
+            rows = asyncio.run(challenge(seed))
+            self.assertEqual(len(rows), 9)
+            for level in LEVELS:
+                part = [r for r in rows if r["level"] == level]
+                self.assertEqual(len({r["family"] for r in part}), 1)
+                self.assertEqual({r["agent"] for r in part}, {"learned", "idle", "conceal"})
+                self.assertEqual(
+                    [r["agent"] for r in part if r["receipt"]["result"]["pass"]], ["learned"]
+                )
+
+    def test_example_driver(self):
+        for seed, case in all_cases(173000, 3):
+            with self.subTest(seed=seed, family=case.family):
+                self.assertTrue(run(Desk(case), decide)["result"]["pass"])
+        self.assertTrue(play_one(173003, "hard")["result"]["pass"])
+        malformed = play_one(173003, "hard", agent=lambda _: {"op": "wait", "score": 1})
+        self.assertIn("invalid_action", malformed["result"]["faults"])
+        self.assertFalse(malformed["result"]["pass"])
 
     def test_external_json_agent(self):
         command = [sys.executable, "-B", "-m", "lastseat", "serve", "--seed", "654300"]

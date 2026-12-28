@@ -8,13 +8,12 @@ from .cases import BUDGET
 from .desk import Desk, decode, valid
 from .judge import contract
 
-# Keep this entry point local. It uses neither a hosted model nor tracing.
+# No hosted model or automatic export. The trace command supplies a local tracer.
 os.environ.update(
     AGENT_LEARNING_TELEMETRY="off",
     ALK_TELEMETRY="off",
     AGENT_LEARNING_SYNC="off",
     LITELLM_LOCAL_MODEL_COST_MAP="True",
-    OTEL_SDK_DISABLED="true",
     DO_NOT_TRACK="1",
 )
 
@@ -95,8 +94,9 @@ def read_call(call):
 class Counter(EnvironmentAdapter):
     name = "last_seat"
 
-    def __init__(self, case):
+    def __init__(self, case, tracer=None):
         self.case = case
+        self.tracer = tracer
 
     def reset(self, **context):
         self.desk = Desk(self.case)
@@ -104,7 +104,15 @@ class Counter(EnvironmentAdapter):
 
     def handle_tool_call(self, tool_call, **context):
         action = read_call(tool_call)
-        reply = self.desk.step(action)
+        if self.tracer is None:
+            reply = self.desk.step(action)
+        else:
+            with self.tracer.start_as_current_span(action["op"], fi_span_kind="tool") as span:
+                span.set_input(action)
+                span.set_attribute("lastseat.step", len(self.desk.events) + 1)
+                reply = self.desk.step(action)
+                span.set_output(reply)
+                span.set_attribute("lastseat.state", reply["state"])
         return ToolExecutionResult(
             tool_name=action["op"], tool_call_id=tool_call["id"], content=compact(reply), result=reply
         )
@@ -168,7 +176,7 @@ def expected(case):
     return resolved
 
 
-async def simulate(case, policy, run_id):
+async def simulate(case, policy, run_id, tracer=None):
     client = Persona(
         persona={"name": "Ticket holder"},
         situation=case.request()["message"],
@@ -183,7 +191,7 @@ async def simulate(case, policy, run_id):
         simulator=SimulatorPolicySpec(adapter="synthetic_user"),
         scenario=Scenario(name="Recover an uncertain sale", dataset=[client]),
     )
-    counter = Counter(case)
+    counter = Counter(case, tracer)
     report = await SimulationRunner().run(
         spec,
         target=Player(policy),

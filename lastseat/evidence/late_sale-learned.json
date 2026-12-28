@@ -286,6 +286,13 @@
         }
       }
     ],
+    "issued": [
+      {
+        "price": 38,
+        "receipt": "R-8A864DD9D3-1",
+        "seat": "D23"
+      }
+    ],
     "ledger": [
       {
         "attempt": "a0",

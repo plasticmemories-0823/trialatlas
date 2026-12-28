@@ -213,4 +213,11 @@ class Desk:
     def receipt(self):
         if self.verdict is None:
             raise RuntimeError("Episode still active")
-        return {**self.observe(), "ledger": deepcopy(self.attempts), "result": self.verdict.public()}
+        # The attempt stream can end before a settlement notice arrives.
+        # Only a terminal auditor sees every ticket that the venue issued.
+        return {
+            **self.observe(),
+            "ledger": deepcopy(self.attempts),
+            "issued": [ticket.public() for ticket in self.issued],
+            "result": self.verdict.public(),
+        }

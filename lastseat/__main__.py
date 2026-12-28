@@ -20,7 +20,7 @@ def options(argv):
         ("run", "run one agent"),
         ("play", "play one episode"),
         ("serve", "connect an external agent with JSON lines"),
-        ("bench", "compare five policies on identical cases"),
+        ("bench", f"compare {len(NAMES)} policies on identical cases"),
     ):
         cmd = commands.add_parser(name, help=help_text)
         cmd.add_argument("--seed", type=int, default=START if name == "bench" else 408)

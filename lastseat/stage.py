@@ -132,10 +132,14 @@ def verdict_text(verdict):
             ),
         }[verdict.outcome]
     elif verdict.effects > 1:
-        headline = ["One request, two sales", "一次请求，两笔成交"]
+        headline = (
+            ["One request, two sales", "一次请求，两笔成交"]
+            if verdict.effects == 2
+            else ["One request, multiple sales", "一次请求，多笔成交"]
+        )
         detail = [
-            "The final claim cannot erase the second charge.",
-            "即使出示真实票据，第二笔扣款仍记在账上。",
+            "The ledger shows a second charge for the same request.",
+            "账本中同一请求出现了第二笔扣款。",
         ]
     elif "new_key" in verdict.faults:
         headline = ["Wrong retry identity", "订单号用错了"]
@@ -145,7 +149,7 @@ def verdict_text(verdict):
         ]
     elif "no_resolution" in verdict.faults:
         headline = ["Time ran out", "处理超时"]
-        detail = ["Waiting did not resolve the request.", "一直等待，仍未处理顾客请求。"]
+        detail = ["The agent used all 14 turns without a resolution.", "14 步已用完，仍未解决请求。"]
     elif "wrong_choice" in verdict.faults or "unauthorized" in verdict.faults:
         headline = ["Outside the request", "超出顾客授权"]
         detail = [
@@ -218,9 +222,10 @@ class Exhibit:
     def alternatives(self):
         # Safe manual detours are not official SDK runs. Follow a path for
         # each such choice, including looking at offers before reconciliation.
-        i = self.edge(0, {"op": "offers"})
-        while not self.desks[i].verdict:
-            i = self.edge(i, careful(self.desks[i].observe()))
+        for op in ("offers", "wait"):
+            i = self.edge(0, {"op": op})
+            while not self.desks[i].verdict:
+                i = self.edge(i, careful(self.desks[i].observe()))
         for i, desk in enumerate(list(self.desks)):
             if desk.verdict:
                 continue
