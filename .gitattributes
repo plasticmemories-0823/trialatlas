@@ -3,3 +3,7 @@
 *.json text eol=lf
 *.jsonl text eol=lf
 *.zip binary
+*.mp4 binary
+*.webp binary
+*.png binary
+*.vtt text eol=lf

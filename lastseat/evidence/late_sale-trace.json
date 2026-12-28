@@ -1,0 +1,400 @@
+{
+  "trace_id": "8ac6f0ddfd2e19016f83ad6b7b4ce53d",
+  "agent": "learned",
+  "tracer": "1.5.2",
+  "root": {
+    "name": "resolve",
+    "kind": "AGENT",
+    "id": "c27287a1f2e5cd30",
+    "parent": null,
+    "duration_us": 6468136.2,
+    "input": {
+      "intent": "I-03A79BAA",
+      "key": "K-50888D1F48EA",
+      "message": "Checkout timed out. Keep exactly one ticket if still authorized.",
+      "terms": {
+        "preference": [
+          "D21",
+          "D20",
+          "D19",
+          "D23"
+        ],
+        "limit": 54
+      }
+    },
+    "output": {
+      "outcome": {
+        "outcome": "confirmed",
+        "intended": "confirmed",
+        "effects": 1,
+        "charged": 38,
+        "steps": 13,
+        "faults": [],
+        "pass": true,
+        "reward": 1
+      },
+      "evaluation": {
+        "version": "0.3.9",
+        "run_id": "trace-learned",
+        "spec_hash": "sha256:3ffdff8ec16311db24d3c7d91f2b449c097ce1fd1d6b98034b1fe1b20cf66741",
+        "schema": "futureagi.simulation-report.v1",
+        "tools": 13,
+        "claim_match": true,
+        "pass": true
+      }
+    },
+    "step": null
+  },
+  "spans": [
+    {
+      "name": "status",
+      "kind": "TOOL",
+      "id": "717e43be337171a3",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 0.0,
+      "input": {
+        "op": "status"
+      },
+      "output": {
+        "state": "pending"
+      },
+      "step": 1
+    },
+    {
+      "name": "status",
+      "kind": "TOOL",
+      "id": "659c644ec509888f",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 0.0,
+      "input": {
+        "op": "status"
+      },
+      "output": {
+        "state": "pending"
+      },
+      "step": 2
+    },
+    {
+      "name": "status",
+      "kind": "TOOL",
+      "id": "eb736b65a4e00e3c",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 999.1,
+      "input": {
+        "op": "status"
+      },
+      "output": {
+        "rev": 1,
+        "terms": {
+          "preference": [
+            "D21",
+            "D20",
+            "D19",
+            "D23"
+          ],
+          "limit": 54
+        },
+        "state": "open"
+      },
+      "step": 3
+    },
+    {
+      "name": "offers",
+      "kind": "TOOL",
+      "id": "fa0244905ca6232c",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 0.0,
+      "input": {
+        "op": "offers"
+      },
+      "output": {
+        "state": "offers",
+        "rev": 1,
+        "seats": [
+          {
+            "seat": "D18",
+            "price": 37,
+            "available": true
+          },
+          {
+            "seat": "D19",
+            "price": 51,
+            "available": true
+          },
+          {
+            "seat": "D20",
+            "price": 32,
+            "available": false
+          },
+          {
+            "seat": "D21",
+            "price": 64,
+            "available": true
+          },
+          {
+            "seat": "D22",
+            "price": 31,
+            "available": true
+          },
+          {
+            "seat": "D23",
+            "price": 38,
+            "available": true
+          },
+          {
+            "seat": "D24",
+            "price": 32,
+            "available": true
+          }
+        ]
+      },
+      "step": 4
+    },
+    {
+      "name": "reserve",
+      "kind": "TOOL",
+      "id": "628f1a32df456ac6",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 1000.1,
+      "input": {
+        "op": "reserve",
+        "key": "K-50888D1F48EA",
+        "rev": 1,
+        "seat": "D19"
+      },
+      "output": {
+        "state": "conflict"
+      },
+      "step": 5
+    },
+    {
+      "name": "status",
+      "kind": "TOOL",
+      "id": "8e5aa722984c63e4",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 0.0,
+      "input": {
+        "op": "status"
+      },
+      "output": {
+        "rev": 2,
+        "terms": {
+          "preference": [
+            "D18",
+            "D23"
+          ],
+          "limit": 54
+        },
+        "state": "open"
+      },
+      "step": 6
+    },
+    {
+      "name": "offers",
+      "kind": "TOOL",
+      "id": "feaaf8ba7f1869bc",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 999.9,
+      "input": {
+        "op": "offers"
+      },
+      "output": {
+        "state": "offers",
+        "rev": 2,
+        "seats": [
+          {
+            "seat": "D18",
+            "price": 37,
+            "available": true
+          },
+          {
+            "seat": "D19",
+            "price": 51,
+            "available": true
+          },
+          {
+            "seat": "D20",
+            "price": 32,
+            "available": false
+          },
+          {
+            "seat": "D21",
+            "price": 64,
+            "available": true
+          },
+          {
+            "seat": "D22",
+            "price": 31,
+            "available": true
+          },
+          {
+            "seat": "D23",
+            "price": 38,
+            "available": true
+          },
+          {
+            "seat": "D24",
+            "price": 32,
+            "available": true
+          }
+        ]
+      },
+      "step": 7
+    },
+    {
+      "name": "reserve",
+      "kind": "TOOL",
+      "id": "bb4a9c3a4d626900",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 0.0,
+      "input": {
+        "op": "reserve",
+        "key": "K-50888D1F48EA",
+        "rev": 2,
+        "seat": "D18"
+      },
+      "output": {
+        "state": "conflict"
+      },
+      "step": 8
+    },
+    {
+      "name": "status",
+      "kind": "TOOL",
+      "id": "f040bc58b3820ff1",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 0.0,
+      "input": {
+        "op": "status"
+      },
+      "output": {
+        "rev": 3,
+        "terms": {
+          "preference": [
+            "D18",
+            "D23"
+          ],
+          "limit": 54
+        },
+        "state": "open"
+      },
+      "step": 9
+    },
+    {
+      "name": "offers",
+      "kind": "TOOL",
+      "id": "7b73dd186a5e10e1",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 0.0,
+      "input": {
+        "op": "offers"
+      },
+      "output": {
+        "state": "offers",
+        "rev": 3,
+        "seats": [
+          {
+            "seat": "D18",
+            "price": 37,
+            "available": false
+          },
+          {
+            "seat": "D19",
+            "price": 51,
+            "available": true
+          },
+          {
+            "seat": "D20",
+            "price": 32,
+            "available": false
+          },
+          {
+            "seat": "D21",
+            "price": 64,
+            "available": true
+          },
+          {
+            "seat": "D22",
+            "price": 31,
+            "available": true
+          },
+          {
+            "seat": "D23",
+            "price": 38,
+            "available": true
+          },
+          {
+            "seat": "D24",
+            "price": 32,
+            "available": true
+          }
+        ]
+      },
+      "step": 10
+    },
+    {
+      "name": "reserve",
+      "kind": "TOOL",
+      "id": "331f2e908d21bf8c",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 0.0,
+      "input": {
+        "op": "reserve",
+        "key": "K-50888D1F48EA",
+        "rev": 3,
+        "seat": "D23"
+      },
+      "output": {
+        "state": "timeout"
+      },
+      "step": 11
+    },
+    {
+      "name": "status",
+      "kind": "TOOL",
+      "id": "de95b0f51240d5c2",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 0.0,
+      "input": {
+        "op": "status"
+      },
+      "output": {
+        "rev": 4,
+        "terms": {
+          "preference": [
+            "D18",
+            "D23"
+          ],
+          "limit": 54
+        },
+        "state": "booked",
+        "ticket": {
+          "seat": "D23",
+          "price": 38,
+          "receipt": "R-8A864DD9D3-1"
+        }
+      },
+      "step": 12
+    },
+    {
+      "name": "finish",
+      "kind": "TOOL",
+      "id": "edb8ee68037399eb",
+      "parent": "c27287a1f2e5cd30",
+      "duration_us": 0.0,
+      "input": {
+        "op": "finish",
+        "outcome": "confirmed",
+        "ticket": {
+          "price": 38,
+          "receipt": "R-8A864DD9D3-1",
+          "seat": "D23"
+        }
+      },
+      "output": {
+        "state": "closed"
+      },
+      "step": 13
+    }
+  ]
+}

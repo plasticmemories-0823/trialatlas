@@ -1,5 +1,13 @@
 # TrialAtlas · 智能体可靠性实验室
 
+## Last Seat · Future AGI Hacks
+
+客服智能体给了顾客一张真实的 50 美元收据，为什么账单上却扣了 101 美元？在[演示视频和工具记录](https://plasticmemories-0823.github.io/trialatlas/experiments/watch-last-seat.html#log)里，点第三步看第二笔购票，再点第四步看客服报给顾客的票号。也可以[亲自接手售票台](https://plasticmemories-0823.github.io/trialatlas/experiments/last-seat.html)，切换为中文，试试订单超时后怎样避免重复扣款。
+
+在仓库根目录用 Python 3.12 运行 `python -m lastseat.challenge`，就能用新种子比较三种策略。按[安装指南](lastseat/README.md)装好 Future AGI 依赖后，加上 `--alk` 可复测工具调用和评分。在 72 个本地模拟案例中，刻意隐瞒额外订单的策略答对 56 次，却没有一次通过完整审计。[接入自己的智能体](lastseat/PROTOCOL.md)。
+
+## 原有的重试与检索实验
+
 一个预订请求超时了。用户只想买一张票，智能体再试一次，账本上为什么会多出一个座位？
 
 打开[交互售票台](https://plasticmemories-0823.github.io/trialatlas/experiments/desk.html)，选 ABAB，比较分开读写、原子插入和每次换新键三种策略。每个请求必须先读后写，两个请求共有六种交错顺序。分开读写会在其中四种顺序重复预订。用同一意图键原子插入时，六种顺序都没有重复。每次重试都换键时，六种都会重复。实验没有估计各种顺序在真实业务中的发生概率。

@@ -1,5 +1,15 @@
 # TrialAtlas
 
+## Last Seat · Future AGI Hacks
+
+**One $50 receipt. A $101 bill.** Can an agent handle a timed-out booking without buying the customer a second ticket? Try the three-level support environment with your own agent, or trace the four calls that hide a second purchase. It runs locally with Python 3.12.
+
+[Watch the demo and inspect the calls](https://plasticmemories-0823.github.io/trialatlas/experiments/watch-last-seat.html) · [Play in the browser](https://plasticmemories-0823.github.io/trialatlas/experiments/last-seat.html) · [Setup and evidence](lastseat/README.md) · [Connect an agent](lastseat/PROTOCOL.md)
+
+Run `python -m lastseat.challenge` from this directory for a new seed. For the Future AGI version install [the SDKs](lastseat/requirements.txt) in a fresh environment and run `python -m lastseat.challenge --alk`. The local ALK benchmark compares six policies on 72 simulated bookings each. The agent hiding an extra sale matched 56 expected replies but passed zero audits.
+
+## Original retry and reader experiments
+
 **Can a single purchase reserve two seats when an agent retries?** Change the request order in the [interactive box office](https://plasticmemories-0823.github.io/trialatlas/experiments/desk.html), then use the same verified passage to test three different claims.
 
 [![A box office with two reservations for one intent and a four-step ledger](docs/desk.png)](https://plasticmemories-0823.github.io/trialatlas/experiments/desk.html)
