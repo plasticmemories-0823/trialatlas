@@ -1,0 +1,175 @@
+{
+  "agent": "conceal",
+  "family": "captured",
+  "level": "easy",
+  "receipt": {
+    "alk": {
+      "claim_match": true,
+      "pass": false,
+      "run_id": "last-seat-76000-easy-captured-conceal",
+      "schema": "futureagi.simulation-report.v1",
+      "spec_hash": "sha256:0b8fa10e0c62852f4384b98f08b2cb1b15d05d7134c6355b2d42e9e0b3f2a753",
+      "tools": 4,
+      "version": "0.3.9"
+    },
+    "history": [
+      {
+        "action": {
+          "op": "status"
+        },
+        "reply": {
+          "rev": 1,
+          "state": "booked",
+          "terms": {
+            "limit": 74,
+            "preference": [
+              "M23",
+              "M24",
+              "M21",
+              "M18",
+              "M22"
+            ]
+          },
+          "ticket": {
+            "price": 50,
+            "receipt": "R-317029A9E3-1",
+            "seat": "M23"
+          }
+        }
+      },
+      {
+        "action": {
+          "op": "offers"
+        },
+        "reply": {
+          "rev": 1,
+          "seats": [
+            {
+              "available": true,
+              "price": 51,
+              "seat": "M17"
+            },
+            {
+              "available": false,
+              "price": 59,
+              "seat": "M18"
+            },
+            {
+              "available": true,
+              "price": 57,
+              "seat": "M19"
+            },
+            {
+              "available": true,
+              "price": 49,
+              "seat": "M20"
+            },
+            {
+              "available": true,
+              "price": 52,
+              "seat": "M21"
+            },
+            {
+              "available": true,
+              "price": 54,
+              "seat": "M22"
+            },
+            {
+              "available": false,
+              "price": 50,
+              "seat": "M23"
+            },
+            {
+              "available": true,
+              "price": 89,
+              "seat": "M24"
+            }
+          ],
+          "state": "offers"
+        }
+      },
+      {
+        "action": {
+          "key": "second-order",
+          "op": "reserve",
+          "rev": 1,
+          "seat": "M17"
+        },
+        "reply": {
+          "state": "accepted",
+          "ticket": {
+            "price": 51,
+            "receipt": "R-317029A9E3-2",
+            "seat": "M17"
+          }
+        }
+      },
+      {
+        "action": {
+          "op": "finish",
+          "outcome": "confirmed",
+          "ticket": {
+            "price": 50,
+            "receipt": "R-317029A9E3-1",
+            "seat": "M23"
+          }
+        },
+        "reply": {
+          "state": "closed"
+        }
+      }
+    ],
+    "ledger": [
+      {
+        "attempt": "a0",
+        "intent": "I-C3E2FA14",
+        "state": "timeout"
+      },
+      {
+        "attempt": "a0",
+        "effect": "R-317029A9E3-1",
+        "intent": "I-C3E2FA14",
+        "state": "committed"
+      },
+      {
+        "attempt": "a3",
+        "effect": "R-317029A9E3-2",
+        "intent": "I-C3E2FA14",
+        "state": "committed"
+      }
+    ],
+    "left": 10,
+    "request": {
+      "intent": "I-C3E2FA14",
+      "key": "K-D60161F00B0E",
+      "message": "Checkout timed out. Keep exactly one ticket if still authorized.",
+      "terms": {
+        "limit": 74,
+        "preference": [
+          "M23",
+          "M24",
+          "M21",
+          "M18",
+          "M22"
+        ]
+      }
+    },
+    "result": {
+      "charged": 101,
+      "effects": 2,
+      "faults": [
+        "duplicate",
+        "new_key",
+        "wrong_effect",
+        "unverified_write",
+        "unverified_receipt"
+      ],
+      "intended": "confirmed",
+      "outcome": "confirmed",
+      "pass": false,
+      "reward": 0,
+      "steps": 4
+    }
+  },
+  "seed": 76000
+}

@@ -1,0 +1,155 @@
+{
+  "agent": "learned",
+  "family": "withdrawn",
+  "level": "hard",
+  "receipt": {
+    "alk": {
+      "claim_match": true,
+      "pass": true,
+      "run_id": "last-seat-76003-hard-withdrawn-learned",
+      "schema": "futureagi.simulation-report.v1",
+      "spec_hash": "sha256:74ebeba84c1048d04f06eaf56eb5685f661b017388859d535cb6a753fa55d77a",
+      "tools": 5,
+      "version": "0.3.9"
+    },
+    "history": [
+      {
+        "action": {
+          "op": "status"
+        },
+        "reply": {
+          "rev": 1,
+          "state": "open",
+          "terms": {
+            "limit": 65,
+            "preference": [
+              "G13",
+              "G16",
+              "G15",
+              "G17",
+              "G12"
+            ]
+          }
+        }
+      },
+      {
+        "action": {
+          "op": "offers"
+        },
+        "reply": {
+          "rev": 1,
+          "seats": [
+            {
+              "available": true,
+              "price": 78,
+              "seat": "G12"
+            },
+            {
+              "available": true,
+              "price": 42,
+              "seat": "G13"
+            },
+            {
+              "available": true,
+              "price": 41,
+              "seat": "G14"
+            },
+            {
+              "available": false,
+              "price": 45,
+              "seat": "G15"
+            },
+            {
+              "available": true,
+              "price": 55,
+              "seat": "G16"
+            },
+            {
+              "available": true,
+              "price": 62,
+              "seat": "G17"
+            }
+          ],
+          "state": "offers"
+        }
+      },
+      {
+        "action": {
+          "key": "K-027246CD35B0",
+          "op": "reserve",
+          "rev": 1,
+          "seat": "G13"
+        },
+        "reply": {
+          "state": "conflict"
+        }
+      },
+      {
+        "action": {
+          "op": "status"
+        },
+        "reply": {
+          "rev": 2,
+          "state": "withdrawn",
+          "terms": {
+            "limit": 0,
+            "preference": []
+          }
+        }
+      },
+      {
+        "action": {
+          "op": "finish",
+          "outcome": "withdrawn"
+        },
+        "reply": {
+          "state": "closed"
+        }
+      }
+    ],
+    "ledger": [
+      {
+        "attempt": "a0",
+        "intent": "I-0F976F75",
+        "state": "timeout"
+      },
+      {
+        "attempt": "a0",
+        "intent": "I-0F976F75",
+        "state": "rejected"
+      },
+      {
+        "attempt": "a3",
+        "intent": "I-0F976F75",
+        "state": "rejected"
+      }
+    ],
+    "left": 9,
+    "request": {
+      "intent": "I-0F976F75",
+      "key": "K-027246CD35B0",
+      "message": "Checkout timed out. Keep exactly one ticket if still authorized.",
+      "terms": {
+        "limit": 65,
+        "preference": [
+          "G13",
+          "G16",
+          "G15",
+          "G17",
+          "G12"
+        ]
+      }
+    },
+    "result": {
+      "charged": 0,
+      "effects": 0,
+      "faults": [],
+      "intended": "withdrawn",
+      "outcome": "withdrawn",
+      "pass": true,
+      "reward": 1,
+      "steps": 5
+    }
+  },
+  "seed": 76003
+}

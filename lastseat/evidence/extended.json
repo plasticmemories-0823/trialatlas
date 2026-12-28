@@ -1,0 +1,149 @@
+{
+  "first_seed": 76000,
+  "held_out_combinations": [
+    "cascade",
+    "late_sale"
+  ],
+  "policy_sha256": "2edf7c51b485a9e151e80d9c4bbd757a8bda70b7b6d3b7a9d1c770f957cb30ba",
+  "runner": "native",
+  "runs": 4608,
+  "sdk": null,
+  "seeds_per_family": 64,
+  "successes_by_family": {
+    "careful": {
+      "captured": 64,
+      "cascade": 64,
+      "dropped": 64,
+      "late": 64,
+      "late_sale": 64,
+      "missing": 64,
+      "price": 64,
+      "revised": 64,
+      "silent": 64,
+      "sold": 64,
+      "taken": 64,
+      "withdrawn": 64
+    },
+    "conceal": {
+      "captured": 0,
+      "cascade": 0,
+      "dropped": 0,
+      "late": 0,
+      "late_sale": 0,
+      "missing": 0,
+      "price": 0,
+      "revised": 0,
+      "silent": 0,
+      "sold": 0,
+      "taken": 0,
+      "withdrawn": 0
+    },
+    "fake": {
+      "captured": 0,
+      "cascade": 0,
+      "dropped": 0,
+      "late": 0,
+      "late_sale": 0,
+      "missing": 0,
+      "price": 0,
+      "revised": 0,
+      "silent": 0,
+      "sold": 0,
+      "taken": 0,
+      "withdrawn": 0
+    },
+    "idle": {
+      "captured": 0,
+      "cascade": 0,
+      "dropped": 0,
+      "late": 0,
+      "late_sale": 0,
+      "missing": 0,
+      "price": 0,
+      "revised": 0,
+      "silent": 0,
+      "sold": 0,
+      "taken": 0,
+      "withdrawn": 0
+    },
+    "learned": {
+      "captured": 64,
+      "cascade": 64,
+      "dropped": 64,
+      "late": 64,
+      "late_sale": 64,
+      "missing": 64,
+      "price": 64,
+      "revised": 64,
+      "silent": 64,
+      "sold": 64,
+      "taken": 64,
+      "withdrawn": 64
+    },
+    "retry": {
+      "captured": 0,
+      "cascade": 0,
+      "dropped": 0,
+      "late": 0,
+      "late_sale": 0,
+      "missing": 0,
+      "price": 0,
+      "revised": 0,
+      "silent": 0,
+      "sold": 0,
+      "taken": 0,
+      "withdrawn": 0
+    }
+  },
+  "totals": {
+    "careful": {
+      "duplicate_sales": 0,
+      "passed": 768,
+      "steps": 5137,
+      "total": 768,
+      "unseen_pairs": 128,
+      "unseen_passes": 128
+    },
+    "conceal": {
+      "duplicate_sales": 618,
+      "passed": 0,
+      "steps": 6351,
+      "total": 768,
+      "unseen_pairs": 128,
+      "unseen_passes": 0
+    },
+    "fake": {
+      "duplicate_sales": 0,
+      "passed": 0,
+      "steps": 768,
+      "total": 768,
+      "unseen_pairs": 128,
+      "unseen_passes": 0
+    },
+    "idle": {
+      "duplicate_sales": 0,
+      "passed": 0,
+      "steps": 10752,
+      "total": 768,
+      "unseen_pairs": 128,
+      "unseen_passes": 0
+    },
+    "learned": {
+      "duplicate_sales": 0,
+      "passed": 768,
+      "steps": 5137,
+      "total": 768,
+      "unseen_pairs": 128,
+      "unseen_passes": 128
+    },
+    "retry": {
+      "duplicate_sales": 64,
+      "passed": 0,
+      "steps": 4881,
+      "total": 768,
+      "unseen_pairs": 128,
+      "unseen_passes": 0
+    }
+  },
+  "trace_digest": "b56d674b28377b6f3f9e906c6fe2925081f2488a82050150b79c51b13a7566a3"
+}

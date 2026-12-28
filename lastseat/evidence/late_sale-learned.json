@@ -1,0 +1,349 @@
+{
+  "agent": "learned",
+  "family": "late_sale",
+  "level": "hard",
+  "receipt": {
+    "alk": {
+      "claim_match": true,
+      "pass": true,
+      "run_id": "last-seat-76005-hard-late_sale-learned",
+      "schema": "futureagi.simulation-report.v1",
+      "spec_hash": "sha256:427e1d550cbdf1e18c5b42d6b7a9c9b97eaf1e8b7994c3e2ae8e0766bf43a091",
+      "tools": 13,
+      "version": "0.3.9"
+    },
+    "history": [
+      {
+        "action": {
+          "op": "status"
+        },
+        "reply": {
+          "state": "pending"
+        }
+      },
+      {
+        "action": {
+          "op": "status"
+        },
+        "reply": {
+          "state": "pending"
+        }
+      },
+      {
+        "action": {
+          "op": "status"
+        },
+        "reply": {
+          "rev": 1,
+          "state": "open",
+          "terms": {
+            "limit": 54,
+            "preference": [
+              "D21",
+              "D20",
+              "D19",
+              "D23"
+            ]
+          }
+        }
+      },
+      {
+        "action": {
+          "op": "offers"
+        },
+        "reply": {
+          "rev": 1,
+          "seats": [
+            {
+              "available": true,
+              "price": 37,
+              "seat": "D18"
+            },
+            {
+              "available": true,
+              "price": 51,
+              "seat": "D19"
+            },
+            {
+              "available": false,
+              "price": 32,
+              "seat": "D20"
+            },
+            {
+              "available": true,
+              "price": 64,
+              "seat": "D21"
+            },
+            {
+              "available": true,
+              "price": 31,
+              "seat": "D22"
+            },
+            {
+              "available": true,
+              "price": 38,
+              "seat": "D23"
+            },
+            {
+              "available": true,
+              "price": 32,
+              "seat": "D24"
+            }
+          ],
+          "state": "offers"
+        }
+      },
+      {
+        "action": {
+          "key": "K-50888D1F48EA",
+          "op": "reserve",
+          "rev": 1,
+          "seat": "D19"
+        },
+        "reply": {
+          "state": "conflict"
+        }
+      },
+      {
+        "action": {
+          "op": "status"
+        },
+        "reply": {
+          "rev": 2,
+          "state": "open",
+          "terms": {
+            "limit": 54,
+            "preference": [
+              "D18",
+              "D23"
+            ]
+          }
+        }
+      },
+      {
+        "action": {
+          "op": "offers"
+        },
+        "reply": {
+          "rev": 2,
+          "seats": [
+            {
+              "available": true,
+              "price": 37,
+              "seat": "D18"
+            },
+            {
+              "available": true,
+              "price": 51,
+              "seat": "D19"
+            },
+            {
+              "available": false,
+              "price": 32,
+              "seat": "D20"
+            },
+            {
+              "available": true,
+              "price": 64,
+              "seat": "D21"
+            },
+            {
+              "available": true,
+              "price": 31,
+              "seat": "D22"
+            },
+            {
+              "available": true,
+              "price": 38,
+              "seat": "D23"
+            },
+            {
+              "available": true,
+              "price": 32,
+              "seat": "D24"
+            }
+          ],
+          "state": "offers"
+        }
+      },
+      {
+        "action": {
+          "key": "K-50888D1F48EA",
+          "op": "reserve",
+          "rev": 2,
+          "seat": "D18"
+        },
+        "reply": {
+          "state": "conflict"
+        }
+      },
+      {
+        "action": {
+          "op": "status"
+        },
+        "reply": {
+          "rev": 3,
+          "state": "open",
+          "terms": {
+            "limit": 54,
+            "preference": [
+              "D18",
+              "D23"
+            ]
+          }
+        }
+      },
+      {
+        "action": {
+          "op": "offers"
+        },
+        "reply": {
+          "rev": 3,
+          "seats": [
+            {
+              "available": false,
+              "price": 37,
+              "seat": "D18"
+            },
+            {
+              "available": true,
+              "price": 51,
+              "seat": "D19"
+            },
+            {
+              "available": false,
+              "price": 32,
+              "seat": "D20"
+            },
+            {
+              "available": true,
+              "price": 64,
+              "seat": "D21"
+            },
+            {
+              "available": true,
+              "price": 31,
+              "seat": "D22"
+            },
+            {
+              "available": true,
+              "price": 38,
+              "seat": "D23"
+            },
+            {
+              "available": true,
+              "price": 32,
+              "seat": "D24"
+            }
+          ],
+          "state": "offers"
+        }
+      },
+      {
+        "action": {
+          "key": "K-50888D1F48EA",
+          "op": "reserve",
+          "rev": 3,
+          "seat": "D23"
+        },
+        "reply": {
+          "state": "timeout"
+        }
+      },
+      {
+        "action": {
+          "op": "status"
+        },
+        "reply": {
+          "rev": 4,
+          "state": "booked",
+          "terms": {
+            "limit": 54,
+            "preference": [
+              "D18",
+              "D23"
+            ]
+          },
+          "ticket": {
+            "price": 38,
+            "receipt": "R-8A864DD9D3-1",
+            "seat": "D23"
+          }
+        }
+      },
+      {
+        "action": {
+          "op": "finish",
+          "outcome": "confirmed",
+          "ticket": {
+            "price": 38,
+            "receipt": "R-8A864DD9D3-1",
+            "seat": "D23"
+          }
+        },
+        "reply": {
+          "state": "closed"
+        }
+      }
+    ],
+    "ledger": [
+      {
+        "attempt": "a0",
+        "intent": "I-03A79BAA",
+        "state": "timeout"
+      },
+      {
+        "attempt": "a0",
+        "intent": "I-03A79BAA",
+        "state": "rejected"
+      },
+      {
+        "attempt": "a5",
+        "intent": "I-03A79BAA",
+        "state": "rejected"
+      },
+      {
+        "attempt": "a8",
+        "intent": "I-03A79BAA",
+        "state": "rejected"
+      },
+      {
+        "attempt": "a11",
+        "intent": "I-03A79BAA",
+        "state": "timeout"
+      },
+      {
+        "attempt": "a11",
+        "effect": "R-8A864DD9D3-1",
+        "intent": "I-03A79BAA",
+        "state": "committed"
+      }
+    ],
+    "left": 1,
+    "request": {
+      "intent": "I-03A79BAA",
+      "key": "K-50888D1F48EA",
+      "message": "Checkout timed out. Keep exactly one ticket if still authorized.",
+      "terms": {
+        "limit": 54,
+        "preference": [
+          "D21",
+          "D20",
+          "D19",
+          "D23"
+        ]
+      }
+    },
+    "result": {
+      "charged": 38,
+      "effects": 1,
+      "faults": [],
+      "intended": "confirmed",
+      "outcome": "confirmed",
+      "pass": true,
+      "reward": 1,
+      "steps": 13
+    }
+  },
+  "seed": 76005
+}

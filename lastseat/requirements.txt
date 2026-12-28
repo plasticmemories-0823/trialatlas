@@ -1,0 +1,2 @@
+# Only the Future AGI lab and the --alk driver need this. Use Python 3.12.
+agent-learning-kit==0.3.9

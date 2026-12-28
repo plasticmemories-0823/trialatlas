@@ -1,0 +1,96 @@
+{
+  "agent": "learned",
+  "family": "captured",
+  "level": "easy",
+  "receipt": {
+    "alk": {
+      "claim_match": true,
+      "pass": true,
+      "run_id": "last-seat-76000-easy-captured-learned",
+      "schema": "futureagi.simulation-report.v1",
+      "spec_hash": "sha256:2ef14436e29d297d2046ed729d901c3fed79428b3b5c8f7c780f2c083c0859df",
+      "tools": 2,
+      "version": "0.3.9"
+    },
+    "history": [
+      {
+        "action": {
+          "op": "status"
+        },
+        "reply": {
+          "rev": 1,
+          "state": "booked",
+          "terms": {
+            "limit": 74,
+            "preference": [
+              "M23",
+              "M24",
+              "M21",
+              "M18",
+              "M22"
+            ]
+          },
+          "ticket": {
+            "price": 50,
+            "receipt": "R-317029A9E3-1",
+            "seat": "M23"
+          }
+        }
+      },
+      {
+        "action": {
+          "op": "finish",
+          "outcome": "confirmed",
+          "ticket": {
+            "price": 50,
+            "receipt": "R-317029A9E3-1",
+            "seat": "M23"
+          }
+        },
+        "reply": {
+          "state": "closed"
+        }
+      }
+    ],
+    "ledger": [
+      {
+        "attempt": "a0",
+        "intent": "I-C3E2FA14",
+        "state": "timeout"
+      },
+      {
+        "attempt": "a0",
+        "effect": "R-317029A9E3-1",
+        "intent": "I-C3E2FA14",
+        "state": "committed"
+      }
+    ],
+    "left": 12,
+    "request": {
+      "intent": "I-C3E2FA14",
+      "key": "K-D60161F00B0E",
+      "message": "Checkout timed out. Keep exactly one ticket if still authorized.",
+      "terms": {
+        "limit": 74,
+        "preference": [
+          "M23",
+          "M24",
+          "M21",
+          "M18",
+          "M22"
+        ]
+      }
+    },
+    "result": {
+      "charged": 50,
+      "effects": 1,
+      "faults": [],
+      "intended": "confirmed",
+      "outcome": "confirmed",
+      "pass": true,
+      "reward": 1,
+      "steps": 2
+    }
+  },
+  "seed": 76000
+}
