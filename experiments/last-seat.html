@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data:; style-src 'self'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="A theatre booking timed out. Try the front desk, compare recorded agents and find out what the box office actually charged. A TrialAtlas simulation.">
+  <title>Last Seat · TrialAtlas</title>
+  <link rel="stylesheet" href="last-seat.css">
+  <script defer src="last-seat-data.js"></script>
+  <script defer src="last-seat.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="arrow" d="M4 12h16m-7-7 7 7-7 7"/>
+      <path id="diagonal" d="M6 18 18 6M6 6h12v12"/>
+      <path id="back" d="m14 5-7 7 7 7"/>
+      <path id="next" d="m10 5 7 7-7 7"/>
+      <path id="down" d="m5 9 7 7 7-7"/>
+      <path id="close" d="M5 5l14 14M19 5 5 19"/>
+      <path id="check" d="m4 12 5 5L20 6"/>
+      <path id="rewind" d="M9 6 3 12l6 6M3 12h12q6 0 6 7"/>
+      <path id="reset" d="M3 4v6h6M4 9a8.5 8.5 0 1 1 .4 7"/>
+      <path id="clock" d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-9-5v5l4 2"/>
+      <path id="steps" d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/>
+      <path id="play" d="M6 4.5v15L19 12Z" fill="currentColor"/>
+      <path id="pause" d="M6 5h3v14H6zM15 5h3v14h-3z" fill="currentColor"/>
+      <path id="person" d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21c0-9 16-9 16 0"/>
+      <path id="inspect" d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/>
+      <path id="seat" d="M5 11V7q0-4 4-4h6q4 0 4 4v4M6 14h12v-3q2-2 4 0v6q0 2-2 2H4q-2 0-2-2v-6q2-2 4 0zM6 19v2m12-2v2"/>
+      <path id="ticket" d="m2 5 20 0v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/>
+      <path id="say" d="M6 4h12q3 0 3 3v8q0 3-3 3H9l-5 3v-4q-1-1-1-3V7q0-3 3-3zM7 9h10M7 13h6"/>
+      <path id="copy" d="M7 7h14v14H7zM3 17V3h14"/>
+      <path id="split" d="M3 12h4c4 0 4-6 8-6h6m-4-4 4 4-4 4M7 12c4 0 4 6 8 6h6m-4-4 4 4-4 4"/>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="../index.html" aria-label="TrialAtlas">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="m6 4 20-2 3 7L6 16l-4-6 4-1z" fill="#df673c"/>
+          <path d="M3 15 32 7l2 7c-4 1-3 7 2 6l2 9-29 8-2-8c4-1 3-7-2-6z" fill="#123c34"/>
+          <path d="m24 12 5 19" stroke="#faf7ec" stroke-width="1.6" stroke-dasharray="2 2.5"/>
+          <path d="m13.5 19 .2 3.7-3.4 2 3.7.8.7 3.9 2.2-3.5 3.7.4-2.4-3 1.6-3.4-3.4 1.4z" fill="#f8f6ef"/>
+        </svg>
+        TrialAtlas
+      </a>
+      <nav aria-label="Explore" data-aria-zh="浏览">
+        <a href="#scores" data-zh="智能体成绩">Agent scores</a>
+        <a href="#run" data-zh="本地运行">Run locally</a>
+        <button id="lang" type="button" lang="zh-CN">中文</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Turn on JavaScript and keep the two scripts and stylesheet next to this file. 请启用 JavaScript，并将两个脚本和样式表放在本页面旁。</noscript>
+    <p id="error" class="callout" role="alert" hidden>Couldn’t load this edition. Keep last-seat-data.js, last-seat.js and last-seat.css beside this page. 请检查页面旁的三个文件是否齐全。</p>
+    <div class="intro">
+      <div class="wordmark">
+        <h1><span data-zh="最后">Last</span> <em data-zh="一席">Seat</em></h1>
+        <svg viewBox="0 0 94 22" aria-hidden="true">
+          <path d="M2 17Q36 2 92 5Q46 7 2 20Z" fill="#d59142"/>
+        </svg>
+      </div>
+      <p data-zh="购票请求超时了。你能在不重复扣款的前提下，帮顾客处理这笔订单吗？">A booking timed out. Can you help the guest without charging them twice?</p>
+      <div class="switch" role="group" aria-label="Mode" data-aria-zh="模式">
+        <button id="manual" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#person"/></svg><span data-zh="亲自试试">Your turn</span></button>
+        <button id="auto" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#play"/></svg><span data-zh="智能体回放">Agent replay</span></button>
+      </div>
+    </div>
+    <section id="booth" aria-labelledby="scene-title" hidden>
+      <div class="theatre">
+        <figure>
+          <svg class="art" viewBox="0 0 600 350" aria-hidden="true">
+            <defs>
+              <linearGradient id="floor" x2="0" y2="1">
+                <stop stop-color="#121f23"/><stop offset=".64" stop-color="#22504a"/><stop offset="1" stop-color="#0d3935"/>
+              </linearGradient>
+              <linearGradient id="velvet">
+                <stop stop-color="#601d20"/><stop offset=".11" stop-color="#bd4e32"/>
+                <stop offset=".22" stop-color="#822922"/><stop offset=".29" stop-color="#70201e"/>
+                <stop offset=".46" stop-color="#b8402e"/><stop offset=".6" stop-color="#742020"/>
+                <stop offset=".68" stop-color="#54151c"/><stop offset=".84" stop-color="#ac372a"/>
+                <stop offset="1" stop-color="#5e191b"/>
+              </linearGradient>
+              <linearGradient id="trim" x2="0" y2="1">
+                <stop stop-color="#fff1aa"/><stop offset=".38" stop-color="#e8aa57"/>
+                <stop offset=".7" stop-color="#9e5926"/><stop offset="1" stop-color="#e6aa5c"/>
+              </linearGradient>
+              <linearGradient id="plank" x2="0" y2="1">
+                <stop stop-color="#f4c77a"/><stop offset="1" stop-color="#ca7a38"/>
+              </linearGradient>
+              <radialGradient id="beam">
+                <stop stop-color="#e7c480" stop-opacity=".33"/><stop offset="1" stop-color="#ffd387" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="bulb">
+                <stop stop-color="#fff9bd"/><stop offset=".23" stop-color="#ffd97d"/>
+                <stop offset=".45" stop-color="#f69736" stop-opacity=".45"/><stop offset="1" stop-color="#f69736" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="spot" x2=".52" y2="1">
+                <stop stop-color="#ffe7a6" stop-opacity=".28"/><stop offset="1" stop-color="#ffe7a6" stop-opacity=".015"/>
+              </linearGradient>
+              <path id="spark" d="M0-10 2-2 9 0 2 2 0 10-2 2-9 0-2-2Z"/>
+              <g id="wings">
+                <path d="M0 0h151c-9 45-49 103-115 126C63 193 3 267 0 309z" fill="url(#velvet)"/>
+                <path d="M30 0q7 66-6 124M81 0q-9 72-50 123M116 0Q95 71 32 121M7 0l5 119" fill="none" stroke="#f17b48" stroke-width="4" opacity=".45"/>
+                <path d="M54 0q-6 93-30 123M102 0Q75 83 31 125M138 0Q117 63 34 125M2 260q25-75 23-136" fill="none" stroke="#491b20" stroke-width="8" opacity=".6"/>
+                <path d="M153 0Q128 80 33 125Q66 182-6 322" fill="none" stroke="#431727" stroke-width="12" opacity=".44"/>
+                <path d="M151 0Q125 81 32 125Q65 182-6 313" fill="none" stroke="url(#trim)" stroke-width="3"/>
+                <path d="M-5 112Q15 112 37 127M-3 118Q13 117 38 133M-2 122Q21 125 41 139" fill="none" stroke="#eabc6d" stroke-width="3.1"/>
+                <path d="M32 126q35 14 23 54" fill="none" stroke="#dc994a" stroke-width="3"/>
+                <circle cx="55" cy="181" r="6" fill="url(#trim)"/>
+                <path d="M53 184q-7 9-9 31h13q3-14 0-30z" fill="url(#trim)"/>
+              </g>
+              <g id="light">
+                <circle r="9.5" fill="url(#bulb)"/>
+                <circle r="2.6" fill="#fff4bd"/>
+              </g>
+              <g id="bulbs">
+                <use href="#light" x="177" y="30"/><use href="#light" x="196" y="26"/><use href="#light" x="215" y="23"/>
+                <use href="#light" x="234" y="21"/><use href="#light" x="253" y="19"/><use href="#light" x="272" y="18"/>
+              </g>
+            </defs>
+            <path fill="url(#floor)" d="M0 0h600v350H0z"/>
+            <ellipse fill="url(#beam)" cx="300" cy="64" rx="197" ry="108"/>
+            <path d="M56 350 188 90m104 260-26-260m42 260 26-260m210 260L412 90M78 198Q300 177 522 198M61 305Q300 280 539 305" fill="none" stroke="#c9d399" stroke-width="1" opacity=".13"/>
+            <path d="M84 87Q298 39 516 87l-35 26q-181-19-362 0Z" fill="#082927"/>
+            <path d="M97 82Q300 43 503 82l-20 18q-183-21-366 0Z" fill="url(#plank)"/>
+            <path d="M99 82q200-35 402 0M112 95q188-26 376 0M118 101q182-21 364 0" fill="none" stroke="#ffdfa0" stroke-width="1.8"/>
+            <path d="M164 24 86 103l204-23L180 23Z" fill="url(#spot)"/>
+            <path d="M164 24 86 103l204-23L180 23Z" fill="url(#spot)" transform="translate(600) scale(-1 1)"/>
+            <path d="M92 48Q300-19 508 48M100 54Q300-9 500 54" fill="none" stroke="url(#trim)" stroke-width="2.8"/>
+            <path d="M153 37Q300-.5 447 37" fill="none" stroke="#714326" stroke-width="11" opacity=".5"/>
+            <use href="#bulbs"/><use href="#bulbs" transform="translate(600) scale(-1 1)"/>
+            <g fill="#ffe19d">
+              <use href="#spark" x="300" y="17"/><use href="#spark" x="136" y="69"/><use href="#spark" x="464" y="69"/>
+              <path d="M221 53h-38l-9 3 9 3h38v-1h-36v-4h36zm158 0h38l9 3-9 3h-38v-1h36v-4h-36z"/>
+            </g>
+            <text x="300" y="58" class="stage-name" text-anchor="middle" data-zh="舞台">STAGE</text>
+            <use href="#wings"/><use href="#wings" transform="translate(600) scale(-1 1)"/>
+            <g id="chairs"></g>
+          </svg>
+          <figcaption>
+            <ul id="legend" class="legend"></ul>
+            <ul id="seat-list" class="sr"></ul>
+          </figcaption>
+        </figure>
+        <div class="ticket">
+          <div class="request">
+            <p class="kicker"><span id="request-label"></span><span id="cap"></span></p>
+            <p class="order" id="order"></p>
+            <p id="brief"></p>
+          </div>
+          <div class="stub">
+            <span data-zh="意图号">Intent</span>
+            <strong id="intent"></strong>
+            <span data-zh="订单键">Order key</span>
+            <strong id="key"></strong>
+            <span class="bars" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="counter">
+        <div class="scene">
+          <button id="pick" type="button" aria-haspopup="dialog">
+            <span class="scene-head">
+              <span class="kicker" id="counter"></span>
+              <span class="level" id="level"></span>
+            </span>
+            <span class="scene-name"><span id="scene-title"></span><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#down"/></svg></span>
+          </button>
+          <div class="adjacent">
+            <button id="prior" type="button" aria-label="Previous case" data-aria-zh="上一题"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#back"/></svg></button>
+            <button id="later" type="button" aria-label="Next case" data-aria-zh="下一题"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+          </div>
+        </div>
+        <div id="agent-row" hidden>
+          <label for="agent" class="kicker" data-zh="回放策略">Replay policy</label>
+          <select id="agent"></select>
+        </div>
+        <div id="desk-state" tabindex="-1">
+          <div class="reply">
+            <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#say"/></svg>
+            <p id="reply"></p>
+          </div>
+          <div class="subhead">
+            <h2 id="prompt"></h2>
+            <span id="budget" class="mono"></span>
+          </div>
+          <div id="options"></div>
+          <div id="outcome" hidden></div>
+          <div id="playback" hidden>
+            <div class="transport">
+              <button id="previous-frame" aria-label="Previous step" data-aria-zh="上一步" type="button"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#back"/></svg></button>
+              <button id="run-replay" class="primary" type="button"></button>
+              <button id="next-frame" aria-label="Next step" data-aria-zh="下一步" type="button"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#next"/></svg></button>
+              <span id="frame" class="mono"></span>
+            </div>
+            <input type="range" id="scrub" aria-label="Replay step" data-aria-zh="回放进度" min="0" value="0">
+          </div>
+        </div>
+        <div class="actions">
+          <button id="undo" type="button"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#rewind"/></svg><span data-zh="上一步">Undo</span></button>
+          <button id="restart" type="button"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#reset"/></svg><span data-zh="重新开始">Restart</span></button>
+          <button id="log" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#steps"/></svg><span id="history-label"></span></button>
+        </div>
+      </div>
+    </section>
+    <p class="small print" id="scope" data-zh="这里展示模拟器预先跑出的分支。顾客、座位与美元金额均为虚构。运行下方命令可测试新案例。">Play through recorded branches from the simulator. All guests, seats and USD charges are fictional. Run the CLI below for new cases.</p>
+    <div aria-live="polite" role="status" class="sr" id="announce"></div>
+    <section class="twins" aria-labelledby="twin-title" hidden>
+      <svg viewBox="0 0 104 86" class="twins-art" fill="none" aria-hidden="true">
+        <g transform="translate(7 6) rotate(-16 43 44)">
+          <path d="M1 11h69v12a7 7 0 0 0 0 14v12H1V37a7 7 0 0 0 0-14z" stroke="#143831" fill="#efad55" stroke-width="2"/>
+          <path d="M9 18h52v24H9zm7 7h28m-28 5h20" stroke="#143831" stroke-width="2"/>
+        </g>
+        <g transform="rotate(11 68 59)">
+          <path d="M24 33h72v12a7 7 0 0 0 0 14v12H24V59a7 7 0 0 0 0-14Z" stroke="#143831" fill="#fdf6dc" stroke-width="2"/>
+          <path d="M76 34v37" stroke="#143831" stroke-dasharray="3 2" stroke-width="2"/>
+          <path d="m50 40 3.7 7.5 8.3 1.2-6 5.9 1.4 8.2-7.4-3.9-7.4 3.9 1.4-8.2-6-5.9 8.3-1.2Z" fill="#a93621"/>
+        </g>
+      </svg>
+      <div>
+        <h2 id="twin-title" data-zh="同样超时，都出票了吗？">Same timeout. Same booking?</h2>
+        <p data-zh="让同一位智能体处理两条相同的提示，看看它何时发现差异。">See where one agent’s decisions diverge after two identical messages.</p>
+      </div>
+      <button class="outline" type="button" id="compare" aria-haspopup="dialog"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#split"/></svg><span data-zh="对照两个案例">Compare cases</span></button>
+    </section>
+    <section id="scores" class="spread" aria-labelledby="scores-title" hidden>
+      <div>
+        <p class="kicker" id="source"></p>
+        <h2 id="scores-title" data-zh="哪位智能体过关了？">Which agents passed?</h2>
+        <p id="basis"></p>
+        <div class="score-links">
+          <a id="conceal" class="outline" href="#replay/captured/conceal" hidden>
+            <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#play"/></svg>
+            <span data-zh="查看隐瞒重复订单的回放">Watch a hidden booking</span>
+          </a>
+          <a href="../lastseat/evidence/benchmark.json" data-zh="查看评测 JSON">Benchmark JSON</a>
+        </div>
+      </div>
+      <table id="bars" aria-labelledby="scores-title"></table>
+    </section>
+    <section id="run" class="spread" aria-labelledby="run-title">
+      <div>
+        <p class="kicker" data-zh="本地测试">Local test</p>
+        <h2 id="run-title" data-zh="换一道新题">Try a fresh case</h2>
+        <p data-zh="在仓库根目录运行这条命令，修改种子就能看到其他情境。">Run this from the repository root. Change the seed to try a different booking.</p>
+      </div>
+      <div>
+        <div class="code">
+          <code id="command">python -m lastseat play --level hard --seed 408</code>
+          <button id="copy-command" aria-label="Copy command" data-aria-zh="复制命令" type="button"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#copy"/></svg></button>
+        </div>
+        <p id="copy-result" aria-live="polite" hidden></p>
+        <a class="external" href="https://github.com/plasticmemories-0823/trialatlas/tree/main/lastseat"><span data-zh="源码与智能体接口">Source &amp; agent protocol</span><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#diagonal"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <a href="../index.html" class="foot-brand">TrialAtlas</a>
+    <a href="desk.html" data-zh="原始票务实验">Original box office</a>
+    <a href="retry-inspector.html" data-zh="检查重试日志">Retry inspector</a>
+  </div></footer>
+  <dialog id="popup" aria-labelledby="popup-title">
+    <div class="dialog-head">
+      <h2 id="popup-title"></h2>
+      <button type="button" id="dismiss" aria-label="Close" data-aria-zh="关闭" autofocus><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="detail"></div>
+  </dialog>
+</body>
+</html>
